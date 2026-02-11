@@ -22,6 +22,15 @@ try
     builder.Host.UseSerilog();
 
     builder.Services.AddOpenApi();
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+        {
+            Title = "Przekonywanie API",
+            Version = "v1",
+            Description = "API backend for Przekonywanie.pl PWA application"
+        });
+    });
     builder.Services.AddSingleton<TodoRepository>();
     builder.Services.AddTransient<GlobalExceptionHandler>();
 
@@ -43,6 +52,11 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
+        app.UseSwagger();
+        app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Przekonywanie API v1");
+        });
     }
 
     app.UseHttpsRedirection();

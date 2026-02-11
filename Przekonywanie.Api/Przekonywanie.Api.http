@@ -1,0 +1,6 @@
+@Przekonywanie.Api_HostAddress = http://localhost:5188
+
+GET {{Przekonywanie.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

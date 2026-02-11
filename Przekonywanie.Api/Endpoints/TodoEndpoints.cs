@@ -9,30 +9,58 @@ public static class TodoEndpoints
     {
         var group = app.MapGroup("/api/todos");
 
-        group.MapGet("/", (TodoRepository repo) => Results.Ok(repo.GetAll()));
-
-        group.MapGet("/{id:guid}", (Guid id, TodoRepository repo) =>
+        group.MapGet("/", (TodoRepository repo, ILogger<TodoRepository> logger) =>
         {
-            var item = repo.GetById(id);
-            return item is not null ? Results.Ok(item) : Results.NotFound();
+            logger.LogInformation("Getting all todo items");
+            var items = repo.GetAll();
+            logger.LogInformation("Retrieved {Count} todo items", items.Count);
+            return Results.Ok(items);
         });
 
-        group.MapPost("/", (TodoItem item, TodoRepository repo) =>
+        group.MapGet("/{id:guid}", (Guid id, TodoRepository repo, ILogger<TodoRepository> logger) =>
         {
+            logger.LogInformation("Getting todo item {TodoId}", id);
+            var item = repo.GetById(id);
+            if (item is null)
+            {
+                logger.LogWarning("Todo item {TodoId} not found", id);
+                return Results.NotFound();
+            }
+            return Results.Ok(item);
+        });
+
+        group.MapPost("/", (TodoItem item, TodoRepository repo, ILogger<TodoRepository> logger) =>
+        {
+            logger.LogInformation("Creating todo item with title '{Title}'", item.Title);
             var created = repo.Create(item);
+            logger.LogInformation("Created todo item {TodoId}", created.Id);
             return Results.Created($"/api/todos/{created.Id}", created);
         });
 
-        group.MapPut("/{id:guid}", (Guid id, TodoItem item, TodoRepository repo) =>
+        group.MapPut("/{id:guid}", (Guid id, TodoItem item, TodoRepository repo, ILogger<TodoRepository> logger) =>
         {
+            logger.LogInformation("Updating todo item {TodoId}", id);
             item.Id = id;
             var updated = repo.Update(item);
-            return updated is not null ? Results.Ok(updated) : Results.NotFound();
+            if (updated is null)
+            {
+                logger.LogWarning("Todo item {TodoId} not found for update", id);
+                return Results.NotFound();
+            }
+            logger.LogInformation("Updated todo item {TodoId}", id);
+            return Results.Ok(updated);
         });
 
-        group.MapDelete("/{id:guid}", (Guid id, TodoRepository repo) =>
+        group.MapDelete("/{id:guid}", (Guid id, TodoRepository repo, ILogger<TodoRepository> logger) =>
         {
-            return repo.Delete(id) ? Results.NoContent() : Results.NotFound();
+            logger.LogInformation("Deleting todo item {TodoId}", id);
+            if (!repo.Delete(id))
+            {
+                logger.LogWarning("Todo item {TodoId} not found for deletion", id);
+                return Results.NotFound();
+            }
+            logger.LogInformation("Deleted todo item {TodoId}", id);
+            return Results.NoContent();
         });
     }
 }

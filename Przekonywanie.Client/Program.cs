@@ -5,57 +5,81 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Przekonywanie.Client;
 using Przekonywanie.Client.Services;
+using Serilog;
+using Serilog.Events;
 
-var builder = WebAssemblyHostBuilder.CreateDefault(args);
-builder.RootComponents.Add<App>("#app");
-builder.RootComponents.Add<HeadOutlet>("head::after");
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Debug()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .Enrich.FromLogContext()
+    .WriteTo.BrowserConsole()
+    .CreateLogger();
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-
-// IndexedDB
-builder.Services.AddIndexedDbDatabase<AppDatabase>(options =>
+try
 {
-    var model = new IndexedDbDatabaseModel()
-        .WithName("PrzekonywanieDb")
-        .WithVersion(1)
-        .WithModelId(0);
+    Log.Information("Starting Przekonywanie Client");
 
-    model.AddStore("todoItems")
-        .WithAutoIncrementingKey("id")
-        .AddUniqueIndex("id")
-        .AddIndex("isCompleted")
-        .AddIndex("createdAt");
+    var builder = WebAssemblyHostBuilder.CreateDefault(args);
+    builder.RootComponents.Add<App>("#app");
+    builder.RootComponents.Add<HeadOutlet>("head::after");
 
-    model.AddStore("pendingChanges")
-        .WithAutoIncrementingKey("id")
-        .AddUniqueIndex("id")
-        .AddIndex("timestamp")
-        .AddIndex("entityType");
+    builder.Logging.AddSerilog();
 
-    options.UseDatabase(model);
-});
+    builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-// Services
-builder.Services.AddScoped<NetworkStatusService>();
-builder.Services.AddScoped<ApiDataService>();
-builder.Services.AddScoped<LocalDataService>();
-builder.Services.AddScoped<SyncService>();
+    // IndexedDB
+    builder.Services.AddIndexedDbDatabase<AppDatabase>(options =>
+    {
+        var model = new IndexedDbDatabaseModel()
+            .WithName("PrzekonywanieDb")
+            .WithVersion(1)
+            .WithModelId(0);
 
-builder.Services.AddScoped<IDataService>(sp =>
+        model.AddStore("todoItems")
+            .WithAutoIncrementingKey("id")
+            .AddUniqueIndex("id")
+            .AddIndex("isCompleted")
+            .AddIndex("createdAt");
+
+        model.AddStore("pendingChanges")
+            .WithAutoIncrementingKey("id")
+            .AddUniqueIndex("id")
+            .AddIndex("timestamp")
+            .AddIndex("entityType");
+
+        options.UseDatabase(model);
+    });
+
+    // Services
+    builder.Services.AddScoped<NetworkStatusService>();
+    builder.Services.AddScoped<ApiDataService>();
+    builder.Services.AddScoped<LocalDataService>();
+    builder.Services.AddScoped<SyncService>();
+
+    builder.Services.AddScoped<IDataService>(sp =>
+    {
+        var network = sp.GetRequiredService<NetworkStatusService>();
+        return network.IsOnline
+            ? sp.GetRequiredService<ApiDataService>()
+            : sp.GetRequiredService<LocalDataService>();
+    });
+
+    var host = builder.Build();
+
+    // Initialize services
+    var networkService = host.Services.GetRequiredService<NetworkStatusService>();
+    await networkService.InitializeAsync();
+
+    var syncService = host.Services.GetRequiredService<SyncService>();
+    syncService.Initialize();
+
+    await host.RunAsync();
+}
+catch (Exception ex)
 {
-    var network = sp.GetRequiredService<NetworkStatusService>();
-    return network.IsOnline
-        ? sp.GetRequiredService<ApiDataService>()
-        : sp.GetRequiredService<LocalDataService>();
-});
-
-var host = builder.Build();
-
-// Initialize services
-var networkService = host.Services.GetRequiredService<NetworkStatusService>();
-await networkService.InitializeAsync();
-
-var syncService = host.Services.GetRequiredService<SyncService>();
-syncService.Initialize();
-
-await host.RunAsync();
+    Log.Fatal(ex, "Client terminated unexpectedly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}

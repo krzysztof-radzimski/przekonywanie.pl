@@ -11,6 +11,9 @@
 *.sln.docstates
 *.env
 
+# Serilog log files
+logs/
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

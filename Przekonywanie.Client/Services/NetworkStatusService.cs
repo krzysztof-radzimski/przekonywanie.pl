@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 
 namespace Przekonywanie.Client.Services;
@@ -5,21 +6,32 @@ namespace Przekonywanie.Client.Services;
 public class NetworkStatusService : IDisposable
 {
     private readonly IJSRuntime _jsRuntime;
+    private readonly ILogger<NetworkStatusService> _logger;
     private static event Action<bool>? StatusChanged;
 
     public bool IsOnline { get; private set; } = true;
 
     public event Action<bool>? OnStatusChanged;
 
-    public NetworkStatusService(IJSRuntime jsRuntime)
+    public NetworkStatusService(IJSRuntime jsRuntime, ILogger<NetworkStatusService> logger)
     {
         _jsRuntime = jsRuntime;
+        _logger = logger;
         StatusChanged += HandleStatusChanged;
     }
 
     public async Task InitializeAsync()
     {
-        IsOnline = await _jsRuntime.InvokeAsync<bool>("navigator.onLine.valueOf");
+        try
+        {
+            IsOnline = await _jsRuntime.InvokeAsync<bool>("navigator.onLine.valueOf");
+            _logger.LogInformation("Network status initialized: {IsOnline}", IsOnline);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error initializing network status, defaulting to online");
+            IsOnline = true;
+        }
     }
 
     [JSInvokable("OnNetworkStatusChanged")]
@@ -32,6 +44,7 @@ public class NetworkStatusService : IDisposable
     private void HandleStatusChanged(bool isOnline)
     {
         IsOnline = isOnline;
+        _logger.LogInformation("Network status changed to {IsOnline}", isOnline);
         OnStatusChanged?.Invoke(isOnline);
     }
 

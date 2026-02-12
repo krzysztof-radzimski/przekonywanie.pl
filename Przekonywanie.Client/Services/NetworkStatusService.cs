@@ -24,7 +24,7 @@ public class NetworkStatusService : IDisposable
     {
         try
         {
-            IsOnline = await _jsRuntime.InvokeAsync<bool>("navigator.onLine.valueOf");
+            IsOnline = await _jsRuntime.InvokeAsync<bool>("getNetworkStatus");
             _logger.LogInformation("Network status initialized: {IsOnline}", IsOnline);
         }
         catch (Exception ex)

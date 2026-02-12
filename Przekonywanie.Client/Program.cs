@@ -6,7 +6,10 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Przekonywanie.Client;
 using Przekonywanie.Client.Services;
 using Serilog;
+using Serilog.Debugging;
 using Serilog.Events;
+
+SelfLog.Enable(m => Console.Error.WriteLine(m));
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Debug()
@@ -23,7 +26,8 @@ try
     builder.RootComponents.Add<App>("#app");
     builder.RootComponents.Add<HeadOutlet>("head::after");
 
-    builder.Logging.AddSerilog();
+    builder.Logging.ClearProviders();
+    builder.Logging.AddSerilog(dispose: true);
 
     builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
@@ -49,6 +53,8 @@ try
 
         options.UseDatabase(model);
     });
+
+    builder.Services.AddScoped<IAppDatabase>(sp => sp.GetRequiredService<AppDatabase>());
 
     // Services
     builder.Services.AddScoped<NetworkStatusService>();

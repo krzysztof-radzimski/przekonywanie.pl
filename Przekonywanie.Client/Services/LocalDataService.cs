@@ -9,10 +9,10 @@ public class LocalDataService : IDataService
     private const string TodoStoreName = "todoItems";
     private const string PendingChangesStoreName = "pendingChanges";
 
-    private readonly AppDatabase _db;
+    private readonly IAppDatabase _db;
     private readonly ILogger<LocalDataService> _logger;
 
-    public LocalDataService(AppDatabase db, ILogger<LocalDataService> logger)
+    public LocalDataService(IAppDatabase db, ILogger<LocalDataService> logger)
     {
         _db = db;
         _logger = logger;

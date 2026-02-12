@@ -8,12 +8,12 @@ public class SyncService
 {
     private const string PendingChangesStoreName = "pendingChanges";
 
-    private readonly AppDatabase _db;
+    private readonly IAppDatabase _db;
     private readonly ApiDataService _apiDataService;
     private readonly NetworkStatusService _networkStatus;
     private readonly ILogger<SyncService> _logger;
 
-    public SyncService(AppDatabase db, ApiDataService apiDataService, NetworkStatusService networkStatus, ILogger<SyncService> logger)
+    public SyncService(IAppDatabase db, ApiDataService apiDataService, NetworkStatusService networkStatus, ILogger<SyncService> logger)
     {
         _db = db;
         _apiDataService = apiDataService;

@@ -24,7 +24,7 @@ try
     builder.Services.AddOpenApi();
     builder.Services.AddSwaggerGen(options =>
     {
-        options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+        options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
         {
             Title = "Przekonywanie API",
             Version = "v1",
@@ -74,3 +74,5 @@ finally
 {
     Log.CloseAndFlush();
 }
+
+public partial class Program { }

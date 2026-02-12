@@ -71,14 +71,6 @@ try
     });
 
     var host = builder.Build();
-
-    // Initialize services
-    var networkService = host.Services.GetRequiredService<NetworkStatusService>();
-    await networkService.InitializeAsync();
-
-    var syncService = host.Services.GetRequiredService<SyncService>();
-    syncService.Initialize();
-
     await host.RunAsync();
 }
 catch (Exception ex)

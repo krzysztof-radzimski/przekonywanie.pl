@@ -22,12 +22,26 @@
     </ErrorContent>
 </ErrorBoundary>
 
+@inject Przekonywanie.Client.Services.NetworkStatusService NetworkStatus
+@inject Przekonywanie.Client.Services.SyncService SyncService
+
 @code {
     private ErrorBoundary? _errorBoundary;
+    private bool _initialized;
 
     protected override void OnParametersSet()
     {
         _errorBoundary?.Recover();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_initialized)
+        {
+            _initialized = true;
+            await NetworkStatus.InitializeAsync();
+            SyncService.Initialize();
+        }
     }
 
     private void ResetError()

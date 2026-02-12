@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Client
+        Serwis monitorujący stan połączenia sieciowego przez JS interop.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 

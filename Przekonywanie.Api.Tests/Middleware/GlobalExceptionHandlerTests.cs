@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Api.Tests
+        Testy jednostkowe GlobalExceptionHandler weryfikujące obsługę wyjątków i odpowiedzi JSON.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;

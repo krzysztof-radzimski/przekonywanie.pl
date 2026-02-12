@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Client
+        Serwis danych offline zapisujący dane w IndexedDB z kolejkowaniem zmian.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Przekonywanie.Shared.Models;

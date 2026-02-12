@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Api
+        Punkt wejścia aplikacji API z konfiguracją Serilog, Swagger i middleware.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using Przekonywanie.Api.Data;
 using Przekonywanie.Api.Endpoints;
 using Przekonywanie.Api.Middleware;

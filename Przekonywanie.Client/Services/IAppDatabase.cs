@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Client
+        Interfejs abstrakcji nad IndexedDB do operacji na lokalnej bazie danych.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 namespace Przekonywanie.Client.Services;
 
 public interface IAppDatabase

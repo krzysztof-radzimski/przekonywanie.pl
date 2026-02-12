@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Shared.Tests
+        Testy jednostkowe modelu PendingChange i enuma ChangeOperation.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using Przekonywanie.Shared.Models;
 
 namespace Przekonywanie.Shared.Tests.Models;

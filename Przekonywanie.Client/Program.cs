@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Client
+        Punkt wejścia aplikacji Blazor WASM PWA z konfiguracją Serilog i IndexedDB.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using DnetIndexedDb;
 using DnetIndexedDb.Fluent;
 using DnetIndexedDb.Models;

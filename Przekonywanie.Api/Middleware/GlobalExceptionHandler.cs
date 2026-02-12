@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Api
+        Globalny middleware do obsługi nieobsłużonych wyjątków z logowaniem i odpowiedzią JSON.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using System.Net;
 
 namespace Przekonywanie.Api.Middleware;

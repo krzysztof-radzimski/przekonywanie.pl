@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Api
+        Definicja endpointów REST API dla operacji CRUD na TodoItem.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using Przekonywanie.Api.Data;
 using Przekonywanie.Shared.Models;
 

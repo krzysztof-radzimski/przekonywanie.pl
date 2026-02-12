@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Shared
+        Model TodoItem reprezentujący pojedyncze zadanie do wykonania.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 namespace Przekonywanie.Shared.Models;
 
 public class TodoItem

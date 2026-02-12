@@ -1,3 +1,16 @@
+/*=====================================================================================
+
+	Przekonywanie.Api
+        Repozytorium TodoItem z in-memory ConcurrentDictionary do operacji CRUD.
+	(C)2009-2026 ABC PRO sp. z o.o.
+	Wszelkie prawa zastrzeżone.
+	http://abcpro.pl
+
+	Autor: (C)2009-2026 ITORG Krzysztof Radzimski
+	http://itorg.pl
+
+  ===================================================================================*/
+
 using System.Collections.Concurrent;
 using Przekonywanie.Shared.Models;
 

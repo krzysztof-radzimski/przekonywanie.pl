@@ -28,7 +28,7 @@ Log.Logger = new LoggerConfiguration()
 
 try
 {
-    Log.Information("Starting Przekonywanie API");
+    Log.Information("Starting Przekonywanie.pl API");
 
     var builder = WebApplication.CreateBuilder(args);
 
@@ -39,7 +39,7 @@ try
     {
         options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
         {
-            Title = "Przekonywanie API",
+            Title = "Przekonywanie.pl API",
             Version = "v1",
             Description = "API backend for Przekonywanie.pl PWA application"
         });
@@ -68,7 +68,7 @@ try
         app.UseSwagger();
         app.UseSwaggerUI(options =>
         {
-            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Przekonywanie API v1");
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Przekonywanie.pl API v1");
         });
     }
 

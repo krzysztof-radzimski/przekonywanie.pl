@@ -1,124 +1,83 @@
-# Przekonywanie.pl
+# Przekonywanie na podstawie Pism
 
-Aplikacja webowa zbudowana w technologii **Blazor WebAssembly** jako **Progressive Web App (PWA)** z obsługą trybu offline. Dane przechowywane lokalnie w IndexedDB synchronizują się z backendem po przywróceniu połączenia z siecią.
+Strona promująca kanał YouTube **[@przekonywanie](https://www.youtube.com/@przekonywanie)** —
+chronologiczne czytanie Biblii, rozważania, audiobooki i muzyka chrześcijańska.
+
+Filmy z playlist są pobierane na żywo przez **InnerTube** (prywatne API YouTube),
+a najnowsze wpisy z bloga przez publiczne API WordPress.com — bez kluczy API i bez limitów Data API.
 
 ## Stos technologiczny
 
-- **.NET 9.0**
-- **Blazor WebAssembly** (standalone PWA)
-- **ASP.NET Core Minimal API** (backend)
-- **DnetIndexedDb** 2.4.1 (IndexedDB dla Blazor)
-- **Serilog** (logowanie)
-- **Swagger / Swashbuckle** (dokumentacja API)
-- **xUnit + NSubstitute** (testy)
-- **GitHub Actions** (CI/CD)
+- **Next.js 15** (App Router) z `output: 'export'` → w pełni statyczna strona (`out/`)
+- **Cloudflare Pages** — hosting statyczny
+- **Cloudflare Pages Functions** (`functions/`) — lekkie proxy na brzegu sieci (edge):
+  pobierają dane z InnerTube / WordPress i cache'ują je w `caches.default`
+- Ręcznie pisany CSS z custom properties (bez Tailwind), self-hostowany font **Gentium Plus** (woff2)
+- Brak bazy danych, brak backendu do utrzymania
 
-## Struktura rozwiązania
+Dlaczego proxy na edge? InnerTube nie zwraca nagłówków CORS, więc nie da się go wołać z przeglądarki.
+Pages Functions wołają je po stronie serwera i cache'ują wynik.
+
+## Struktura
 
 ```
-Przekonywanie.sln
-├── Przekonywanie.Client/          # Blazor WASM (PWA) — frontend
-│   ├── Pages/                     # Komponenty stron
-│   ├── Services/                  # Serwisy (dane, sync, sieć)
-│   └── wwwroot/                   # Zasoby statyczne, manifest, service worker
-├── Przekonywanie.Api/             # ASP.NET Core Web API — backend
-│   ├── Data/                      # Repozytoria danych
-│   ├── Endpoints/                 # Endpointy API
-│   └── Middleware/                # Middleware (obsługa błędów)
-├── Przekonywanie.Shared/          # Współdzielone modele i kontrakty DTO
-├── Przekonywanie.Client.Tests/    # Testy jednostkowe klienta
-├── Przekonywanie.Api.Tests/       # Testy jednostkowe i integracyjne API
-└── Przekonywanie.Shared.Tests/    # Testy modeli współdzielonych
+app/                      # Next.js App Router (layout, strona, globalny CSS)
+components/                # Komponenty React (Hero, Playlists, Lightbox, Blog, …)
+content/site.ts           # ⚙️ CAŁA EDYTOWALNA TREŚĆ — teksty, linki, playlisty
+lib/client.ts             # Typy + fetchery do /api/* + helpery (sierotki, daty)
+functions/
+  _shared/                # InnerTube + helpery HTTP (nie są routami — prefiks "_")
+  api/
+    channel.ts            # GET /api/channel        — dane kanału (avatar, opis)
+    playlist/[id].ts      # GET /api/playlist/:id    — filmy z playlisty
+    playlists.ts          # GET /api/playlists       — wszystkie playlisty kanału
+    blog.ts               # GET /api/blog            — wpisy z WordPress
+public/
+  _routes.json            # mówi Cloudflare, że tylko /api/* uruchamia Functions
+  fonts/ logo.svg hero.mp4 background.jpg download/…
 ```
 
-## Wymagania
+## Edycja treści
 
-- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-- Visual Studio 2022 (17.0+) z zainstalowanym workloadem **ASP.NET and web development**
+Wszystkie teksty, linki, wyróżnione playlisty i SEO są w **[`content/site.ts`](content/site.ts)**.
+Tam zmieniasz bio, tagline, listę zakładek z playlistami itd. — bez dotykania komponentów.
 
-## Uruchamianie w Visual Studio
-
-### 1. Otwarcie rozwiązania
-
-Otwórz plik `Przekonywanie.sln` w Visual Studio.
-
-### 2. Uruchomienie API (backend)
-
-1. W **Solution Explorer** kliknij prawym przyciskiem na projekt **Przekonywanie.Api**.
-2. Wybierz **Set as Startup Project**.
-3. Naciśnij **F5** (lub **Ctrl+F5** bez debuggera).
-4. API uruchomi się domyślnie pod adresem `http://localhost:5188`.
-5. W trybie Development dostępny jest Swagger UI pod adresem `http://localhost:5188/swagger`.
-
-### 3. Uruchomienie klienta (frontend)
-
-1. W **Solution Explorer** kliknij prawym przyciskiem na projekt **Przekonywanie.Client**.
-2. Wybierz **Set as Startup Project**.
-3. Naciśnij **F5** (lub **Ctrl+F5** bez debuggera).
-4. Aplikacja otworzy się w przeglądarce.
-
-### 4. Uruchomienie obu projektów jednocześnie
-
-1. Kliknij prawym przyciskiem na rozwiązanie **Przekonywanie** w Solution Explorer.
-2. Wybierz **Configure Startup Projects...** (lub **Set Startup Projects...**).
-3. Zaznacz **Multiple startup projects**.
-4. Ustaw **Action** na **Start** dla projektów **Przekonywanie.Api** i **Przekonywanie.Client**.
-5. Kliknij **OK** i naciśnij **F5**.
-
-## Uruchamianie z linii poleceń
-
-### Backend API
+## Uruchomienie lokalne
 
 ```bash
-dotnet run --project Przekonywanie.Api
+npm install
+
+# Podgląd produkcyjny (statyka + Functions razem, jak na Cloudflare):
+npm run preview        # = next build + wrangler pages dev out  →  http://127.0.0.1:8788
+
+# Sam frontend (szybki dev, BEZ /api/* — karty filmów się nie załadują):
+npm run dev            # http://localhost:3000
 ```
 
-### Frontend (Blazor WASM)
+> InnerTube działa tylko przez Pages Functions, więc do testu kart filmów używaj `npm run preview`.
+
+## Deploy na Cloudflare Pages
+
+**Wariant A — z linii poleceń (Wrangler):**
 
 ```bash
-dotnet run --project Przekonywanie.Client
+npm run deploy         # = next build + wrangler pages deploy out
 ```
 
-### Budowanie całego rozwiązania
+**Wariant B — integracja z Git (zalecane):**
 
-```bash
-dotnet build
-```
+W panelu Cloudflare Pages utwórz projekt z repozytorium i ustaw:
 
-### Uruchomienie testów
+| Ustawienie | Wartość |
+|---|---|
+| Framework preset | None / Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build output directory | `out` |
 
-```bash
-dotnet test
-```
+Katalog `functions/` w katalogu głównym jest wykrywany automatycznie i kompilowany do edge-routów.
+`public/_routes.json` gwarantuje, że tylko `/api/*` uruchamia Functions — reszta to czysta statyka.
 
-## Architektura offline-first
+## Cache
 
-Aplikacja stosuje strategię **local-first**:
-
-1. Operacje zapisu trafiają najpierw do **IndexedDB** (przeglądarka).
-2. Zmiany kolejkowane są w tabeli `pendingChanges` (typ operacji, encja, timestamp).
-3. Po przywróceniu połączenia `SyncService` wysyła kolejkę do API chronologicznie.
-4. `NetworkStatusService` wykrywa stan sieci przez JS interop (`online`/`offline` events).
-5. `IDataService` automatycznie przełącza się między `ApiDataService` (online) a `LocalDataService` (offline).
-
-## API Endpoints
-
-| Metoda | Endpoint       | Opis                  |
-|--------|----------------|-----------------------|
-| GET    | /api/todos     | Pobierz wszystkie     |
-| GET    | /api/todos/{id}| Pobierz po ID         |
-| POST   | /api/todos     | Utwórz nowy           |
-| PUT    | /api/todos/{id}| Zaktualizuj           |
-| DELETE | /api/todos/{id}| Usuń                  |
-
-## CI/CD
-
-Projekt używa **GitHub Actions**. Pipeline uruchamia się automatycznie przy push/PR na branch `main` i wykonuje:
-
-1. Restore zależności
-2. Build (Release)
-3. Testy (Release)
-
-## Licencja
-
-Projekt prywatny.
+Każdy endpoint cache'uje odpowiedź na brzegu (`caches.default`):
+playlisty ~30 min, kanał/blog/lista playlist ~60 min. Dzięki temu InnerTube nie jest wołane przy każdej wizycie.

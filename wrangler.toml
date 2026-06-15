@@ -1,0 +1,5 @@
+name = "przekonywanie-pl"
+compatibility_date = "2025-01-01"
+
+# Cloudflare Pages: static assets from ./out, edge endpoints from ./functions.
+pages_build_output_dir = "out"

@@ -1,0 +1,112 @@
+// Client-side data layer: types, fetchers against the Cloudflare Pages
+// Functions (/api/*), and Polish typography helpers.
+
+export interface Video {
+  id: string;
+  title: string;
+  lengthText: string;
+  viewsText: string;
+  publishedText: string;
+  thumbnail: string;
+}
+
+export interface Playlist {
+  id: string;
+  title: string;
+  description: string;
+  videoCount: string;
+  viewsText: string;
+  videos: Video[];
+}
+
+export interface Channel {
+  title: string;
+  description: string;
+  avatar: string;
+  banner: string;
+  subscribersText: string;
+  videosText: string;
+  handle: string;
+}
+
+export interface PlaylistTile {
+  id: string;
+  title: string;
+  videoCount: string;
+  thumbnail: string;
+}
+
+export interface BlogPost {
+  title: string;
+  url: string;
+  excerpt: string;
+  thumbnail: string | null;
+  date: string;
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  return (await res.json()) as T;
+}
+
+export const fetchPlaylist = (id: string) => getJson<Playlist>(`/api/playlist/${id}`);
+export const fetchChannel = () => getJson<Channel>(`/api/channel`);
+export const fetchPlaylists = () => getJson<{ playlists: PlaylistTile[] }>(`/api/playlists`);
+export const fetchBlog = () => getJson<{ posts: BlogPost[] }>(`/api/blog`);
+
+// ── Polish typography ────────────────────────────────────────────────────
+
+const NBSP = " ";
+
+// Glue single-letter words (i o w z a u) to the next word with a non-breaking
+// space so they never end a line ("sierotki"). Operates on plain strings.
+// Uses a zero-width lookbehind so the preceding boundary is NOT consumed —
+// otherwise adjacent orphans ("o i z Pisma") would skip every other one.
+const ORPHAN_RE = /(?<=^|[\s(„"])([aiouwzAIOUWZ])[ \t]+/g;
+
+export function fixOrphans(text: string): string {
+  if (!text) return text;
+  return text.replace(ORPHAN_RE, (_m, letter) => `${letter}${NBSP}`);
+}
+
+// Normalize decorated YouTube titles: fold mathematical/styled unicode letters
+// to plain Latin (NFKC) and strip emoji / enclosed symbols / decoration, while
+// keeping Polish diacritics. "⌛ 🅲🅲🅱 ✝️ Od początku do końca" → "Od początku do końca".
+const DECORATION_RE =
+  /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{24FF}\u{1D000}-\u{1D24F}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu;
+
+// Squared / circled "emoji letters" (🅰🅱🅲 …) carry meaning. Fold a run back to
+// plain letters when it spells a word (≥4 letters, e.g. ADWENT), but drop short
+// decorative tags (CCB, TFB) that just duplicate the title text.
+const ENCLOSED_RUN = /[\u{1F130}-\u{1F149}\u{1F150}-\u{1F169}\u{1F170}-\u{1F189}]+/gu;
+function foldEnclosed(s: string): string {
+  return s.replace(ENCLOSED_RUN, (run) => {
+    let letters = "";
+    for (const ch of run) {
+      const cp = ch.codePointAt(0) ?? 0;
+      if (cp >= 0x1f170) letters += String.fromCharCode(65 + (cp - 0x1f170));
+      else if (cp >= 0x1f150) letters += String.fromCharCode(65 + (cp - 0x1f150));
+      else letters += String.fromCharCode(65 + (cp - 0x1f130));
+    }
+    return letters.length >= 4 ? letters : "";
+  });
+}
+
+export function cleanTitle(s: string): string {
+  if (!s) return s;
+  const stripped = foldEnclosed(s).normalize("NFKC").replace(DECORATION_RE, "");
+  const trimmed = stripped
+    .replace(/\s+/g, " ")
+    .replace(/^[\s|·•:–—-]+|[\s|·•:–—-]+$/g, "")
+    .trim();
+  return trimmed || s;
+}
+
+// Format a YouTube ISO date string ("2025-09-01T...") to Polish long form.
+export function formatDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+}

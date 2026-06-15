@@ -47,23 +47,39 @@ export interface PlaylistTile {
   thumbnail: string;
 }
 
-async function browse(body: Record<string, unknown>): Promise<any> {
-  const res = await fetch(`${BASE}/browse?key=${INNERTUBE_KEY}&prettyPrint=false`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      accept: "application/json",
-      origin: "https://www.youtube.com",
-      referer: "https://www.youtube.com/",
-      "user-agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      "x-youtube-client-name": "1",
-      "x-youtube-client-version": CLIENT.clientVersion,
-    },
-    body: JSON.stringify({ context: { client: CLIENT }, ...body }),
-  });
-  if (!res.ok) throw new Error(`InnerTube browse -> HTTP ${res.status}`);
-  return res.json();
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// InnerTube intermittently returns a 5xx (or a network blip) when called from
+// datacenter IPs. Retry a few times with a short backoff so a single bad roll
+// doesn't surface to the visitor as "failed to load".
+async function browse(body: Record<string, unknown>, attempts = 3): Promise<any> {
+  let lastErr: unknown = new Error("InnerTube browse failed");
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(`${BASE}/browse?key=${INNERTUBE_KEY}&prettyPrint=false`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json",
+          origin: "https://www.youtube.com",
+          referer: "https://www.youtube.com/",
+          "user-agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+          "x-youtube-client-name": "1",
+          "x-youtube-client-version": CLIENT.clientVersion,
+        },
+        body: JSON.stringify({ context: { client: CLIENT }, ...body }),
+      });
+      if (res.ok) return await res.json();
+      lastErr = new Error(`InnerTube browse -> HTTP ${res.status}`);
+    } catch (e) {
+      lastErr = e;
+    }
+    if (i < attempts - 1) await sleep(180 * (i + 1));
+  }
+  throw lastErr;
 }
 
 function last<T>(arr: T[] | undefined | null): T | undefined {
@@ -170,9 +186,17 @@ function findContinuationToken(items: any[]): string {
 const MAX_PAGES = 5; // ~100 items/page -> up to ~500 videos
 
 export async function getPlaylist(playlistId: string): Promise<Playlist> {
-  const json = await browse({ browseId: "VL" + playlistId });
+  let json = await browse({ browseId: "VL" + playlistId });
+  let firstItems = collectItems(json);
 
-  const firstItems = collectItems(json);
+  // Datacenter IPs sometimes get an empty/consent response even with HTTP 200;
+  // re-fetch a couple of times before giving up so the playlist still loads.
+  for (let i = 0; i < 2 && firstItems.length === 0; i++) {
+    await sleep(200);
+    json = await browse({ browseId: "VL" + playlistId });
+    firstItems = collectItems(json);
+  }
+
   const videos: Video[] = firstItems
     .map(parseLockup)
     .filter((v): v is Video => v !== null);

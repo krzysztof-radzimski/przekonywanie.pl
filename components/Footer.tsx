@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -39,8 +40,15 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <div className="container">
+        <div className="container footer__bottom-row">
           <p>{site.footer.copyright}</p>
+          <p className="footer__legal">
+            <a href={site.legal.privacyUrl}>{site.footer.privacy}</a>
+            <span className="footer__legal-sep" aria-hidden="true">·</span>
+            <CookieSettingsButton className="footer__linkbtn">
+              {site.footer.cookieSettings}
+            </CookieSettingsButton>
+          </p>
         </div>
       </div>
     </footer>

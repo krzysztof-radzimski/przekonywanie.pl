@@ -2,18 +2,31 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { fetchPlaylist, fetchPlaylists, fixOrphans, cleanTitle } from "@/lib/client";
+import { fetchPlaylist, fetchPlaylists, fixOrphans, cleanTitle, foldText } from "@/lib/client";
 import type { Playlist, PlaylistTile, Video } from "@/lib/client";
 import Reveal from "./Reveal";
 import VideoCard from "./VideoCard";
 import Lightbox from "./Lightbox";
-import { ArrowRightIcon, PlaylistIcon } from "./Icons";
+import { ArrowRightIcon, PlaylistIcon, SearchIcon, CloseIcon } from "./Icons";
 
 const ALL = "__all__";
 const PAGE = 12;
+// Channel's hidden "all uploads" playlist (UU… mirrors the UC… channel id) —
+// one fetch yields every public video, which we then search client-side.
+const UPLOADS_ID = "UU" + site.channelId.slice(2);
+const RESULT_CAP = 24;
 
 function ytPlaylistUrl(id: string) {
   return `https://www.youtube.com/playlist?list=${id}`;
+}
+
+// Polish plural for "film" (1 film, 2–4 filmy, 5+ filmów).
+function plVideos(n: number): string {
+  const t = n % 10;
+  const h = n % 100;
+  if (n === 1) return "film";
+  if (t >= 2 && t <= 4 && (h < 10 || h >= 20)) return "filmy";
+  return "filmów";
 }
 
 // Playlist thumbnail with a branded fallback for playlists that have no image
@@ -55,9 +68,10 @@ export default function Playlists() {
   const [modal, setModal] = useState<Video | null>(null);
   const [expanded, setExpanded] = useState(false);
 
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-  const tabEls = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [query, setQuery] = useState("");
+  const [allVideos, setAllVideos] = useState<Video[] | null>(null);
+  const [uploadsErr, setUploadsErr] = useState(false);
+
   const loadedRef = useRef<Set<string>>(new Set());
   const inflightRef = useRef<Set<string>>(new Set());
 
@@ -73,6 +87,7 @@ export default function Playlists() {
   const loadFeatured = useCallback(async (id: string) => {
     if (loadedRef.current.has(id) || inflightRef.current.has(id)) return;
     inflightRef.current.add(id);
+    setErrored((e) => ({ ...e, [id]: false }));
     setLoading((s) => ({ ...s, [id]: true }));
     try {
       const data = await fetchPlaylist(id);
@@ -102,6 +117,46 @@ export default function Playlists() {
     }
   }, []);
 
+  // Let the visitor re-try a tab that failed to load.
+  const retry = useCallback(
+    (id: string) => {
+      loadedRef.current.delete(id);
+      setErrored((e) => ({ ...e, [id]: false }));
+      if (id === ALL) loadAll();
+      else loadFeatured(id);
+    },
+    [loadAll, loadFeatured]
+  );
+
+  // Lazily fetch every public upload once, then search runs purely client-side.
+  const loadUploads = useCallback(async () => {
+    if (loadedRef.current.has(UPLOADS_ID) || inflightRef.current.has(UPLOADS_ID)) return;
+    inflightRef.current.add(UPLOADS_ID);
+    setUploadsErr(false);
+    try {
+      const data = await fetchPlaylist(UPLOADS_ID);
+      loadedRef.current.add(UPLOADS_ID);
+      setAllVideos(data.videos);
+    } catch {
+      setUploadsErr(true);
+    } finally {
+      inflightRef.current.delete(UPLOADS_ID);
+    }
+  }, []);
+
+  const q = query.trim();
+  const isSearching = q.length >= 2;
+  const results = useMemo(() => {
+    if (!isSearching || !allVideos) return [];
+    const key = foldText(q);
+    return allVideos.filter((v) => foldText(cleanTitle(v.title)).includes(key));
+  }, [isSearching, allVideos, q]);
+
+  const onSearch = (value: string) => {
+    setQuery(value);
+    if (value.trim().length >= 2) loadUploads();
+  };
+
   useEffect(() => {
     setExpanded(false);
     if (activeId === ALL) loadAll();
@@ -119,42 +174,6 @@ export default function Playlists() {
     if (!publicIds.has(activeId)) setActiveId(visibleFeatured[0]?.id ?? ALL);
   }, [publicIds, activeId, visibleFeatured]);
 
-  // Sliding gold underline — moves to the active tab; centers it horizontally
-  // within the strip only (never scrolls the page).
-  const placeIndicator = useCallback(() => {
-    const el = tabEls.current[activeId];
-    const ind = indicatorRef.current;
-    if (el && ind) {
-      ind.style.width = `${el.offsetWidth}px`;
-      ind.style.transform = `translateX(${el.offsetLeft}px)`;
-    }
-  }, [activeId]);
-
-  const centerTab = useCallback((id: string) => {
-    const c = tabsRef.current;
-    const el = tabEls.current[id];
-    if (!c || !el) return;
-    const target = el.offsetLeft - c.clientWidth / 2 + el.offsetWidth / 2;
-    c.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
-  }, []);
-
-  useEffect(() => {
-    placeIndicator();
-    const t = setTimeout(placeIndicator, 300); // re-measure after font swap
-    return () => clearTimeout(t);
-  }, [activeId, placeIndicator, cache, tiles]);
-
-  useEffect(() => {
-    const onResize = () => placeIndicator();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [placeIndicator]);
-
-  const onTab = (id: string) => {
-    setActiveId(id);
-    requestAnimationFrame(() => centerTab(id));
-  };
-
   function skeletons(n: number) {
     return Array.from({ length: n }).map((_, i) => (
       <div className="skeleton" key={i}>
@@ -168,17 +187,22 @@ export default function Playlists() {
   function renderFeatured() {
     const data = cache[activeId];
     const isError = errored[activeId];
+    const isLoading = loading[activeId];
     if (isError && !data) {
       return (
         <p className="state-msg">
           Nie udało się wczytać playlisty.{" "}
+          <button className="link link--btn" onClick={() => retry(activeId)}>
+            Spróbuj ponownie
+          </button>{" "}
+          <span className="state-msg__sep">·</span>{" "}
           <a className="link" href={ytPlaylistUrl(activeId)} target="_blank" rel="noopener noreferrer">
             Otwórz na YouTube <ArrowRightIcon />
           </a>
         </p>
       );
     }
-    if (!data) return <div className="video-grid">{skeletons(6)}</div>;
+    if (!data || isLoading) return <div className="video-grid">{skeletons(6)}</div>;
 
     const videos = expanded ? data.videos : data.videos.slice(0, PAGE);
     return (
@@ -206,7 +230,14 @@ export default function Playlists() {
 
   function renderAll() {
     if (errored[ALL] && !tiles) {
-      return <p className="state-msg">Nie udało się wczytać listy playlist.</p>;
+      return (
+        <p className="state-msg">
+          Nie udało się wczytać listy playlist.{" "}
+          <button className="link link--btn" onClick={() => retry(ALL)}>
+            Spróbuj ponownie
+          </button>
+        </p>
+      );
     }
     if (!tiles) {
       return <div className="all-grid">{skeletons(6)}</div>;
@@ -228,6 +259,44 @@ export default function Playlists() {
     );
   }
 
+  function renderSearch() {
+    if (uploadsErr && !allVideos) {
+      return (
+        <p className="state-msg">
+          Nie udało się wczytać filmów.{" "}
+          <button className="link link--btn" onClick={loadUploads}>
+            Spróbuj ponownie
+          </button>
+        </p>
+      );
+    }
+    if (!allVideos) return <div className="video-grid">{skeletons(6)}</div>;
+    if (results.length === 0) {
+      return (
+        <p className="state-msg">
+          Brak wyników dla „{q}”.{" "}
+          <a className="link" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
+            Szukaj na kanale YouTube <ArrowRightIcon />
+          </a>
+        </p>
+      );
+    }
+    const shown = results.slice(0, RESULT_CAP);
+    return (
+      <>
+        <p className="search__count">
+          Znaleziono {results.length} {plVideos(results.length)} dla „{q}”
+          {results.length > RESULT_CAP ? ` — pokazano pierwsze ${RESULT_CAP}` : ""}.
+        </p>
+        <div className="video-grid">
+          {shown.map((v) => (
+            <VideoCard key={v.id} video={v} onOpen={setModal} />
+          ))}
+        </div>
+      </>
+    );
+  }
+
   return (
     <section className="section section--light" id="odcinki">
       <div className="container">
@@ -240,37 +309,58 @@ export default function Playlists() {
           </div>
         </Reveal>
 
-        <div className="tabs__wrap">
-          <div className="tabs" ref={tabsRef} role="group" aria-label="Wybierz playlistę">
-            {visibleFeatured.map((pl) => (
-              <button
-                key={pl.id}
-                ref={(el) => {
-                  tabEls.current[pl.id] = el;
-                }}
-                className={`tab ${activeId === pl.id ? "is-active" : ""}`}
-                aria-current={activeId === pl.id ? "true" : undefined}
-                onClick={() => onTab(pl.id)}
-              >
-                {pl.name}
-              </button>
-            ))}
+        <div className="searchbar">
+          <SearchIcon className="searchbar__icon" />
+          <input
+            type="text"
+            inputMode="search"
+            className="searchbar__input"
+            placeholder="Szukaj odcinka… (np. Koheleta, Dzieje, Psalm)"
+            value={query}
+            onChange={(e) => onSearch(e.target.value)}
+            aria-label="Szukaj odcinka"
+          />
+          {query && (
             <button
-              ref={(el) => {
-                tabEls.current[ALL] = el;
-              }}
-              className={`tab ${activeId === ALL ? "is-active" : ""}`}
-              aria-current={activeId === ALL ? "true" : undefined}
-              onClick={() => onTab(ALL)}
+              type="button"
+              className="searchbar__clear"
+              onClick={() => setQuery("")}
+              aria-label="Wyczyść wyszukiwanie"
             >
-              {site.playlists.allTabLabel}
+              <CloseIcon />
             </button>
-            <span className="tab-indicator" ref={indicatorRef} />
-          </div>
-          <span className="tabs__line" />
+          )}
         </div>
 
-        {activeId === ALL ? renderAll() : renderFeatured()}
+        {isSearching ? (
+          renderSearch()
+        ) : (
+          <>
+            <div className="tabs" role="group" aria-label="Wybierz playlistę">
+              {visibleFeatured.map((pl) => (
+                <button
+                  key={pl.id}
+                  type="button"
+                  className={`tab ${activeId === pl.id ? "is-active" : ""}`}
+                  aria-pressed={activeId === pl.id}
+                  onClick={() => setActiveId(pl.id)}
+                >
+                  {pl.name}
+                </button>
+              ))}
+              <button
+                type="button"
+                className={`tab ${activeId === ALL ? "is-active" : ""}`}
+                aria-pressed={activeId === ALL}
+                onClick={() => setActiveId(ALL)}
+              >
+                {site.playlists.allTabLabel}
+              </button>
+            </div>
+
+            {activeId === ALL ? renderAll() : renderFeatured()}
+          </>
+        )}
       </div>
 
       {modal && <Lightbox video={modal} onClose={() => setModal(null)} />}

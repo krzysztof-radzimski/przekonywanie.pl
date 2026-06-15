@@ -44,10 +44,23 @@ export interface BlogPost {
   date: string;
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
-  return (await res.json()) as T;
+// Fetch JSON with a couple of retries — the API proxies a flaky upstream
+// (InnerTube), so an occasional 5xx/blip is expected and retrying hides it.
+async function getJson<T>(url: string, retries = 2): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { accept: "application/json" } });
+      if (res.ok) return (await res.json()) as T;
+      lastErr = new Error(`${url} -> HTTP ${res.status}`);
+      // Client errors (bad id, etc.) won't recover on retry.
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) throw lastErr;
+    } catch (e) {
+      lastErr = e;
+    }
+    if (attempt < retries) await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+  }
+  throw lastErr;
 }
 
 export const fetchPlaylist = (id: string) => getJson<Playlist>(`/api/playlist/${id}`);
@@ -101,6 +114,17 @@ export function cleanTitle(s: string): string {
     .replace(/^[\s|·•:–—-]+|[\s|·•:–—-]+$/g, "")
     .trim();
   return trimmed || s;
+}
+
+// Accent- and case-insensitive key for search matching, e.g. "Księga" and
+// "ksiega" both fold to "ksiega". NFD strips most diacritics; Polish "ł" has no
+// combining form, so it is mapped explicitly.
+export function foldText(s: string): string {
+  return (s || "")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/ł/g, "l");
 }
 
 // Format a YouTube ISO date string ("2025-09-01T...") to Polish long form.

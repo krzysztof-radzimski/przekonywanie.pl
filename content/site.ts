@@ -108,6 +108,14 @@ export const site = {
     mission: "Wierzę, więc jestem…",
     copyright: "© 2026 Krzysztof Radzimski · Przekonywanie na podstawie Pism",
     privacy: "Polityka prywatności",
+    cookieSettings: "Ustawienia plików cookie",
+  },
+
+  // Dane do polityki prywatności.
+  legal: {
+    privacyUrl: "/polityka-prywatnosci/",
+    contactEmail: "info@kosciol-jezusa.pl",
+    updated: "15 czerwca 2026",
   },
 
   nav: [

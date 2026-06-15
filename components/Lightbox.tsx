@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Video } from "@/lib/client";
-import { fixOrphans } from "@/lib/client";
+import { fixOrphans, cleanTitle } from "@/lib/client";
+import { useConsent, setConsent } from "@/lib/consent";
 import { CloseIcon } from "./Icons";
 
 const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -12,6 +13,13 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const validId = VALID_ID.test(video.id);
+  const title = cleanTitle(video.title);
+
+  // The YouTube embed is the only third-party that can set cookies, so it is
+  // loaded only once the visitor consents — globally (banner) or right here.
+  const consent = useConsent();
+  const [allowHere, setAllowHere] = useState(false);
+  const showVideo = validId && (consent === "accepted" || allowHere);
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;
@@ -61,20 +69,51 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={video.title}>
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={title}>
       <div className="lightbox__overlay" onClick={onClose} />
       <div className="lightbox__panel" ref={panelRef}>
         <button ref={closeRef} className="lightbox__close" onClick={onClose} aria-label="Zamknij odtwarzacz">
           <CloseIcon />
         </button>
         <div className="lightbox__frame">
-          {validId ? (
+          {showVideo ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`}
-              title={video.title}
+              title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
+          ) : validId ? (
+            <div
+              className="lightbox__consent"
+              style={{ backgroundImage: `url(${video.thumbnail})` }}
+            >
+              <div className="lightbox__consent-inner">
+                <p className="lightbox__consent-text">
+                  Ten materiał jest osadzony z YouTube. Odtworzenie połączy Cię z serwerami Google
+                  i może zapisać pliki cookie zgodnie z polityką prywatności Google.
+                </p>
+                <div className="lightbox__consent-actions">
+                  <button
+                    className="btn btn--gold"
+                    onClick={() => {
+                      setConsent("accepted");
+                      setAllowHere(true);
+                    }}
+                  >
+                    Załaduj film z YouTube
+                  </button>
+                  <a
+                    className="btn btn--ghost"
+                    href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Otwórz na YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
           ) : (
             <a
               className="lightbox__fallback"
@@ -86,7 +125,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
             </a>
           )}
         </div>
-        <p className="lightbox__title">{fixOrphans(video.title)}</p>
+        <p className="lightbox__title">{fixOrphans(title)}</p>
       </div>
     </div>,
     document.body

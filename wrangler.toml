@@ -1,4 +1,4 @@
-name = "przekonywanie-pl"
+name = "przekonywanie"
 compatibility_date = "2025-01-01"
 
 # Cloudflare Pages: static assets from ./out, edge endpoints from ./functions.

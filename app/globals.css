@@ -90,6 +90,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
 }
 body {
   font-family: var(--font-serif);
@@ -201,7 +202,8 @@ p { text-wrap: pretty; }
 .btn--ghost {
   border: 1px solid var(--caramel); color: var(--ink); background: transparent;
 }
-.section--dark .btn--ghost, .hero .btn--ghost { color: var(--cream); }
+.section--dark .btn--ghost, .hero .btn--ghost,
+.cookie .btn--ghost, .lightbox .btn--ghost { color: var(--cream); }
 .btn--ghost:hover { background: rgba(190, 158, 115, 0.12); transform: translateY(-1px); }
 .btn--block { width: 100%; justify-content: center; }
 
@@ -611,7 +613,7 @@ p { text-wrap: pretty; }
   flex: 1; min-width: 0; border: 0; background: none; outline: none;
   font-family: var(--font-sans); font-size: 0.95rem; color: var(--ink); padding: 0.62rem 0.2rem;
 }
-.searchbar__input::placeholder { color: var(--ink-muted); opacity: 0.85; }
+.searchbar__input::placeholder { color: var(--ink-muted); opacity: 1; }
 .searchbar__clear {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   width: 1.9rem; height: 1.9rem; border-radius: 999px; border: 0; background: none;
@@ -681,6 +683,30 @@ p { text-wrap: pretty; }
 .legal__table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 460px; }
 .legal__table th, .legal__table td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }
 .legal__table th { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; color: var(--ink-muted); }
+
+/* ═══ DARK MODE (prefers-color-scheme) ═════════════════════════════════ */
+/* The "espresso" zones (nav, hero, reading-plan, footer, lightbox, cookie,
+   sub-page header) are dark in both themes. In dark mode we only re-tone the
+   "parchment" (light) zones and their card surfaces — keeping the gold accents
+   and the alternating two-zone rhythm. `--cream` is left untouched because it
+   doubles as the text colour on the always-dark zones. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --parchment-bg: #221911;     /* light-section bg → warm near-black, lifted from espresso */
+    --ink: #f0e7d5;              /* primary text */
+    --ink-muted: #c0af8e;        /* secondary text (AA ≥ 6:1 on the surfaces below) */
+    --border-light: #41331f;
+    --gold-text: #e7c452;        /* links/eyebrows — brighter gold for AA on dark */
+    --card-hover: #362819;
+    --rule: rgba(201, 162, 39, 0.45);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+  }
+  /* Card/control surfaces that literally used --cream on the light zones. */
+  .video-card, .skeleton, .tile, .folio, .blog-card, .tab, .searchbar, .legal code {
+    background: #2d2215;
+  }
+}
 
 /* ── Reduced motion ────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

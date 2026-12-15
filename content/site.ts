@@ -7,6 +7,7 @@ export interface FeaturedPlaylist {
   id: string;
   name: string;
   blurb: string;
+  cover: string;
 }
 
 export const site = {
@@ -20,13 +21,12 @@ export const site = {
     name: "Przekonywanie",
     nameAccent: "na podstawie Pism",
     fullName: "Przekonywanie na podstawie Pism",
-    eyebrow: "Kanał YouTube · Czytanie Biblii",
   },
 
   hero: {
-    primaryCta: "Subskrybuj na YouTube",
-    secondaryCta: "Oglądaj odcinki",
-    scrollLabel: "Przewiń",
+    description: "Codzienne czytanie Biblii, rozważania o wierze i odpowiedzi na pytania o trudne fragmenty Pisma.",
+    primaryCta: "Najnowszy odcinek",
+    secondaryCta: "Kanał YouTube",
   },
 
   about: {
@@ -38,50 +38,50 @@ export const site = {
       "Celem kanału jest ukazanie wiarygodności Biblii i jej mocy do przekonywania sumień, kształtowania myślenia i prowadzenia do spotkania z żywym Bogiem. Treści kierowane są zarówno do osób poszukujących, jak i do tych, którzy pragną pogłębić swoją znajomość Pisma i żyć zgodnie z jego nauką.",
       "Codzienne czytanie Biblii, tematyczne cykle, audiobooki i muzyka chrześcijańska — wszystko po to, by pomóc zrozumieć Boży plan zbawienia dla całej ludzkości.",
     ],
-    stats: [
-      { number: "17", caption: "Playlist" },
-      { number: "Codziennie", caption: "Nowe odcinki" },
-      { number: "Pismo", caption: "W centrum" },
-    ],
   },
 
   playlists: {
-    eyebrow: "Oglądaj",
-    title: "Playlisty",
-    subtitle: "Wybierz cykl i zanurz się w Słowie.",
+    title: "Serie na kanale",
+    latest: "Najnowsze odcinki",
     allTabLabel: "Wszystkie playlisty",
-    allOnYouTube: "Zobacz wszystkie na YouTube",
-    showMore: "Pokaż więcej",
-    // Wyróżnione cykle — każdy to osobna zakładka z siatką filmów.
+    allOnYouTube: "Zobacz na YouTube",
+    showMore: "Pokaż więcej odcinków",
+    // Kolejność okładek na stronie głównej. Lista publicznych serii pochodzi z kanału.
     featured: [
       {
         id: "PLiPYfFdHZSWe_EBaIYoS-8_tP0ubDOHTS",
         name: "Chronologiczne czytanie Biblii",
+        cover: "/images/scripture.webp",
         blurb: "Całe Pismo po kolei, dzień po dniu.",
       },
       {
         id: "PLiPYfFdHZSWeg8gnkFkJ3BV-w-7iITb3v",
         name: "Wędrówka Pielgrzyma",
+        cover: "/images/pilgrim.webp",
         blurb: "Ponadczasowa alegoria Johna Bunyana.",
       },
       {
         id: "PLiPYfFdHZSWehqoSwmkI-Pt5rqgFwl1kf",
         name: "Podstawy wiary",
+        cover: "/images/faith.webp",
         blurb: "Fundamenty chrześcijańskiej wiary.",
       },
       {
         id: "PLiPYfFdHZSWdrRDVqKl38MbMqRwzehICj",
         name: "Trudne fragmenty Biblii",
+        cover: "/images/scholar.webp",
         blurb: "Wyjaśnienia niełatwych miejsc Pisma.",
       },
       {
         id: "PLiPYfFdHZSWdifQ3cSyOFeLOW_Mi-v7EE",
         name: "Rozważania biblijne",
+        cover: "/images/garden.webp",
         blurb: "Medytacje nad Słowem.",
       },
       {
         id: "PLiPYfFdHZSWf7f8ImvqsjJ_0jeksb4cEQ",
         name: "Muzyka chrześcijańska",
+        cover: "/images/music.webp",
         blurb: "Uwielbienie i pieśni.",
       },
     ] as FeaturedPlaylist[],
@@ -93,7 +93,6 @@ export const site = {
     description:
       "Czytaj codziennie Pismo Święte w przekładzie Edycji św. Pawła, zgodnie z chronologicznym planem. Pobierz i wydrukuj listę na każdy dzień.",
     cta: "Pobierz plan (PDF)",
-    byline: "PDF · do druku",
     file: "/download/Chronologiczny-plan-czytania-Biblii.pdf",
   },
 
@@ -119,10 +118,11 @@ export const site = {
   },
 
   nav: [
-    { label: "O kanale", href: "/#o-kanale" },
+    { label: "Serie", href: "/#serie" },
     { label: "Odcinki", href: "/#odcinki" },
-    { label: "Plan", href: "/#plan" },
+    { label: "Plan czytania", href: "/#plan" },
     { label: "Blog", href: "/blog/" },
+    { label: "O kanale", href: "/#o-kanale" },
   ],
 
   seo: {

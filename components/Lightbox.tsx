@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import type { Video } from "@/lib/client";
 import { fixOrphans, cleanTitle } from "@/lib/client";
 import { useConsent, setConsent } from "@/lib/consent";
-import { CloseIcon } from "./Icons";
+import { ArrowUpRightIcon, CloseIcon } from "./Icons";
 
 const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
 const VALID_PLAYLIST = /^[A-Za-z0-9_-]{12,80}$/;
@@ -44,6 +44,7 @@ export default function Lightbox({ video, onClose, playlist = false }: Props) {
       document.querySelector(".nav, .subhead"),
       document.getElementById("main"),
       document.querySelector(".footer"),
+      document.querySelector(".cookie"),
     ].filter((el): el is HTMLElement => el !== null);
     bg.forEach((el) => el.setAttribute("inert", ""));
 
@@ -137,7 +138,14 @@ export default function Lightbox({ video, onClose, playlist = false }: Props) {
             </a>
           )}
         </div>
-        <p className="lightbox__title">{fixOrphans(title)}</p>
+        <p className="lightbox__title">
+          {fixOrphans(title)}
+          {showVideo && (
+            <a className="link" href={watchUrl} target="_blank" rel="noopener noreferrer">
+              Otwórz na YouTube <ArrowUpRightIcon />
+            </a>
+          )}
+        </p>
       </div>
     </div>,
     document.body

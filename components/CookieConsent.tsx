@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { getConsent, setConsent, onConsentOpen } from "@/lib/consent";
+import { getConsent, setConsent, onConsentChange, onConsentOpen } from "@/lib/consent";
 
 export default function CookieConsent() {
   const [open, setOpen] = useState(false);
@@ -11,7 +11,12 @@ export default function CookieConsent() {
   useEffect(() => {
     // Show on first visit (no choice yet); also re-openable from the footer.
     if (getConsent() === null) setOpen(true);
-    return onConsentOpen(() => setOpen(true));
+    const unsubscribeOpen = onConsentOpen(() => setOpen(true));
+    const unsubscribeChange = onConsentChange(() => setOpen(false));
+    return () => {
+      unsubscribeOpen();
+      unsubscribeChange();
+    };
   }, []);
 
   useEffect(() => {
@@ -32,19 +37,12 @@ export default function CookieConsent() {
 
   if (!open) return null;
 
-  const choose = (v: "accepted" | "rejected") => {
-    setConsent(v);
-    setOpen(false);
-  };
-
   return (
     <div ref={bannerRef} className="cookie" role="dialog" aria-label="Zgoda na pliki cookie" aria-live="polite">
       <div className="cookie__inner">
         <div className="cookie__text">
-          <strong className="cookie__title">Pliki cookie</strong>
           <p>
-            Ta strona nie używa własnych cookies analitycznych ani marketingowych. Pliki cookie
-            ustawiają się dopiero, gdy odtworzysz osadzony film z YouTube (Google). Szczegóły w{" "}
+            Odtwarzanie filmów z YouTube może zapisywać pliki cookie. Szczegóły w{" "}
             <a className="link" href={site.legal.privacyUrl}>
               Polityce prywatności
             </a>
@@ -52,10 +50,10 @@ export default function CookieConsent() {
           </p>
         </div>
         <div className="cookie__actions">
-          <button className="btn btn--ghost btn--sm" onClick={() => choose("rejected")}>
+          <button className="btn btn--ghost btn--sm" onClick={() => setConsent("rejected")}>
             Tylko niezbędne
           </button>
-          <button className="btn btn--gold btn--sm" onClick={() => choose("accepted")}>
+          <button className="btn btn--gold btn--sm" onClick={() => setConsent("accepted")}>
             Akceptuję
           </button>
         </div>

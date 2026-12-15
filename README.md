@@ -3,7 +3,7 @@
 Strona promująca kanał YouTube **[@przekonywanie](https://www.youtube.com/@przekonywanie)** —
 chronologiczne czytanie Biblii, rozważania, audiobooki i muzyka chrześcijańska.
 
-Filmy z playlist są pobierane na żywo przez **InnerTube**. Wpisy i podstrony bloga są
+Filmy i publiczne playlisty są pobierane przez **InnerTube**. Wpisy i podstrony bloga są
 generowane podczas budowania witryny z plików w `content/blog/`.
 
 ## Stos technologiczny
@@ -22,7 +22,7 @@ Pages Functions wołają je po stronie serwera i cache'ują wynik.
 
 ```
 app/                      # Next.js App Router (layout, strona, globalny CSS)
-components/                # Komponenty React (Hero, Playlists, Lightbox, Blog, …)
+components/               # Komponenty React (Channel, Hero, Playlists, Lightbox, Blog, …)
 content/site.ts           # Teksty, linki i playlisty strony głównej
 content/blog/posts/       # Artykuły bloga
 content/blog/pages/       # Podstrony informacyjne bloga
@@ -36,12 +36,21 @@ functions/
 public/
   _routes.json            # mówi Cloudflare, że tylko /api/* uruchamia Functions
   blog-media/             # Okładki, zdjęcia i dokumenty bloga
-  fonts/ logo.svg hero.mp4 background.jpg download/…
+  images/                 # Panorama strony głównej i okładki serii
+  fonts/ logo.svg download/…
 ```
 
 ## Edycja treści
 
 Teksty strony głównej, linki, wyróżnione playlisty i podstawowe SEO są w [content/site.ts](content/site.ts).
+W `playlists.featured` kolejność wpisów wyznacza kolejność okładek. Pole `cover` wskazuje
+lokalny plik w `public/images/`. Zobacz [opis ilustracji i polecenia do ich odtworzenia](docs/artwork.md).
+
+Przycisk „Najnowszy odcinek” i wyszukiwarka korzystają z tej samej listy filmów kanału.
+Wyszukiwanie obejmuje tytuły zwrócone przez API. Link w wynikach pozwala szukać dalej
+na YouTube. Po wybraniu serii strona pobiera jej odcinki i zapamiętuje je do odświeżenia.
+Odtwarzacz YouTube ładuje się dopiero po uzyskaniu zgody. Jeśli API jest niedostępne,
+pozostają bezpośrednie odnośniki do filmów kanału i wyróżnionych playlist.
 
 Nowy wpis dodasz jako plik Markdown w `content/blog/posts/`. Nazwa pliku bez rozszerzenia
 staje się adresem wpisu. Dla `moj-wpis.md` adresem będzie `/blog/moj-wpis/`.

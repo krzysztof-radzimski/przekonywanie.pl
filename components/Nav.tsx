@@ -1,65 +1,98 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { YouTubeIcon, MenuIcon, CloseIcon } from "./Icons";
+import { YouTubeIcon, MenuIcon, CloseIcon, SearchIcon } from "./Icons";
+
+const links = [{ label: "Start", href: "/#top" }, ...site.nav];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("/#top");
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const sections = links.flatMap(({ href }) => {
+      const element = document.getElementById(href === site.blogUrl ? "blog" : href.slice(2));
+      return element ? [{ href, element }] : [];
+    });
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = sections.filter(({ element }) => atEnd || element.getBoundingClientRect().top <= 110);
+      setActive(current.at(-1)?.href ?? "/#top");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="container nav__inner">
-        <a className="nav__brand" href="#top" aria-label={site.brand.fullName}>
-          <img src="/logo.svg" alt="" width={34} height={34} />
-          <span className="nav__wordmark">{site.brand.name}</span>
-        </a>
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
-        <nav className="nav__links" aria-label="Główna nawigacja">
-          {site.nav.map((item) => (
-            <a key={item.href} className="nav__link" href={item.href}>
-              {item.label}
-            </a>
-          ))}
+  const items = links.map(({ href, label }) => (
+    <a key={href} className="nav__link" href={href} aria-current={active === href ? "location" : undefined} onClick={() => setOpen(false)}>
+      {label}
+    </a>
+  ));
+
+  return (
+    <header
+      className={`nav ${scrolled || open ? "is-scrolled" : ""}`}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="container nav__inner">
+        <a className="nav__brand" href="#top" aria-label={site.brand.fullName} onClick={() => setOpen(false)}>
+          <img src="/logo.svg" alt="" width={42} height={42} />
+          <span>{site.brand.name}</span>
+        </a>
+        <nav className="nav__links" aria-label="Główna nawigacja">{items}</nav>
+        <div className="nav__actions">
+          <a href="#szukaj" className="nav__search" aria-label="Szukaj odcinka" onClick={() => setOpen(false)}>
+            <SearchIcon />
+          </a>
           <a
             className="nav__cta"
             href={site.youtubeSubscribeUrl}
+            aria-label="Subskrybuj na YouTube"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
           >
             <YouTubeIcon /> Subskrybuj
           </a>
-        </nav>
-
-        <button
-          className="nav__toggle"
-          aria-label={open ? "Zamknij menu" : "Otwórz menu"}
-          aria-expanded={open}
-          aria-controls="nav-mobile"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <CloseIcon /> : <MenuIcon />}
-        </button>
+          <button
+            type="button"
+            ref={toggle}
+            className="nav__toggle"
+            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            aria-expanded={open}
+            aria-controls="nav-mobile"
+            onClick={() => setOpen(v => !v)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </div>
-
-      <div id="nav-mobile" className={`nav__mobile ${open ? "is-open" : ""}`} inert={open ? undefined : true}>
-        {site.nav.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-            {item.label}
-          </a>
-        ))}
-        <a href={site.youtubeSubscribeUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          Subskrybuj na YouTube
-        </a>
-      </div>
+      <nav id="nav-mobile" aria-label="Menu mobilne" className={`nav__mobile ${open ? "is-open" : ""}`} inert={!open}>
+        {items}
+      </nav>
     </header>
   );
 }

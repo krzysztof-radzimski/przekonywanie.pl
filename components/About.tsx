@@ -2,83 +2,54 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
-import { fetchChannel, fetchPlaylists, fixOrphans } from "@/lib/client";
+import { fetchChannel, fixOrphans, type Channel } from "@/lib/client";
 import Reveal from "./Reveal";
-import { YouTubeIcon, ArrowRightIcon } from "./Icons";
+import { YouTubeIcon, ArrowUpRightIcon } from "./Icons";
 
 export default function About() {
-  const [avatar, setAvatar] = useState<string>("/logo.png");
-  const [playlistCount, setPlaylistCount] = useState<number | null>(null);
+  const [channel, setChannel] = useState<Channel | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetchChannel()
-      .then((c) => {
-        if (alive && c.avatar) setAvatar(c.avatar);
-      })
-      .catch(() => {});
-    fetchPlaylists()
-      .then((d) => {
-        if (alive && d.playlists?.length) setPlaylistCount(d.playlists.length);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
+    fetchChannel().then(data => {
+      if (alive) setChannel(data);
+    }).catch(() => {});
+    return () => { alive = false; };
   }, []);
 
   const { about } = site;
-  // Keep the "Playlist" stat in sync with the live public playlist count.
-  const stats = about.stats.map((s) =>
-    s.caption === "Playlist" && playlistCount ? { ...s, number: String(playlistCount) } : s
-  );
+  const stats = [channel?.subscribersText, channel?.videosText].filter(Boolean).join(" · ");
 
   return (
-    <section className="section section--light" id="o-kanale">
+    <section className="section section--light about" id="o-kanale">
       <div className="container">
-        <Reveal>
-          <div className="about__grid">
-            <div className="about__media">
-              <img
-                className="avatar"
-                src={avatar}
-                alt={`${about.authorName} — ${site.brand.fullName}`}
-                width={200}
-                height={200}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/logo.png";
-                }}
-              />
-              <div className="stats">
-                {stats.map((s) => (
-                  <div className="stat" key={s.caption}>
-                    <div className="stat__num">{s.number}</div>
-                    <div className="stat__cap">{s.caption}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="about__actions">
-                <a className="btn btn--ghost" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
-                  <YouTubeIcon /> YouTube
-                </a>
-                <a className="btn btn--ghost" href={site.blogUrl}>
-                  Czytaj blog <ArrowRightIcon />
-                </a>
-              </div>
-            </div>
-
-            <div className="about__body">
-              <p className="eyebrow">{about.eyebrow}</p>
-              <hr className="gold-rule" />
-              <h2 className="section__title">{about.authorName}</h2>
-              <p className="pull-quote">{about.pullQuote}</p>
-              {about.paragraphs.map((p, i) => (
-                <p key={i} className={i === 0 ? "dropcap" : undefined}>
-                  {fixOrphans(p)}
-                </p>
-              ))}
-            </div>
+        <Reveal className="about__grid">
+          <div className="about__profile">
+            <img
+              className="avatar"
+              src={channel?.avatar || "/logo.png"}
+              alt=""
+              width={104}
+              height={104}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={event => {
+                if (event.currentTarget.getAttribute("src") !== "/logo.png") event.currentTarget.src = "/logo.png";
+              }}
+            />
+            <p className="eyebrow">{about.eyebrow}</p>
+            <h2 className="section__title">{about.authorName}</h2>
+            <a className="link" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
+              {site.handle} <ArrowUpRightIcon />
+            </a>
+            {stats && <p className="about__stats">{stats}</p>}
+            <a className="btn btn--gold" href={site.youtubeSubscribeUrl} target="_blank" rel="noopener noreferrer">
+              <YouTubeIcon /> Subskrybuj na YouTube
+            </a>
+          </div>
+          <div className="about__body">
+            <p className="pull-quote">{about.pullQuote}</p>
+            {about.paragraphs.map(p => <p key={p}>{fixOrphans(p)}</p>)}
           </div>
         </Reveal>
       </div>

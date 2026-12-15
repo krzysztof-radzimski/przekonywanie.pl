@@ -16,19 +16,19 @@ export const metadata: Metadata = {
     siteName: site.brand.fullName,
     title: site.seo.title,
     description: site.seo.description,
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: site.brand.fullName }],
+    images: [{ url: "/images/galilee.webp", width: 1983, height: 793, alt: "Świt nad Jeziorem Galilejskim" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
-    images: ["/logo.png"],
+    images: ["/images/galilee.webp"],
   },
   icons: { icon: "/logo.svg", apple: "/logo.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c1208",
+  themeColor: "#101112",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

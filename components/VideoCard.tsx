@@ -11,7 +11,7 @@ export default function VideoCard({
 }) {
   const title = cleanTitle(video.title);
   return (
-    <button className="video-card" onClick={() => onOpen(video)} aria-label={`Odtwórz: ${title}`}>
+    <button type="button" className="video-card" onClick={() => onOpen(video)} aria-haspopup="dialog" aria-label={`Odtwórz: ${title}`}>
       <span className="video-card__thumb">
         <img
           src={video.thumbnail}
@@ -19,8 +19,12 @@ export default function VideoCard({
           loading="lazy"
           width={480}
           height={270}
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`;
+          referrerPolicy="no-referrer"
+          onError={event => {
+            const image = event.currentTarget;
+            const fallback = `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`;
+            if (image.src === fallback) image.hidden = true;
+            else image.src = fallback;
           }}
         />
         {video.lengthText && <span className="video-card__badge">{video.lengthText}</span>}

@@ -6,20 +6,16 @@ import { DownloadIcon } from "./Icons";
 export default function ReadingPlan() {
   const { readingPlan } = site;
   return (
-    <section className="section section--walnut reading-plan" id="plan">
-      <div className="reading-plan__glow" />
+    <section className="section section--dark reading-plan" id="plan">
+      <img src="/images/scripture.webp" alt="" width={1080} height={608} loading="lazy" />
       <div className="container">
         <Reveal>
-          <div className="folio">
-            <img className="folio__logo" src="/logo.svg" alt="" width={54} height={54} />
-            <p className="eyebrow">{readingPlan.eyebrow}</p>
-            <h2 className="folio__title">{fixOrphans(readingPlan.title)}</h2>
-            <p className="folio__desc">{fixOrphans(readingPlan.description)}</p>
-            <a className="btn btn--gold" href={readingPlan.file} download>
-              <DownloadIcon /> {readingPlan.cta}
-            </a>
-            <p className="folio__byline">{readingPlan.byline}</p>
-          </div>
+          <p className="eyebrow">{readingPlan.eyebrow}</p>
+          <h2 className="section__title">{fixOrphans(readingPlan.title)}</h2>
+          <p className="reading-plan__desc">{fixOrphans(readingPlan.description)}</p>
+          <a className="btn btn--gold" href={readingPlan.file} download>
+            <DownloadIcon /> {readingPlan.cta}
+          </a>
         </Reveal>
       </div>
     </section>

@@ -1,10 +1,10 @@
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
+import Channel from "@/components/Channel";
 import About from "@/components/About";
-import Playlists from "@/components/Playlists";
 import ReadingPlan from "@/components/ReadingPlan";
 import Blog from "@/components/Blog";
 import Footer from "@/components/Footer";
+import "./home.css";
 
 export default function Home() {
   return (
@@ -13,12 +13,11 @@ export default function Home() {
         Przejdź do treści
       </a>
       <Nav />
-      <Hero />
-      <main id="main" tabIndex={-1}>
-        <About />
-        <Playlists />
+      <main id="main" className="home" tabIndex={-1}>
+        <Channel />
         <ReadingPlan />
         <Blog />
+        <About />
       </main>
       <Footer />
     </>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { getBlogEntries } from "@/lib/blog";
+import { blogPreview, getBlogEntries } from "@/lib/blog";
 import BlogCards from "./BlogCards";
 import { ArrowRightIcon } from "./Icons";
 
@@ -21,7 +21,7 @@ export default function Blog() {
             {site.blog.allPosts} <ArrowRightIcon />
           </Link>
         </div>
-        <BlogCards entries={posts} />
+        <BlogCards entries={posts.map(blogPreview)} />
       </div>
     </section>
   );

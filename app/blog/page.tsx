@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: site.blogUrl },
-  openGraph: { type: "website", title, description, url: site.blogUrl },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", title, description, url: site.blogUrl, images: ["/images/blog-study.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/blog-study.webp"] },
 };
 
 export default function BlogIndex() {

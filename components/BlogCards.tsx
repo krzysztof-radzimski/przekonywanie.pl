@@ -1,30 +1,54 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { blogEntryHref, type BlogEntry } from "@/lib/blog";
+import type { BlogPreview } from "@/lib/blog";
 import { fixOrphans, formatDate } from "@/lib/client";
+import { ArrowRightIcon, ClockIcon } from "./Icons";
+import "@/app/blog-cards.css";
 
-export default function BlogCards({ entries }: { entries: BlogEntry[] }) {
+export function PostMeta({ date, minutes, author }: { date: string; minutes: number; author?: string }) {
+  return (
+    <span className="post-meta">
+      {author && <span>{author}</span>}
+      <time dateTime={date}>{formatDate(date, "UTC")}</time>
+      <span className="post-meta__time"><ClockIcon />{minutes} min czytania</span>
+    </span>
+  );
+}
+
+type Props = {
+  entries: BlogPreview[];
+  archive?: boolean;
+  featureFirst?: boolean;
+};
+
+export default function BlogCards({ entries, archive, featureFirst }: Props) {
+  const Heading = archive ? "h2" : "h3";
   return (
     <ul className="blog-grid">
-      {entries.map(entry => (
-        <li key={entry.slug}>
-          <Link className="blog-card" href={blogEntryHref(entry.slug)} prefetch={false}>
-            {entry.image && (
+      {entries.map((entry, index) => {
+        const lead = featureFirst && index === 0;
+        const initial = entry.title.match(/\p{L}/u)?.[0];
+        return (
+          <li key={entry.href} className={lead ? "blog-grid__lead" : undefined}>
+            <Link className="blog-card" href={entry.href} prefetch={false}>
               <span className="blog-card__thumb">
-                <img src={entry.image} alt="" loading="lazy" decoding="async" />
+                {entry.image ? (
+                  <img src={entry.image} alt="" loading={lead ? "eager" : "lazy"} decoding="async" />
+                ) : (
+                  <span className="blog-card__initial" aria-hidden="true">{initial}</span>
+                )}
               </span>
-            )}
-            <span className="blog-card__body">
-              <time className="blog-card__date" dateTime={entry.date}>{formatDate(entry.date, "UTC")}</time>
-              <span className="blog-card__title">{fixOrphans(entry.title)}</span>
-              {entry.description && (
-                <span className="blog-card__excerpt">{fixOrphans(entry.description)}</span>
-              )}
-              <span className="blog-card__more link" aria-hidden="true">{site.blog.readMore}</span>
-            </span>
-          </Link>
-        </li>
-      ))}
+              <div className="blog-card__body">
+                {lead && <span className="eyebrow blog-kicker">Najnowszy wpis</span>}
+                <Heading className="blog-card__title">{fixOrphans(entry.title)}</Heading>
+                <PostMeta date={entry.date} minutes={entry.minutes} />
+                {entry.description && <span className="blog-card__excerpt">{fixOrphans(entry.description)}</span>}
+                {lead && <span className="btn btn--gold" aria-hidden="true">{site.blog.readMore} <ArrowRightIcon /></span>}
+              </div>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

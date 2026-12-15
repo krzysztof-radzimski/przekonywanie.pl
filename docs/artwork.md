@@ -1,6 +1,44 @@
 # Ilustracje kanału
 
-Panorama i sześć okładek powstały we wbudowanym narzędziu imagegen. Do witryny trafiają lokalne pliki WebP. Czas trwania, tytuły i miniatury poszczególnych odcinków pochodzą z YouTube.
+Panoramy strony głównej i bloga, okładki serii i nowe ilustracje do archiwum powstały we wbudowanym narzędziu imagegen. Do witryny trafiają lokalne pliki WebP. Czas trwania, tytuły i miniatury poszczególnych odcinków pochodzą z YouTube.
+
+## Blog
+
+[blog-study.webp](../public/images/blog-study.webp) ilustruje archiwum i kategorie. Jest też tłem dla publikacji bez własnej okładki.
+
+> Ultraszeroka panorama 3:1. Pełnoekranowa fotografia do nagłówka polskiego bloga biblijnego, jak autentyczny kadr z wielkiej produkcji kinowej nakręconej na taśmie 35 mm. Spokojna pracownia skryby, zbliżenie z wysokości blatu przy kamiennym oknie wychodzącym na dalekie wzgórza Judei w złotej poświacie zachodu słońca. Po prawej, w okolicach 68% szerokości kadru, na ciemnym stole leży otwarta gruba bardzo stara Biblia o lekko wygiętych kremowych kartach z delikatnymi rzędami drobnego druku, złote światło ślizga się po krawędziach cienkich stronic. Na niej ukośnie długie szlachetne jasne gęsie pióro. Obok po prawej mała starożytna gliniana lampka oliwna z maleńkim płomieniem. Nieco dalej gałązka oliwna. Cząstki złotego pyłu w bocznym świetle. Daleki krajobraz przez okno jest miękki, nastrojowy, z widocznymi warstwami gór w chłodnobłękitnej mgle. Realistyczne faktury, wyrazisty kontrast, cienie głęboko grafitowe, światła ciepłe, bursztynowe. Bardzo ważna kompozycja panoramiczna. Lewa połowa kadru w niemal czarnym spokojnym cieniu bez przedmiotów, miejsce na późniejszy napis. Całą widoczną książkę i lampkę umieść między 50% a 90% szerokości i blisko połowy wysokości tak, żeby można było przyciąć kadr od góry i dołu. Pozioma kompozycja bez ramek i pasów. Bez ludzi, bez dodanych napisów, bez czytelnych słów, bez logotypu ani znaku wodnego.
+
+## Okładki archiwum
+
+Sześć ilustracji przygotowano dla bloga. Do każdego z poniższych opisów dopisano wspólne zakończenie. Siedem pozostałych publikacji bez okładki korzysta z ilustracji kanału opisanych w dalszej części dokumentu. Pola `image` i `imageAlt` w nagłówku publikacji wskazują jej okładkę i tekst alternatywny.
+
+### [country-road.webp](../public/images/country-road.webp)
+
+> Polska o poranku. Spokojny kadr polnej drogi zmierzającej wśród wilgotnych traw i starych wierzb w stronę malowniczej wioski w oddali. Warstwy niebieskozielonych wzgórz rozpływają się we mgle. Łagodne słońce zaraz nad horyzontem rzuca w poprzek drogi długie cienie. Intymna, osobista podróż w strony dzieciństwa. Bez ludzi. Wszystkie cztery rogi muszą być czystą fotografią, bez żadnego podpisu nawet ołówkiem, bez jakichkolwiek symboli ani grafiki.
+
+### [journal.webp](../public/images/journal.webp)
+
+> Zapomniany dziennik. Na starym drewnianym biurku na strychu leży zamknięty wytarty gruby notes w koniakowej skórzanej oprawie z tasiemką. Wąski snop popołudniowego światła wydobywa drobinki kurzu i delikatne rysy na okładce. Ciemny regał z książkami w miękkiej nieostrości, miodowa ochra w promieniu słońca i głębokie oliwkowe cienie.
+
+### [open-door.webp](../public/images/open-door.webp)
+
+> Pejzaż duchowy. W bardzo ciemnym, surowym kamiennym wnętrzu drewniane, lekko uchylone drzwi wąskiego łukowego przejścia po prawej stronie kadru. Przez szczelinę wpada snop mocnego ciepłego światła padający na stare płyty posadzki. Tuż za drzwiami majaczy kawałek zielonej łąki i drzewa. Faktura kamienia, głębokie chłodne cienie. Bez ludzi i napisów.
+
+### [before-dawn.webp](../public/images/before-dawn.webp)
+
+> Chwila przed świtem. Na pierwszym planie przy uchylonym oknie porusza się wąski pas białej lnianej firanki. Przez szybę z kilkoma kroplami deszczu wschód dnia nad jeszcze ciemnym miastem, dachy w błękitnej mgle, skromne punkty zapalonych świateł w oknach, na horyzoncie jedna cienka linia morelowego światła. Poetycka melancholia i nadzieja. Kolory głębokiego indygo i miedzi.
+
+### [comet.webp](../public/images/comet.webp)
+
+> Kometa z długim, naturalnym, perłowo-złotym, rozwianym warkoczem na ciemnym granatowym gwiaździstym niebie ponad czarnymi sylwetkami gór. Świetlista głowa komety w prawej części kadru, warkocz kieruje się ukośnie w górę na lewo. Przy horyzoncie bardzo cienka poświata bursztynowa, pod nią spokojne ciemne jezioro. Subtelna realistyczna astrofotografia, wrażenie samotności w ogromnej przestrzeni. Bez ludzi i bez dodatkowych ciał niebieskich poza gwiazdami.
+
+### [letter.webp](../public/images/letter.webp)
+
+> Kameralna martwa natura. Zbliżenie na kremową kopertę z odchyloną klapą i wystającą z niej złożoną odręcznie zapisaną kartką z delikatnymi, nieczytelnymi liniami atramentu. Na ciemnym drewnie obok leży czarne wieczne pióro ze złotą stalówką. Miękkie boczne światło z okna wydobywa fakturę papieru. Ciepła sepia i dyskretne granatowe cienie. Bez ludzi, bez pieczęci i bez czytelnych liter.
+
+### Wspólne zakończenie dla archiwum
+
+> Pozioma ilustracja fotograficzna 16:9 na blog. Realistyczny kadr filmowy na taśmie 35 mm z pięknym naturalnym światłocieniem, autentyczne detale, spokojna kompozycja na całą szerokość obrazu. Bez tekstu, logotypów, ramek i znaków wodnych.
 
 ## Panorama
 

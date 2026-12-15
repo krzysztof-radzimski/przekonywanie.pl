@@ -25,6 +25,7 @@ export type BlogEntry = {
   imageAlt?: string;
   author: string;
   categories: string[];
+  minutes: number;
   body: string;
   format: "html" | "markdown";
 };
@@ -55,6 +56,9 @@ function readEntry(section: BlogEntry["kind"], filename: string): BlogEntry {
     throw new Error(`Kategorie wpisu muszą być listą nazw: ${file}`);
   }
 
+  const body = source.slice(header[0].length).trim();
+  // Orientacyjnie 200 słów na minutę. Znaczniki i adresy linków nie są treścią do czytania.
+  const words = body.replace(/<[^>]+>|&nbsp;|\]\([^)]+\)/g, " ").match(/[\p{L}\p{N}]+/gu);
   return {
     kind: section,
     slug,
@@ -65,7 +69,8 @@ function readEntry(section: BlogEntry["kind"], filename: string): BlogEntry {
     imageAlt: typeof data.imageAlt === "string" ? data.imageAlt : undefined,
     author: typeof data.author === "string" && data.author.trim() ? data.author : site.about.authorName,
     categories: [...new Set(data.categories ?? [])],
-    body: source.slice(header[0].length).trim(),
+    minutes: Math.max(1, Math.ceil((words?.length ?? 0) / 200)),
+    body,
     format: path.extname(filename) === ".md" ? "markdown" : "html",
   };
 }
@@ -88,6 +93,15 @@ export function blogEntryHref(slug: string): string {
   return `${site.blogUrl}${slug}/`;
 }
 
+// Do wyszukiwarki przekazujemy tylko dane widoczne na kartach i autora.
+export function blogPreview(entry: BlogEntry) {
+  const { title, date, image, categories, description, author, minutes } = entry;
+  return { href: blogEntryHref(entry.slug), title, date, image, categories, description, author, minutes };
+}
+
+export type BlogPreview = ReturnType<typeof blogPreview>;
+export type BlogHeading = { id: string; title: string };
+
 export function categorySlug(name: string): string {
   return foldText(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -104,11 +118,17 @@ export function getBlogCategories(entries: BlogEntry[]): string[] {
   return [...categories.values()].sort((a, b) => a.localeCompare(b, "pl"));
 }
 
-export function renderBlogBody(entry: BlogEntry): string {
-  const html = entry.format === "markdown" ? marked.parse(entry.body, { async: false }) : entry.body;
+export function renderBlogBody(entry: BlogEntry) {
+  const source = entry.format === "markdown" ? marked.parse(entry.body, { async: false }) : entry.body;
+  const headings: Record<string, BlogHeading[]> = { h2: [], h3: [] };
+  let section = 0;
+  const heading: sanitizeHtml.Transformer = (tagName, attribs) => ({
+    tagName: tagName === "h1" ? "h2" : tagName,
+    attribs: { ...attribs, id: attribs.id || `section-${++section}` },
+  });
 
   // Zachowujemy przypisy, tabele i podpisy w treści importowanej z WordPressa.
-  return sanitizeHtml(html, {
+  const html = sanitizeHtml(source, {
     allowedTags: [
       ...sanitizeHtml.defaults.allowedTags,
       "img", "figure", "figcaption", "details", "summary", "mark", "u",
@@ -131,8 +151,16 @@ export function renderBlogBody(entry: BlogEntry): string {
     },
     allowedSchemes: ["https", "http", "mailto", "tel"],
     allowProtocolRelative: false,
+    // Po zamknięciu nagłówka znamy jego pełny tekst, także z wyróżnień i odsyłaczy.
+    exclusiveFilter({ tag, attribs, text }) {
+      if (tag === "h2" || tag === "h3") {
+        const title = text.replace(/\s+/g, " ").trim();
+        if (title) headings[tag].push({ id: attribs.id, title });
+      }
+      return false;
+    },
     transformTags: {
-      h1: "h2",
+      h1: heading, h2: heading, h3: heading,
       a: (tagName, attribs) => ({
         tagName,
         attribs: attribs.target === "_blank" ? { ...attribs, rel: "noopener noreferrer" } : attribs,
@@ -143,4 +171,6 @@ export function renderBlogBody(entry: BlogEntry): string {
       }),
     },
   });
+  // W starszych wpisach jedynymi śródtytułami bywają nagłówki trzeciego poziomu.
+  return { html, headings: headings.h2.length >= 2 ? headings.h2 : headings.h3 };
 }

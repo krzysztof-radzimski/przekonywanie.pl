@@ -1,0 +1,14 @@
+{
+  "scopes": {
+    "site": "Strona główna, układ witryny, nawigacja i sekcja o projekcie",
+    "theme": "Style globalne, typografia i tryb jasny oraz ciemny",
+    "accessibility": "Dostępność interfejsu i zgodność z WCAG",
+    "privacy": "Polityka prywatności i ustawienia zgód na pliki cookie",
+    "api": "Endpointy Cloudflare Pages Functions i obsługa żądań HTTP",
+    "youtube": "Integracja z YouTube przez InnerTube oraz prezentacja filmów i playlist",
+    "blog": "Pobieranie i wyświetlanie wpisów bloga",
+    "reading-plan": "Plan czytania Biblii i udostępnianie pliku PDF",
+    "deploy": "Konfiguracja wdrożenia w Cloudflare Pages, tras i nagłówków",
+    "build": "Konfiguracja Next.js, TypeScript i zależności projektu"
+  }
+}

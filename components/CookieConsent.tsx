@@ -1,17 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { getConsent, setConsent, onConsentOpen } from "@/lib/consent";
 
 export default function CookieConsent() {
   const [open, setOpen] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Show on first visit (no choice yet); also re-openable from the footer.
     if (getConsent() === null) setOpen(true);
     return onConsentOpen(() => setOpen(true));
   }, []);
+
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!open || !banner) return;
+
+    const root = document.documentElement.style;
+    const updateHeight = () => root.setProperty("--cookie-banner-height", `${banner.offsetHeight}px`);
+    const observer = new ResizeObserver(updateHeight);
+    updateHeight();
+    observer.observe(banner, { box: "border-box" });
+
+    return () => {
+      observer.disconnect();
+      root.removeProperty("--cookie-banner-height");
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -21,7 +38,7 @@ export default function CookieConsent() {
   };
 
   return (
-    <div className="cookie" role="dialog" aria-label="Zgoda na pliki cookie" aria-live="polite">
+    <div ref={bannerRef} className="cookie" role="dialog" aria-label="Zgoda na pliki cookie" aria-live="polite">
       <div className="cookie__inner">
         <div className="cookie__text">
           <strong className="cookie__title">Pliki cookie</strong>

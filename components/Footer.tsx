@@ -29,9 +29,6 @@ export default function Footer() {
             <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
               YouTube
             </a>
-            <a href={site.blogUrl} target="_blank" rel="noopener noreferrer">
-              Blog WordPress
-            </a>
             <a href={site.youtubeSubscribeUrl} target="_blank" rel="noopener noreferrer">
               Subskrybuj
             </a>

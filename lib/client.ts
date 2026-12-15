@@ -36,14 +36,6 @@ export interface PlaylistTile {
   thumbnail: string;
 }
 
-export interface BlogPost {
-  title: string;
-  url: string;
-  excerpt: string;
-  thumbnail: string | null;
-  date: string;
-}
-
 // Fetch JSON with a couple of retries — the API proxies a flaky upstream
 // (InnerTube), so an occasional 5xx/blip is expected and retrying hides it.
 async function getJson<T>(url: string, retries = 2): Promise<T> {
@@ -66,7 +58,6 @@ async function getJson<T>(url: string, retries = 2): Promise<T> {
 export const fetchPlaylist = (id: string) => getJson<Playlist>(`/api/playlist/${id}`);
 export const fetchChannel = () => getJson<Channel>(`/api/channel`);
 export const fetchPlaylists = () => getJson<{ playlists: PlaylistTile[] }>(`/api/playlists`);
-export const fetchBlog = () => getJson<{ posts: BlogPost[] }>(`/api/blog`);
 
 // ── Polish typography ────────────────────────────────────────────────────
 
@@ -128,9 +119,9 @@ export function foldText(s: string): string {
 }
 
 // Format a YouTube ISO date string ("2025-09-01T...") to Polish long form.
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, timeZone?: string): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+  return d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone });
 }

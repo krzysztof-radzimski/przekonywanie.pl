@@ -8,12 +8,24 @@ import { useConsent, setConsent } from "@/lib/consent";
 import { CloseIcon } from "./Icons";
 
 const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
+const VALID_PLAYLIST = /^[A-Za-z0-9_-]{12,80}$/;
 
-export default function Lightbox({ video, onClose }: { video: Video; onClose: () => void }) {
+type Props = {
+  video: Pick<Video, "id" | "title"> & { thumbnail?: string };
+  onClose: () => void;
+  playlist?: boolean;
+};
+
+export default function Lightbox({ video, onClose, playlist = false }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const validId = VALID_ID.test(video.id);
+  const validId = (playlist ? VALID_PLAYLIST : VALID_ID).test(video.id);
   const title = cleanTitle(video.title);
+  const id = encodeURIComponent(video.id);
+  const watchUrl = playlist ? `https://www.youtube.com/playlist?list=${id}` : `https://www.youtube.com/watch?v=${id}`;
+  const embedUrl = playlist
+    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${id}&autoplay=1&rel=0`
+    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
 
   // The YouTube embed is the only third-party that can set cookies, so it is
   // loaded only once the visitor consents — globally (banner) or right here.
@@ -29,7 +41,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
 
     // Make the rest of the page unreachable to keyboard + assistive tech.
     const bg = [
-      document.querySelector(".nav"),
+      document.querySelector(".nav, .subhead"),
       document.getElementById("main"),
       document.querySelector(".footer"),
     ].filter((el): el is HTMLElement => el !== null);
@@ -78,7 +90,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
         <div className="lightbox__frame">
           {showVideo ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`}
+              src={embedUrl}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
@@ -86,7 +98,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
           ) : validId ? (
             <div
               className="lightbox__consent"
-              style={{ backgroundImage: `url(${video.thumbnail})` }}
+              style={video.thumbnail ? { backgroundImage: `url(${video.thumbnail})` } : undefined}
             >
               <div className="lightbox__consent-inner">
                 <p className="lightbox__consent-text">
@@ -105,7 +117,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
                   </button>
                   <a
                     className="btn btn--ghost"
-                    href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`}
+                    href={watchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -117,7 +129,7 @@ export default function Lightbox({ video, onClose }: { video: Video; onClose: ()
           ) : (
             <a
               className="lightbox__fallback"
-              href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`}
+              href={watchUrl}
               target="_blank"
               rel="noopener noreferrer"
             >

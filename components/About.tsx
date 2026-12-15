@@ -62,7 +62,7 @@ export default function About() {
                 <a className="btn btn--ghost" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
                   <YouTubeIcon /> YouTube
                 </a>
-                <a className="btn btn--ghost" href={site.blogUrl} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn--ghost" href={site.blogUrl}>
                   Czytaj blog <ArrowRightIcon />
                 </a>
               </div>

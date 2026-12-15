@@ -39,7 +39,8 @@ export default function PrivacyPolicy() {
               Niniejsza polityka opisuje, w jaki sposób w serwisie{" "}
               <strong>{site.brand.fullName}</strong> (dalej „Serwis”) przetwarzane są dane oraz jakie
               technologie (pliki cookie i podobne) są wykorzystywane. Serwis jest stroną informacyjną
-              promującą kanał YouTube i nie wymaga zakładania konta ani logowania.
+              promującą kanał YouTube i publikującą artykuły. Korzystanie z serwisu nie wymaga
+              zakładania konta ani logowania.
             </p>
 
             <h2>1. Administrator danych</h2>
@@ -142,13 +143,6 @@ export default function PrivacyPolicy() {
                 <strong>Cloudflare, Inc.</strong> — hosting i sieć CDN.{" "}
                 <a className="link" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
                   Polityka Cloudflare
-                </a>
-                .
-              </li>
-              <li>
-                <strong>Automattic, Inc. / WordPress.com</strong> — miniatury wpisów blogowych.{" "}
-                <a className="link" href="https://automattic.com/privacy/" target="_blank" rel="noopener noreferrer">
-                  Polityka Automattic
                 </a>
                 .
               </li>

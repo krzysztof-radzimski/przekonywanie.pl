@@ -3,15 +3,15 @@
 Strona promująca kanał YouTube **[@przekonywanie](https://www.youtube.com/@przekonywanie)** —
 chronologiczne czytanie Biblii, rozważania, audiobooki i muzyka chrześcijańska.
 
-Filmy z playlist są pobierane na żywo przez **InnerTube** (prywatne API YouTube),
-a najnowsze wpisy z bloga przez publiczne API WordPress.com — bez kluczy API i bez limitów Data API.
+Filmy z playlist są pobierane na żywo przez **InnerTube**. Wpisy i podstrony bloga są
+generowane podczas budowania witryny z plików w `content/blog/`.
 
 ## Stos technologiczny
 
 - **Next.js 15** (App Router) z `output: 'export'` → w pełni statyczna strona (`out/`)
 - **Cloudflare Pages** — hosting statyczny
-- **Cloudflare Pages Functions** (`functions/`) — lekkie proxy na brzegu sieci (edge):
-  pobierają dane z InnerTube / WordPress i cache'ują je w `caches.default`
+- **Cloudflare Pages Functions** (`functions/`) — proxy pobierające dane z InnerTube
+  i zapisujące je w `caches.default`
 - Ręcznie pisany CSS z custom properties (bez Tailwind), self-hostowany font **Gentium Plus** (woff2)
 - Brak bazy danych, brak backendu do utrzymania
 
@@ -23,7 +23,9 @@ Pages Functions wołają je po stronie serwera i cache'ują wynik.
 ```
 app/                      # Next.js App Router (layout, strona, globalny CSS)
 components/                # Komponenty React (Hero, Playlists, Lightbox, Blog, …)
-content/site.ts           # ⚙️ CAŁA EDYTOWALNA TREŚĆ — teksty, linki, playlisty
+content/site.ts           # Teksty, linki i playlisty strony głównej
+content/blog/posts/       # Artykuły bloga
+content/blog/pages/       # Podstrony informacyjne bloga
 lib/client.ts             # Typy + fetchery do /api/* + helpery (sierotki, daty)
 functions/
   _shared/                # InnerTube + helpery HTTP (nie są routami — prefiks "_")
@@ -31,16 +33,35 @@ functions/
     channel.ts            # GET /api/channel        — dane kanału (avatar, opis)
     playlist/[id].ts      # GET /api/playlist/:id    — filmy z playlisty
     playlists.ts          # GET /api/playlists       — wszystkie playlisty kanału
-    blog.ts               # GET /api/blog            — wpisy z WordPress
 public/
   _routes.json            # mówi Cloudflare, że tylko /api/* uruchamia Functions
+  blog-media/             # Okładki, zdjęcia i dokumenty bloga
   fonts/ logo.svg hero.mp4 background.jpg download/…
 ```
 
 ## Edycja treści
 
-Wszystkie teksty, linki, wyróżnione playlisty i SEO są w **[`content/site.ts`](content/site.ts)**.
-Tam zmieniasz bio, tagline, listę zakładek z playlistami itd. — bez dotykania komponentów.
+Teksty strony głównej, linki, wyróżnione playlisty i podstawowe SEO są w [content/site.ts](content/site.ts).
+
+Nowy wpis dodasz jako plik Markdown w `content/blog/posts/`. Nazwa pliku bez rozszerzenia
+staje się adresem wpisu. Dla `moj-wpis.md` adresem będzie `/blog/moj-wpis/`.
+
+```markdown
+---
+title: "Tytuł artykułu"
+date: "2026-01-15"
+description: "Zajawka wpisu widoczna w archiwum i na stronie głównej."
+categories:
+  - "Rozważania biblijne"
+---
+
+Treść artykułu w Markdownie.
+```
+
+Wymagane są tytuł i data. Okładkę dodasz przez pola `image` i `imageAlt`. Plik umieść
+w `public/blog-media/` i wpisz w `image` adres zaczynający się od `/blog-media/`.
+Podstrony dodawaj w `content/blog/pages/`. Pliki HTML po migracji mają ten sam nagłówek
+z metadanymi. Next.js generuje archiwum, kategorie i mapę witryny przy każdym `npm run build`.
 
 ## Uruchomienie lokalne
 
@@ -80,4 +101,4 @@ Katalog `functions/` w katalogu głównym jest wykrywany automatycznie i kompilo
 ## Cache
 
 Każdy endpoint cache'uje odpowiedź na brzegu (`caches.default`):
-playlisty ~30 min, kanał/blog/lista playlist ~60 min. Dzięki temu InnerTube nie jest wołane przy każdej wizycie.
+playlisty ~30 min, kanał i lista playlist ~60 min. Dzięki temu InnerTube nie jest wołane przy każdej wizycie.

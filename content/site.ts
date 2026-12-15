@@ -14,7 +14,7 @@ export const site = {
   handle: "@przekonywanie",
   youtubeUrl: "https://www.youtube.com/@przekonywanie",
   youtubeSubscribeUrl: "https://www.youtube.com/@przekonywanie?sub_confirmation=1",
-  blogUrl: "https://radzimski.wordpress.com",
+  blogUrl: "/blog/",
 
   brand: {
     name: "Przekonywanie",
@@ -119,10 +119,10 @@ export const site = {
   },
 
   nav: [
-    { label: "O kanale", href: "#o-kanale" },
-    { label: "Odcinki", href: "#odcinki" },
-    { label: "Plan", href: "#plan" },
-    { label: "Blog", href: "#blog" },
+    { label: "O kanale", href: "/#o-kanale" },
+    { label: "Odcinki", href: "/#odcinki" },
+    { label: "Plan", href: "/#plan" },
+    { label: "Blog", href: "/blog/" },
   ],
 
   seo: {

@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export — produces ./out, deployed verbatim to Cloudflare Pages.
-  // Dynamic data (YouTube InnerTube, WordPress) is served at runtime by the
-  // Cloudflare Pages Functions in ./functions, so no Next.js server is needed.
+  // Next.js generuje witrynę i blog w katalogu ./out dla Cloudflare Pages.
+  // Dane z YouTube dostarczają funkcje z katalogu ./functions.
   output: 'export',
   images: { unoptimized: true },
   trailingSlash: true,

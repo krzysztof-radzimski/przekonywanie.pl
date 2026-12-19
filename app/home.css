@@ -25,6 +25,12 @@
     linear-gradient(0deg, var(--espresso), rgb(var(--night-rgb) / 60%) 10%, transparent 30%),
     linear-gradient(90deg, #02131ad9, #02131ab3 38%, transparent 65%);
 }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 24vw, 25rem);
+  gap: 1.5rem;
+  align-items: end;
+}
 .hero__author {
   position: relative;
   display: flex;
@@ -91,6 +97,36 @@
   backdrop-filter: blur(8px);
 }
 .hero__actions .btn--ghost:hover { background-color: #18343e; border-color: var(--gold); }
+.hero__trailer {
+  position: relative;
+  display: block;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--espresso);
+  box-shadow: 0 0 0 1px #ffda92a6, 0 12px 36px #0007;
+  transition: box-shadow var(--t-base);
+}
+.hero__trailer img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero__caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 1.8em 1.15em 0.95em;
+  background: linear-gradient(transparent, #031117e6);
+  text-shadow: 0 1px 5px #000;
+  font: 600 clamp(0.9rem, 1.1vw, 1.07rem)/1.35 var(--font-sans);
+}
+.hero__trailer svg {
+  width: 2.45em;
+  height: 2.45em;
+  padding: 0.68em;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  color: var(--walnut);
+}
+.hero__trailer:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--gold), 0 12px 36px #0008; }
 @media (max-width: 1080px) {
   .hero__image { object-position: 70% center; }
   .hero::after {
@@ -102,8 +138,8 @@
 }
 @media (max-width: 760px) {
   .hero {
-    /* Na niskim ekranie zostawiamy miejsce na opis, przyciski i baner zgód. */
-    --content-space: 25rem;
+    /* Wysokość zwiastuna to 9/16 szerokości kolumny pod opisem kanału. */
+    --content-space: calc(25rem + min(49.5vw, 16.875rem));
     --scene-height: clamp(13rem, 100svh - var(--content-space), clamp(19rem, 74vw, 27rem));
     padding-block: calc(var(--scene-height) - 2.8rem) 2.5rem;
     min-height: auto;
@@ -124,9 +160,8 @@
   .hero__description { max-width: 27em; font-size: 0.94rem; margin-top: 1.1rem; text-wrap: pretty; }
   .hero__actions { gap: 0.55rem; margin-top: 1.35rem; }
   .hero__actions .btn { font-size: 0.84rem; padding: 0.85em 1.1em; min-height: 44px; gap: 0.5em; }
-}
-@media (max-width: 480px) {
-  .hero { --content-space: 22.5rem; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .hero__trailer { width: min(100%, 30rem); }
 }
 @media (max-width: 420px) {
   .hero__actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.45rem; }
@@ -152,8 +187,8 @@
 }
 .series__all { margin-left: auto; }
 .series__all[aria-expanded="true"] svg { rotate: 180deg; }
-.series__controls { display: flex; gap: 0.6rem; }
-.series__controls button {
+.series__controls, .music__controls { display: flex; gap: 0.6rem; }
+:is(.series__controls, .music__controls) button {
   display: grid;
   place-items: center;
   width: 40px;
@@ -162,10 +197,10 @@
   border: 1px solid #ffffff85;
   transition: background-color var(--t-fast), border-color var(--t-fast);
 }
-.series__controls button:disabled { opacity: 0.4; cursor: default; }
-.series__controls button:enabled:hover { background: #ffffff19; border-color: var(--cream); }
-.series__controls svg { width: 17px; height: 17px; }
-.series__controls button:first-child svg { transform: rotate(180deg); }
+:is(.series__controls, .music__controls) button:disabled { opacity: 0.4; cursor: default; }
+:is(.series__controls, .music__controls) button:enabled:hover { background: #ffffff19; border-color: var(--cream); }
+:is(.series__controls, .music__controls) svg { width: 17px; height: 17px; }
+:is(.series__controls, .music__controls) button:first-child svg { transform: rotate(180deg); }
 .series__list {
   display: grid;
   grid-auto-flow: column;
@@ -298,7 +333,7 @@
 }
 @media (max-width: 365px) {
   .series .section__title { font-size: 1.65rem; }
-  .series__controls { gap: 0.35rem; }
+  .series__controls, .music__controls { gap: 0.35rem; }
 }
 
 /* Filmy na kanale */
@@ -350,7 +385,7 @@
   border-radius: var(--r-lg);
   overflow: hidden;
 }
-.video-card__badge {
+.video-card__badge, .hero__duration {
   position: absolute;
   right: 0.5rem;
   bottom: 0.5rem;
@@ -361,6 +396,7 @@
   padding: 0.1rem 0.4rem;
   border-radius: var(--r-sm);
 }
+.hero__duration { top: 0.6rem; bottom: auto; right: 0.6rem; }
 .video-card__play {
   position: absolute;
   inset: 0;
@@ -449,8 +485,82 @@
 .about__body p + p { margin-top: 1rem; }
 .pull-quote { font-style: italic; font-size: 1.65em; color: var(--gold-text); }
 
+/* Muzyka chrześcijańska */
+.music__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  max-width: 100rem;
+}
+.music__cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 24rem;
+  padding: clamp(1.35rem, 3vw, 3rem);
+}
+.music__cover img, .music__cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+.music__cover::after {
+  content: "";
+  background: linear-gradient(0deg, #030d15f2, #070c18b3 38%, transparent 78%);
+}
+.music__cover .eyebrow { color: var(--gold); }
+.music__cover .section__title { margin-block: 0.45rem 1.45rem; }
+.music__tracks {
+  --track-height: clamp(4.5rem, 5.5vw, 5.5rem);
+  min-height: calc(3.5rem + 5 * var(--track-height));
+}
+.music__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  min-height: 3.5rem;
+}
+.music__range, .music__duration {
+  color: var(--parchment-muted);
+  font: 500 0.86rem/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.music__range { margin-inline-start: auto; }
+.music__message { padding-block: 2rem; border-top: 1px solid var(--border-dark); }
+.music__list { list-style: none; padding: 0; border-bottom: 1px solid var(--border-dark); }
+.music__track {
+  display: grid;
+  grid-template-columns: clamp(5rem, 7vw, 6rem) 1fr auto auto;
+  gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  align-items: center;
+  width: 100%;
+  min-height: var(--track-height);
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-top: 1px solid var(--border-dark);
+  text-align: left;
+  font-size: clamp(1.12rem, 1.45vw, 1.4rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+.music__track img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); }
+.music__track svg { width: 1rem; height: 1rem; color: var(--gold); }
+.music__track:is(:hover, :focus-visible) { background: #ffffff09; color: var(--gold); }
 @media (max-width: 920px) {
   .about__grid { grid-template-columns: 1fr; }
+  .music__grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .music__cover { min-height: clamp(17rem, 52vw, 22rem); }
   .reading-plan .reveal { max-width: 65%; }
   .reading-plan::after {
     background: linear-gradient(90deg, var(--espresso), rgb(var(--night-rgb) / 81%) 43%, rgb(var(--night-rgb) / 19%));
@@ -461,6 +571,9 @@
   .reading-plan .reveal { max-width: none; }
   .reading-plan > img, .reading-plan::after { height: 50vw; width: 100%; }
   .reading-plan::after { background: linear-gradient(0deg, var(--espresso) 2%, transparent 85%); }
+  .music__track { grid-template-columns: 4rem 1fr auto auto; gap: 0.65rem; padding-inline-end: 0; font-size: 1.05rem; }
+  .music__head { column-gap: 0.6rem; }
+  .music__head .link, .music__range, .music__duration { font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .series__list { scroll-behavior: auto; }

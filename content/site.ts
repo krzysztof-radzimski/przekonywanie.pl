@@ -10,6 +10,13 @@ export interface FeaturedPlaylist {
   cover: string;
 }
 
+const music: FeaturedPlaylist = {
+  id: "PLiPYfFdHZSWf7f8ImvqsjJ_0jeksb4cEQ",
+  name: "Muzyka chrześcijańska",
+  cover: "/images/music.webp",
+  blurb: "Uwielbienie i pieśni.",
+};
+
 export const site = {
   channelId: "UCYdJWS-hVoik3q1G7MOT9vg",
   handle: "@przekonywanie",
@@ -28,6 +35,12 @@ export const site = {
     description: "Codzienne czytanie Biblii, rozważania o wierze i odpowiedzi na pytania o trudne fragmenty Pisma.",
     primaryCta: "Najnowszy odcinek",
     secondaryCta: "Kanał YouTube",
+    trailer: {
+      id: "VPOJ7QAwa8U",
+      title: "Zwiastun kanału",
+      lengthText: "1:44",
+      thumbnail: "/images/channel-trailer.webp",
+    },
   },
 
   about: {
@@ -41,6 +54,7 @@ export const site = {
     ],
   },
 
+  music,
   playlists: {
     title: "Serie na kanale",
     latest: "Najnowsze odcinki",
@@ -79,12 +93,7 @@ export const site = {
         cover: "/images/garden.webp",
         blurb: "Medytacje nad Słowem.",
       },
-      {
-        id: "PLiPYfFdHZSWf7f8ImvqsjJ_0jeksb4cEQ",
-        name: "Muzyka chrześcijańska",
-        cover: "/images/music.webp",
-        blurb: "Uwielbienie i pieśni.",
-      },
+      music,
     ] as FeaturedPlaylist[],
   },
 
@@ -115,7 +124,7 @@ export const site = {
   legal: {
     privacyUrl: "/polityka-prywatnosci/",
     contactEmail: "info@kosciol-jezusa.pl",
-    updated: "15 czerwca 2026",
+    updated: "19 grudnia 2026",
   },
 
   nav: [
@@ -124,6 +133,7 @@ export const site = {
     { label: "Plan czytania", href: "/#plan" },
     { label: "Blog", href: "/blog/" },
     { label: "O kanale", href: "/#o-kanale" },
+    { label: "Muzyka", href: "/#muzyka" },
   ],
 
   seo: {

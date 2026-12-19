@@ -135,7 +135,7 @@ export function renderBlogBody(entry: BlogEntry) {
     ],
     allowedAttributes: {
       "*": ["id", "class", "lang", "dir", "title", "role", "aria-label"],
-      a: ["href", "rel", "target", "download", "data-blog-player"],
+      a: ["href", "rel", "target", "download", "data-blog-player", "aria-describedby", "aria-haspopup"],
       img: ["src", "alt", "width", "height", "loading", "decoding"],
       th: ["scope", "colspan", "rowspan"],
       td: ["colspan", "rowspan"],
@@ -163,7 +163,11 @@ export function renderBlogBody(entry: BlogEntry) {
       h1: heading, h2: heading, h3: heading,
       a: (tagName, attribs) => ({
         tagName,
-        attribs: attribs.target === "_blank" ? { ...attribs, rel: "noopener noreferrer" } : attribs,
+        attribs: {
+          ...attribs,
+          ...(attribs.target === "_blank" && { rel: "noopener noreferrer" }),
+          ...(attribs["data-blog-player"] && { "aria-describedby": "youtube-notice", "aria-haspopup": "dialog" }),
+        },
       }),
       img: (tagName, attribs) => ({
         tagName,

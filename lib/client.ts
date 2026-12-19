@@ -10,6 +10,8 @@ export interface Video {
   thumbnail: string;
 }
 
+export type PlayerItem = Pick<Video, "id" | "title" | "thumbnail"> & { playlist?: boolean };
+
 export interface Playlist {
   id: string;
   title: string;

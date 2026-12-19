@@ -2,22 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { getConsent, setConsent, onConsentChange, onConsentOpen } from "@/lib/consent";
+import { useConsent, setConsent, onConsentOpen, type ConsentValue } from "@/lib/consent";
 
 export default function CookieConsent() {
-  const [open, setOpen] = useState(false);
+  const consent = useConsent();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const open = consent === null || settingsOpen;
   const bannerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // Show on first visit (no choice yet); also re-openable from the footer.
-    if (getConsent() === null) setOpen(true);
-    const unsubscribeOpen = onConsentOpen(() => setOpen(true));
-    const unsubscribeChange = onConsentChange(() => setOpen(false));
-    return () => {
-      unsubscribeOpen();
-      unsubscribeChange();
-    };
-  }, []);
+  useEffect(() => onConsentOpen(() => setSettingsOpen(true)), []);
+
+  function choose(value: ConsentValue) {
+    setConsent(value);
+    setSettingsOpen(false);
+  }
 
   useEffect(() => {
     const banner = bannerRef.current;
@@ -35,26 +33,30 @@ export default function CookieConsent() {
     };
   }, [open]);
 
-  if (!open) return null;
+  const notice = consent === null
+    ? "Włączając materiał, zezwalasz na jego wczytanie z YouTube i zapis plików cookie."
+    : "Odtwarzanie z YouTube może wiązać się z zapisem plików cookie.";
+
+  if (!open) return <span id="youtube-notice" hidden>{notice}</span>;
 
   return (
     <div ref={bannerRef} className="cookie" role="dialog" aria-label="Zgoda na pliki cookie" aria-live="polite">
       <div className="cookie__inner">
         <div className="cookie__text">
           <p>
-            Odtwarzanie filmów z YouTube może zapisywać pliki cookie. Szczegóły w{" "}
+            <span id="youtube-notice">{notice}</span>{" "}
             <a className="link" href={site.legal.privacyUrl}>
-              Polityce prywatności
+              Szczegóły
             </a>
             .
           </p>
         </div>
         <div className="cookie__actions">
-          <button className="btn btn--ghost btn--sm" onClick={() => setConsent("rejected")}>
+          <button className="btn btn--ghost btn--sm" onClick={() => choose("rejected")}>
             Tylko niezbędne
           </button>
-          <button className="btn btn--gold btn--sm" onClick={() => setConsent("accepted")}>
-            Akceptuję
+          <button className="btn btn--gold btn--sm" onClick={() => choose("accepted")}>
+            Zezwól zawsze
           </button>
         </div>
       </div>

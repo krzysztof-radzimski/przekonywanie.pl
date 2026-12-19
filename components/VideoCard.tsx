@@ -12,7 +12,14 @@ export default function VideoCard({
   const title = cleanTitle(video.title);
   const fallback = `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`;
   return (
-    <button type="button" className="video-card" onClick={() => onOpen(video)} aria-haspopup="dialog" aria-label={`Odtwórz: ${title}`}>
+    <button
+      type="button"
+      className="video-card"
+      onClick={() => onOpen(video)}
+      aria-haspopup="dialog"
+      aria-describedby="youtube-notice"
+      aria-label={`Odtwórz: ${title}`}
+    >
       <span className="video-card__thumb">
         <img
           src={video.thumbnail || fallback}

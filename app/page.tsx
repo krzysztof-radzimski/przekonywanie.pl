@@ -14,10 +14,11 @@ export default function Home() {
       </a>
       <Nav />
       <main id="main" className="home" tabIndex={-1}>
-        <Channel />
-        <ReadingPlan />
-        <Blog />
-        <About />
+        <Channel>
+          <ReadingPlan />
+          <Blog />
+          <About />
+        </Channel>
       </main>
       <Footer />
     </>

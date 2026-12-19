@@ -239,7 +239,7 @@ p { text-wrap: pretty; }
   box-shadow: var(--shadow-modal), 0 0 0 1px rgba(201, 162, 39, 0.5);
 }
 .lightbox__frame iframe {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 70svh; border: 0;
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; max-height: 70svh; border: 0;
 }
 .lightbox__fallback {
   display: grid; place-items: center; min-height: 12rem; padding: 1rem;

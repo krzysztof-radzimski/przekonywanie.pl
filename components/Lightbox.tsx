@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Video } from "@/lib/client";
 import { fixOrphans, cleanTitle } from "@/lib/client";
-import { useConsent, setConsent } from "@/lib/consent";
+import { getConsent, onConsentChange } from "@/lib/consent";
 import { ArrowUpRightIcon, CloseIcon } from "./Icons";
 
 const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -24,14 +24,14 @@ export default function Lightbox({ video, onClose, playlist = false }: Props) {
   const id = encodeURIComponent(video.id);
   const watchUrl = playlist ? `https://www.youtube.com/playlist?list=${id}` : `https://www.youtube.com/watch?v=${id}`;
   const embedUrl = playlist
-    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${id}&autoplay=1&rel=0`
-    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${id}&autoplay=1&playsinline=1&rel=0`
+    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
 
-  // The YouTube embed is the only third-party that can set cookies, so it is
-  // loaded only once the visitor consents — globally (banner) or right here.
-  const consent = useConsent();
-  const [allowHere, setAllowHere] = useState(false);
-  const showVideo = validId && (consent === "accepted" || allowHere);
+  // Okno powstaje wyłącznie po kliknięciu odtwarzania. Odmowę sprawdzamy przed
+  // pierwszym renderem, aby nawet na chwilę nie wczytać ramki wbrew ustawieniom.
+  const [allowHere, setAllowHere] = useState(() => getConsent() !== "rejected");
+  const showVideo = validId && allowHere;
+  useEffect(() => onConsentChange(value => setAllowHere(value === "accepted")), []);
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;
@@ -103,18 +103,15 @@ export default function Lightbox({ video, onClose, playlist = false }: Props) {
             >
               <div className="lightbox__consent-inner">
                 <p className="lightbox__consent-text">
-                  Ten materiał jest osadzony z YouTube. Odtworzenie połączy Cię z serwerami Google
-                  i może zapisać pliki cookie zgodnie z polityką prywatności Google.
+                  Odtworzenie tego materiału połączy Cię z YouTube i może spowodować zapis plików
+                  cookie Google. Twoje ustawienia pozostaną bez zmian.
                 </p>
                 <div className="lightbox__consent-actions">
                   <button
                     className="btn btn--gold"
-                    onClick={() => {
-                      setConsent("accepted");
-                      setAllowHere(true);
-                    }}
+                    onClick={() => setAllowHere(true)}
                   >
-                    Załaduj film z YouTube
+                    {playlist ? "Odtwórz tylko tę playlistę" : "Odtwórz tylko ten film"}
                   </button>
                   <a
                     className="btn btn--ghost"

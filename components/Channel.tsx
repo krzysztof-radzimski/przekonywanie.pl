@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content/site";
-import { cleanTitle, fetchPlaylist, fixOrphans, foldText, type Video } from "@/lib/client";
+import { cleanTitle, fetchPlaylist, fixOrphans, foldText, type PlayerItem, type Video } from "@/lib/client";
 import Hero from "./Hero";
 import Playlists, { type Series } from "./Playlists";
 import VideoCard from "./VideoCard";
 import Lightbox from "./Lightbox";
+import Music from "./Music";
 import { ArrowUpRightIcon, CloseIcon, SearchIcon } from "./Icons";
 
 // Lista przesłanych filmów jest wspólna dla pierwszego ekranu, nowości i wyszukiwarki.
@@ -19,21 +20,23 @@ function resultCount(n: number) {
   return `${n} ${few ? "filmy" : "filmów"}`;
 }
 
-export default function Channel() {
+export default function Channel({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState<Series | null>(null);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
-  const [modal, setModal] = useState<Video | null>(null);
+  const [modal, setModal] = useState<PlayerItem | null>(null);
   const closeModal = useCallback(() => setModal(null), []);
   // Brak klucza oznacza oczekiwanie na dane, null pozwala ponowić nieudany odczyt.
   const [videos, setVideos] = useState<Partial<Record<string, Video[] | null>>>({});
   const pending = useRef(new Set<string>());
+  const initialScroll = useRef(true);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
   const searching = term.length >= 2;
   const activeId = searching || !selected ? UPLOADS_ID : selected.id;
   const current = videos[activeId];
+  const uploads = videos[UPLOADS_ID];
   const watchUrl = activeId === UPLOADS_ID
     ? `${site.youtubeUrl}/videos`
     : `https://www.youtube.com/playlist?list=${activeId}`;
@@ -59,6 +62,28 @@ export default function Channel() {
     if (current === undefined) load(activeId);
   }, [activeId, current, load]);
 
+  // Po wejściu z bloga lista odcinków rośnie nad kotwicą. Po ręcznym przewinięciu
+  // pozostawiamy czytelnika w wybranym przez niego miejscu.
+  useEffect(() => {
+    if (!initialScroll.current) return;
+    if (uploads !== undefined) {
+      initialScroll.current = false;
+      if (location.hash === "#muzyka") {
+        document.getElementById("muzyka")?.scrollIntoView({ behavior: "instant" });
+      }
+      return;
+    }
+    const cancel = () => { initialScroll.current = false; };
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchmove", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+    return () => {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchmove", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
+  }, [uploads]);
+
   const results = useMemo(() => {
     if (!searching || !current) return current;
     const key = foldText(term);
@@ -77,7 +102,7 @@ export default function Channel() {
 
   return (
     <>
-      <Hero latest={videos[UPLOADS_ID]?.[0]} onOpen={setModal} />
+      <Hero latest={uploads?.[0]} onOpen={setModal} />
       <Playlists selectedId={selected?.id} onSelect={selectSeries} />
       <section id="odcinki" className="episodes section--light" aria-labelledby="episodes-title">
         <div className="container">
@@ -170,7 +195,9 @@ export default function Channel() {
           </div>
         </div>
       </section>
-      {modal && <Lightbox video={modal} onClose={closeModal} />}
+      {children}
+      <Music tracks={videos[site.music.id]} onLoad={load} onOpen={setModal} />
+      {modal && <Lightbox video={modal} playlist={modal.playlist} onClose={closeModal} />}
     </>
   );
 }

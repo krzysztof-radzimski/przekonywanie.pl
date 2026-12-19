@@ -115,8 +115,16 @@ export default function PrivacyPolicy() {
               </table>
             </div>
             <p>
-              Do momentu wyrażenia zgody i kliknięcia odtwarzania <strong>nie następuje</strong>{" "}
-              połączenie odtwarzacza z serwerami Google. Zgodę możesz w każdej chwili zmienić
+              Odtwarzacz łączy się z serwerami Google dopiero po wybraniu filmu lub playlisty.
+              Jeśli nie masz jeszcze zapisanej decyzji, kliknięcie odtwarzania pozwala wczytać
+              tylko wybrany materiał i może spowodować zapis plików cookie przez YouTube.
+              Serwis nie zapamiętuje tego kliknięcia jako zgody na kolejne materiały.
+            </p>
+            <p>
+              Wybór „Tylko niezbędne” oznacza, że przed każdym odtworzeniem poprosimy Cię
+              o osobne potwierdzenie. Możesz wtedy zezwolić na odtworzenie jednego materiału
+              bez zmiany ustawień. Opcja „Zezwól zawsze” zapamiętuje zgodę na kolejne odtworzenia.
+              Zgodę możesz w każdej chwili zmienić
               przyciskiem{" "}
               <CookieSettingsButton className="link link--btn">
                 „Ustawienia plików cookie”

@@ -46,6 +46,11 @@ Teksty strony głównej, linki, wyróżnione playlisty i podstawowe SEO są w [c
 W `playlists.featured` kolejność wpisów wyznacza kolejność okładek. Pole `cover` wskazuje
 lokalny plik w `public/images/`. Zobacz [opis ilustracji i polecenia do ich odtworzenia](docs/artwork.md).
 
+Zwiastun ustawisz w `hero.trailer`. W polu `id` podaj identyfikator filmu z YouTube,
+w `thumbnail` ścieżkę do miniatury, a w `lengthText` czas trwania.
+Wpis `music` określa playlistę wśród serii oraz w sekcji „Muzyka” przed stopką.
+Strona pobiera jej utwory przy zbliżeniu do sekcji lub po wybraniu serii.
+
 Lokalny film `public/Outro-CCB-Swiatlo.mp4` służy wyłącznie jako wzór oprawy graficznej.
 Git go pomija, a po `npm run build` skrypt `postbuild` usuwa z eksportu tylko kopię filmu
 w `out/`. Oryginał pozostaje w `public/`.
@@ -53,7 +58,9 @@ w `out/`. Oryginał pozostaje w `public/`.
 Przycisk „Najnowszy odcinek” i wyszukiwarka korzystają z tej samej listy filmów kanału.
 Wyszukiwanie obejmuje tytuły zwrócone przez API. Link w wynikach pozwala szukać dalej
 na YouTube. Po wybraniu serii strona pobiera jej odcinki i zapamiętuje je do odświeżenia.
-Odtwarzacz YouTube ładuje się dopiero po uzyskaniu zgody. Jeśli API jest niedostępne,
+Odtwarzacz YouTube ładuje się po kliknięciu filmu lub playlisty. Bez zapisanej decyzji
+kliknięcie dotyczy tylko wybranego materiału. Po wyborze „Tylko niezbędne” strona prosi
+o dodatkowe potwierdzenie, które nie zmienia ustawień. Jeśli API jest niedostępne,
 pozostają bezpośrednie odnośniki do filmów kanału i wyróżnionych playlist.
 
 Nowy wpis dodasz jako plik Markdown w `content/blog/posts/`. Nazwa pliku bez rozszerzenia

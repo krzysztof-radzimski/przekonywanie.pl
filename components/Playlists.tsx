@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { cleanTitle, fetchPlaylists, fixOrphans, type PlaylistTile } from "@/lib/client";
+import { cleanTitle, fetchPlaylists, fixOrphans, onPlaylistRefresh, type PlaylistTile } from "@/lib/client";
 import { ArrowRightIcon, ChevronIcon, PlaylistIcon } from "./Icons";
 
 export interface Series {
@@ -15,6 +15,7 @@ export interface Series {
 
 interface Props {
   selectedId?: string;
+  musicCount?: string;
   onSelect: (series: Series) => void;
 }
 
@@ -40,7 +41,7 @@ function seriesList(tiles: PlaylistTile[] | null, expanded: boolean) {
   return series;
 }
 
-export default function Playlists({ selectedId, onSelect }: Props) {
+export default function Playlists({ selectedId, musicCount, onSelect }: Props) {
   const [tiles, setTiles] = useState<PlaylistTile[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -51,16 +52,26 @@ export default function Playlists({ selectedId, onSelect }: Props) {
   useEffect(() => {
     if (failed) return;
     let alive = true;
-    fetchPlaylists()
-      .then(data => {
-        if (!alive) return;
-        if (data.playlists.length) setTiles(data.playlists);
-        else setFailed(true);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
-    return () => { alive = false; };
+    let pending = false;
+    async function load(initial = false) {
+      if (pending) return;
+      pending = true;
+      try {
+        const data = await fetchPlaylists();
+        if (!data.playlists.length) throw new Error("Brak playlist kanału");
+        if (alive) setTiles(data.playlists);
+      } catch {
+        if (alive && initial) setFailed(true);
+      } finally {
+        pending = false;
+      }
+    }
+    load(true);
+    const unsubscribe = onPlaylistRefresh(load);
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
   }, [failed]);
 
   useEffect(() => {
@@ -143,7 +154,7 @@ export default function Playlists({ selectedId, onSelect }: Props) {
               </span>
               <span className="series-card__title">{fixOrphans(item.title)}</span>
               <span className="series-card__count">
-                <PlaylistIcon /> {item.count || "Playlista"}
+                <PlaylistIcon /> {(item.id === site.music.id && musicCount) || item.count || "Playlista"}
               </span>
             </a>
           ))}

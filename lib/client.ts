@@ -61,6 +61,19 @@ export const fetchPlaylist = (id: string) => getJson<Playlist>(`/api/playlist/${
 export const fetchChannel = () => getJson<Channel>(`/api/channel`);
 export const fetchPlaylists = () => getJson<{ playlists: PlaylistTile[] }>(`/api/playlists`);
 
+// Nie odpytujemy serwera w ukrytej karcie. Po powrocie sprawdzamy listy od razu.
+export function onPlaylistRefresh(refresh: () => void) {
+  const check = () => {
+    if (!document.hidden) refresh();
+  };
+  const timer = window.setInterval(check, 60_000);
+  document.addEventListener("visibilitychange", check);
+  return () => {
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", check);
+  };
+}
+
 // ── Polish typography ────────────────────────────────────────────────────
 
 const NBSP = " ";

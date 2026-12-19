@@ -1,5 +1,5 @@
 import { getPlaylist } from "../../_shared/innertube";
-import { withCache, jsonResponse } from "../../_shared/http";
+import { withCache, jsonResponse, PLAYLIST_TTL_SECONDS } from "../../_shared/http";
 
 export async function onRequestGet(context: any): Promise<Response> {
   const id = String(context.params?.id ?? "");
@@ -7,7 +7,12 @@ export async function onRequestGet(context: any): Promise<Response> {
     return jsonResponse({ error: "invalid_id" }, 0, 400);
   }
   try {
-    return await withCache(context, () => getPlaylist(id), 3600, (d) => (d?.videos?.length ?? 0) > 0);
+    return await withCache(
+      context,
+      () => getPlaylist(id),
+      PLAYLIST_TTL_SECONDS,
+      (d) => (d?.videos?.length ?? 0) > 0
+    );
   } catch (e) {
     console.error(e);
     return jsonResponse({ error: "upstream_unavailable" }, 60, 502);

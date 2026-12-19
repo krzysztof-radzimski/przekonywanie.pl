@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content/site";
-import { cleanTitle, fetchPlaylist, fixOrphans, foldText, type PlayerItem, type Video } from "@/lib/client";
+import { cleanTitle, fetchPlaylist, fixOrphans, foldText, onPlaylistRefresh, type PlayerItem, type Video } from "@/lib/client";
 import Hero from "./Hero";
 import Playlists, { type Series } from "./Playlists";
 import VideoCard from "./VideoCard";
@@ -37,6 +37,8 @@ export default function Channel({ children }: { children: ReactNode }) {
   const activeId = searching || !selected ? UPLOADS_ID : selected.id;
   const current = videos[activeId];
   const uploads = videos[UPLOADS_ID];
+  const tracks = videos[site.music.id];
+  const musicRequested = site.music.id in videos;
   const watchUrl = activeId === UPLOADS_ID
     ? `${site.youtubeUrl}/videos`
     : `https://www.youtube.com/playlist?list=${activeId}`;
@@ -44,7 +46,8 @@ export default function Channel({ children }: { children: ReactNode }) {
   const load = useCallback(async (id: string) => {
     if (pending.current.has(id)) return;
     pending.current.add(id);
-    setVideos(previous => ({ ...previous, [id]: undefined }));
+    // W trakcie odświeżania pozostawiamy widoczną ostatnią poprawną listę.
+    setVideos(previous => previous[id] ? previous : { ...previous, [id]: undefined });
     try {
       const data = await fetchPlaylist(id);
       if (!data.videos || (id === UPLOADS_ID && !data.videos.length)) {
@@ -52,15 +55,21 @@ export default function Channel({ children }: { children: ReactNode }) {
       }
       setVideos(previous => ({ ...previous, [id]: data.videos }));
     } catch {
-      setVideos(previous => ({ ...previous, [id]: null }));
+      setVideos(previous => previous[id] ? previous : { ...previous, [id]: null });
     } finally {
       pending.current.delete(id);
     }
   }, []);
 
   useEffect(() => {
-    if (current === undefined) load(activeId);
-  }, [activeId, current, load]);
+    load(activeId);
+  }, [activeId, load]);
+
+  useEffect(() => onPlaylistRefresh(() => {
+    const ids = new Set([UPLOADS_ID, activeId]);
+    if (musicRequested) ids.add(site.music.id);
+    ids.forEach(id => load(id));
+  }), [activeId, musicRequested, load]);
 
   // Po wejściu z bloga lista odcinków rośnie nad kotwicą. Po ręcznym przewinięciu
   // pozostawiamy czytelnika w wybranym przez niego miejscu.
@@ -103,7 +112,11 @@ export default function Channel({ children }: { children: ReactNode }) {
   return (
     <>
       <Hero latest={uploads?.[0]} onOpen={setModal} />
-      <Playlists selectedId={selected?.id} onSelect={selectSeries} />
+      <Playlists
+        selectedId={selected?.id}
+        musicCount={tracks?.length ? resultCount(tracks.length) : undefined}
+        onSelect={selectSeries}
+      />
       <section id="odcinki" className="episodes section--light" aria-labelledby="episodes-title">
         <div className="container">
           <div className="episodes__head">
@@ -196,7 +209,7 @@ export default function Channel({ children }: { children: ReactNode }) {
         </div>
       </section>
       {children}
-      <Music tracks={videos[site.music.id]} onLoad={load} onOpen={setModal} />
+      <Music tracks={tracks} onLoad={load} onOpen={setModal} />
       {modal && <Lightbox video={modal} playlist={modal.playlist} onClose={closeModal} />}
     </>
   );

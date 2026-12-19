@@ -1,11 +1,13 @@
-// Generic HTTP helpers for Cloudflare Pages Functions.
-// Files/dirs prefixed with "_" are never turned into routes.
+// Ten sam czas dla listy filmów i liczników na okładkach serii.
+export const PLAYLIST_TTL_SECONDS = 60;
 
 export function jsonResponse(data: unknown, sMaxAge = 1800, status = 200): Response {
   // Errors and explicit sMaxAge<=0 must never be cached (browser or edge),
   // so a transient upstream blip doesn't get pinned for minutes.
   const cacheControl =
-    status >= 400 || sMaxAge <= 0 ? "no-store" : `public, max-age=300, s-maxage=${sMaxAge}`;
+    status >= 400 || sMaxAge <= 0
+      ? "no-store"
+      : `public, max-age=${Math.min(300, sMaxAge)}, s-maxage=${sMaxAge}`;
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -15,13 +17,15 @@ export function jsonResponse(data: unknown, sMaxAge = 1800, status = 200): Respo
   });
 }
 
-// Edge-cache a computed JSON payload keyed by the request URL, plus a long-lived
-// backup copy. `isValid` gates caching: an empty/parse-miss payload is never
-// cached as fresh. If a live refresh fails or returns an invalid payload, the
-// last known-good backup is served instead of an error — so a transient upstream
-// (InnerTube) blip never surfaces as "failed to load" once the data has been
-// fetched successfully at least once.
-const BACKUP_TTL = 604800; // 7 days
+// Ostatnia poprawna odpowiedź jest dostępna na wypadek awarii YouTube.
+const BACKUP_TTL = 604800; // 7 dni
+
+function serveBackup(backup: Response): Response {
+  // Tydzień dotyczy tylko zapasu w Cloudflare. Przeglądarka ma ponowić próbę.
+  const response = new Response(backup.body, backup);
+  response.headers.set("cache-control", "no-store");
+  return response;
+}
 
 export async function withCache(
   context: any,
@@ -31,8 +35,10 @@ export async function withCache(
 ): Promise<Response> {
   const cache = (caches as any).default as Cache;
   const url = new URL(context.request.url);
-  const freshKey = new Request(url.toString(), { method: "GET" });
-  const backupUrl = new URL(url.toString());
+  const backupUrl = new URL(url);
+  // Po skróceniu czasu ważności nie korzystamy z poprzedniej, godzinnej kopii.
+  url.searchParams.set("__ttl", String(sMaxAge));
+  const freshKey = new Request(url, { method: "GET" });
   backupUrl.searchParams.set("__backup", "1");
   const backupKey = new Request(backupUrl.toString(), { method: "GET" });
 
@@ -43,7 +49,7 @@ export async function withCache(
     const data = await compute();
     if (!isValid(data)) {
       const backup = await cache.match(backupKey);
-      if (backup) return backup; // serve last known-good rather than emptiness
+      if (backup) return serveBackup(backup);
       return jsonResponse(data, 0, 200);
     }
     const response = jsonResponse(data, sMaxAge);
@@ -53,7 +59,7 @@ export async function withCache(
   } catch (e) {
     console.error(e);
     const backup = await cache.match(backupKey);
-    if (backup) return backup; // serve last known-good on upstream failure
+    if (backup) return serveBackup(backup);
     return jsonResponse({ error: "upstream_unavailable" }, 0, 502);
   }
 }

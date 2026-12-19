@@ -16,8 +16,11 @@ interface Props {
 
 export default function Music({ tracks, onLoad, onOpen }: Props) {
   const section = useRef<HTMLElement>(null);
-  const [start, setStart] = useState(0);
+  const [offset, setStart] = useState(0);
   const total = tracks?.length ?? 0;
+  // Po usunięciu utworu z YouTube ostatnia strona mogła zniknąć.
+  const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
+  const start = Math.min(offset, lastPage * PAGE_SIZE);
   const end = Math.min(start + PAGE_SIZE, total);
 
   // Seria wybrana wcześniej u góry strony ma już pobraną listę utworów.

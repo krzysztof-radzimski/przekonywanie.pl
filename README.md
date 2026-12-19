@@ -57,7 +57,7 @@ w `out/`. Oryginał pozostaje w `public/`.
 
 Przycisk „Najnowszy odcinek” i wyszukiwarka korzystają z tej samej listy filmów kanału.
 Wyszukiwanie obejmuje tytuły zwrócone przez API. Link w wynikach pozwala szukać dalej
-na YouTube. Po wybraniu serii strona pobiera jej odcinki i zapamiętuje je do odświeżenia.
+na YouTube. Po wybraniu serii strona pobiera jej odcinki i odświeża je w tle.
 Odtwarzacz YouTube ładuje się po kliknięciu filmu lub playlisty. Bez zapisanej decyzji
 kliknięcie dotyczy tylko wybranego materiału. Po wyborze „Tylko niezbędne” strona prosi
 o dodatkowe potwierdzenie, które nie zmienia ustawień. Jeśli API jest niedostępne,
@@ -120,5 +120,10 @@ Katalog `functions/` w katalogu głównym jest wykrywany automatycznie i kompilo
 
 ## Cache
 
-Każdy endpoint cache'uje odpowiedź na brzegu (`caches.default`):
-playlisty ~30 min, kanał i lista playlist ~60 min. Dzięki temu InnerTube nie jest wołane przy każdej wizycie.
+Cloudflare Pages przechowuje listy filmów i spis playlist przez minutę, a opis kanału przez godzinę.
+Po zmianie playlisty w YouTube nie trzeba ponownie publikować strony. Widoczna karta co minutę
+sprawdza najnowsze filmy, wybraną serię, spis playlist i już wczytaną muzykę. Po powrocie
+do karty sprawdza je ponownie. W razie problemów z YouTube serwer może skorzystać z ostatniej
+poprawnej kopii przechowywanej do 7 dni.
+
+Testy odświeżania i kopii zapasowej uruchomisz poleceniem `node --test tests/playlist-refresh.test.mjs` (Node.js 24).

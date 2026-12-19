@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import Brand from "./Brand";
 import { YouTubeIcon, MenuIcon, CloseIcon, SearchIcon } from "./Icons";
 
 const links = [{ label: "Start", href: "/#top" }, ...site.nav];
@@ -66,8 +67,7 @@ export default function Nav({ blog = false }: { blog?: boolean }) {
     >
       <div className="container nav__inner">
         <a className="nav__brand" href={blog ? "/" : "#top"} aria-label={site.brand.fullName} onClick={() => setOpen(false)}>
-          <img src="/logo.svg" alt="" width={42} height={42} />
-          <span>{site.brand.name}</span>
+          <Brand />
         </a>
         <nav className="nav__links" aria-label="Główna nawigacja">{items}</nav>
         <div className="nav__actions">

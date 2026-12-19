@@ -16,6 +16,9 @@ next-env.d.ts
 .wrangler/
 .vercel/
 
+# Lokalny materiał referencyjny do oprawy kanału
+/public/Outro-CCB-Swiatlo.mp4
+
 # typescript
 *.tsbuildinfo
 

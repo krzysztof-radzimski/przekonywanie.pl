@@ -3,6 +3,13 @@ import { site } from "@/content/site";
 import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
+const channelBanner = {
+  url: "/images/channel-banner.jpg",
+  width: 1200,
+  height: 675,
+  alt: `${site.brand.fullName} — otwarta Biblia w złotym świetle`,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.seo.url),
   title: site.seo.title,
@@ -16,19 +23,22 @@ export const metadata: Metadata = {
     siteName: site.brand.fullName,
     title: site.seo.title,
     description: site.seo.description,
-    images: [{ url: "/images/galilee.webp", width: 1983, height: 793, alt: "Świt nad Jeziorem Galilejskim" }],
+    images: [channelBanner],
   },
   twitter: {
     card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
-    images: ["/images/galilee.webp"],
+    images: [channelBanner],
   },
-  icons: { icon: "/logo.svg", apple: "/logo.png" },
+  icons: {
+    icon: { url: "/images/favicon.png", type: "image/png", sizes: "64x64" },
+    apple: { url: "/logo.png", type: "image/png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101112",
+  themeColor: "#05151b",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

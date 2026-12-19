@@ -2,6 +2,16 @@
 
 Panoramy strony głównej i bloga, okładki serii i nowe ilustracje do archiwum powstały we wbudowanym narzędziu imagegen. Do witryny trafiają lokalne pliki WebP. Czas trwania, tytuły i miniatury poszczególnych odcinków pochodzą z YouTube.
 
+## Znak i baner kanału
+
+Z [logo-transparent.png](../public/logo-transparent.png) pochodzą trzy rozmiary znaku z zachowaną przezroczystością.
+
+- [logo-transparent.webp](../public/images/logo-transparent.webp) (320 × 320) wyświetla się w nagłówkach, stopce, sekcji autora, na stronie błędu 404 i w miejscu brakujących miniatur.
+- [favicon.png](../public/images/favicon.png) (64 × 64) jest ikoną karty przeglądarki.
+- [logo.png](../public/logo.png) (180 × 180) służy jako ikona na ekranie początkowym urządzeń Apple.
+
+[Baner YouTube](../public/banner.png) w wersji [JPEG 1200 × 675](../public/images/channel-banner.jpg) ilustruje link do witryny w Open Graph i na platformie X. Wpisy na blogu zachowują własne okładki.
+
 ## Blog
 
 [blog-study.webp](../public/images/blog-study.webp) ilustruje archiwum i kategorie. Jest też tłem dla publikacji bez własnej okładki.
@@ -42,7 +52,11 @@ Sześć ilustracji przygotowano dla bloga. Do każdego z poniższych opisów dop
 
 ## Panorama
 
-[galilee.webp](../public/images/galilee.webp) otwiera stronę i jest ilustracją do udostępniania. Tekst i przyciski umieszczono w HTML. Na telefonie widoczna jest prawa część panoramy.
+[bible-at-dawn.webp](../public/images/bible-at-dawn.webp) otwiera stronę. Łączy motyw księgi z banera z łodzią z filmu „Outro-CCB-Swiatlo”. Tekst i przyciski umieszczono w HTML. Na telefonie widoczna jest prawa część panoramy.
+
+> Ultraszeroka panorama fotograficzna 2,5:1 na stronę polskiego kanału biblijnego. Pojedynczy pełnoekranowy kadr filmowy. Na pierwszym planie po PRAWEJ stara otwarta Biblia w ciemnobrązowej skórzanej oprawie na drewnianym stole nad brzegiem Jeziora Galilejskiego. Niski punkt widzenia, lekko z ukosa, piękne wygięte, złocone brzegi wielu cieniutkich, kremowych kartek, drobna faktura druku poza ostrością, pojedyncza wąska czerwona zakładka. Ciepłe światło wschodu prześwieca spomiędzy stronic, pojedyncze drobinki złotego pyłu w blasku. Księga duża i ostra, w całości między 50% a 94% szerokości kadru, środek księgi w 72% szerokości i 69% wysokości. Za księgą w oddali mała drewniana łódź z jednym kwadratowym żaglem na spokojnej wodzie w smudze złotego światła, słońce na 73% szerokości i 32% wysokości, górskie grzbiety we mgle. Świetliste złoto i bursztyn przeciw głębokim morskim granatom i chłodnym ciemnoturkusowym cieniom. Po lewej 45% kompozycji jest naturalnie bardzo ciemne i spokojne pod tekst dodawany później, z ledwo widocznym zarysem zacienionego zbocza i delikatną fakturą tafli wody. Spójna scena bez podziału, światło skupione po prawej. Realizm wielkiej produkcji kinowej na taśmie 35 mm, subtelne promienie światła pod chmurami, poetycka cisza, namacalne detale, wyrafinowany kontrast. Bez ludzi, napisów, czytelnych liter, grafiki, logotypów, interfejsu i obramowania.
+
+Poprzednia panorama [galilee.webp](../public/images/galilee.webp) pozostaje okładką wpisu na blogu.
 
 > Filmowy kadr w proporcjach 2,5:1. Nad Jeziorem Galilejskim o świcie samotny wędrowiec w lnianej szacie stoi tyłem na skalnym brzegu, po prawej w 72% szerokości kadru. Głowa na 33%, stopy na 78% wysokości. Przed nim mała drewniana łódź rybacka z pojedynczym opadającym żaglem i długa złota smuga słońca na wodzie. Dalekie grzbiety gór we mgle, kilka ptaków, oliwne gałęzie na prawej krawędzi. Wspaniałe światło niskiego słońca w przerwie między chmurami, świetlisty bursztyn i morela na tle głębokich, grafitowogranatowych cieni. Po lewej niemal czarne, spokojne zbocze w cieniu z delikatną fakturą, lewych 45% kompozycji ciemne pod tekst. Wybitna realistyczna fotografia z epickiego dramatu biblijnego na taśmie 35 mm, naturalna skala i detale, zjawiskowa głębia, szeroka panorama pełna po brzegi. Bez napisów, liter, obramowania i znaków graficznych.
 

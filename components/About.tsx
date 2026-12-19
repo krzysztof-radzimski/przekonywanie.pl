@@ -27,15 +27,11 @@ export default function About() {
           <div className="about__profile">
             <img
               className="avatar"
-              src={channel?.avatar || "/logo.png"}
+              src={site.brand.logo}
               alt=""
               width={104}
               height={104}
               loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={event => {
-                if (event.currentTarget.getAttribute("src") !== "/logo.png") event.currentTarget.src = "/logo.png";
-              }}
             />
             <p className="eyebrow">{about.eyebrow}</p>
             <h2 className="section__title">{about.authorName}</h2>

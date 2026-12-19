@@ -32,7 +32,7 @@ function seriesList(tiles: PlaylistTile[] | null, expanded: boolean) {
       series.push({
         id: tile.id,
         title: cleanTitle(tile.title),
-        cover: tile.thumbnail || "/logo.svg",
+        cover: tile.thumbnail,
         count: tile.videoCount,
       });
     }
@@ -130,13 +130,17 @@ export default function Playlists({ selectedId, onSelect }: Props) {
                 onSelect(item);
               }}
             >
-              <img
-                src={item.cover}
-                alt=""
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                onError={event => { event.currentTarget.hidden = true; }}
-              />
+              <span className="series-card__cover">
+                {item.cover && (
+                  <img
+                    src={item.cover}
+                    alt=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={event => { event.currentTarget.hidden = true; }}
+                  />
+                )}
+              </span>
               <span className="series-card__title">{fixOrphans(item.title)}</span>
               <span className="series-card__count">
                 <PlaylistIcon /> {item.count || "Playlista"}

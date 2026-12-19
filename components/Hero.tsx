@@ -12,7 +12,7 @@ export default function Hero({ latest, onOpen }: Props) {
     <section className="hero" id="top" aria-labelledby="channel-name">
       <img
         className="hero__image"
-        src="/images/galilee.webp"
+        src="/images/bible-at-dawn.webp"
         alt=""
         width={1983}
         height={793}

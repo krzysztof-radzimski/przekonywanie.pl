@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import Brand from "./Brand";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function Footer() {
@@ -8,10 +9,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <div className="footer__brand-top">
-              <img src="/logo.svg" alt="" width={44} height={44} />
-              <span className="footer__brand-name">{site.brand.fullName}</span>
-            </div>
+            <Brand />
             <p className="footer__mission">{site.footer.mission}</p>
           </div>
 

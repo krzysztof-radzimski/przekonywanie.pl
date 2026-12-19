@@ -18,6 +18,7 @@ export const site = {
   blogUrl: "/blog/",
 
   brand: {
+    logo: "/images/logo-transparent.webp",
     name: "Przekonywanie",
     nameAccent: "na podstawie Pism",
     fullName: "Przekonywanie na podstawie Pism",

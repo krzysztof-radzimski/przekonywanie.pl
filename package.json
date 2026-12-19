@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node -e \"require('node:fs').rmSync('out/Outro-CCB-Swiatlo.mp4', { force: true })\"",
     "preview": "npm run build && wrangler pages dev out",
     "deploy": "npm run build && wrangler pages deploy out",
     "lint": "next lint"

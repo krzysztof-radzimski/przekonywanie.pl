@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
+import Brand from "@/components/Brand";
 import Footer from "@/components/Footer";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 
@@ -18,9 +19,8 @@ export default function PrivacyPolicy() {
     <>
       <header className="subhead">
         <div className="container subhead__bar">
-          <Link className="subhead__brand" href="/">
-            <img src="/logo.svg" alt="" width={36} height={36} />
-            <span>{site.brand.name}</span>
+          <Link className="subhead__brand" href="/" aria-label={site.brand.fullName}>
+            <Brand />
           </Link>
           <Link className="link" href="/">
             ← Strona główna

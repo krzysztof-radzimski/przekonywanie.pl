@@ -36,8 +36,8 @@ functions/
 public/
   _routes.json            # mówi Cloudflare, że tylko /api/* uruchamia Functions
   blog-media/             # Okładki, zdjęcia i dokumenty bloga
-  images/                 # Panorama strony głównej i okładki serii
-  fonts/ logo.svg download/…
+  images/                 # Logo, panoramy, baner do udostępniania i okładki serii
+  fonts/ logo-transparent.png banner.png download/…
 ```
 
 ## Edycja treści
@@ -45,6 +45,10 @@ public/
 Teksty strony głównej, linki, wyróżnione playlisty i podstawowe SEO są w [content/site.ts](content/site.ts).
 W `playlists.featured` kolejność wpisów wyznacza kolejność okładek. Pole `cover` wskazuje
 lokalny plik w `public/images/`. Zobacz [opis ilustracji i polecenia do ich odtworzenia](docs/artwork.md).
+
+Lokalny film `public/Outro-CCB-Swiatlo.mp4` służy wyłącznie jako wzór oprawy graficznej.
+Git go pomija, a po `npm run build` skrypt `postbuild` usuwa z eksportu tylko kopię filmu
+w `out/`. Oryginał pozostaje w `public/`.
 
 Przycisk „Najnowszy odcinek” i wyszukiwarka korzystają z tej samej listy filmów kanału.
 Wyszukiwanie obejmuje tytuły zwrócone przez API. Link w wynikach pozwala szukać dalej

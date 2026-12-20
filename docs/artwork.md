@@ -4,11 +4,12 @@ Panoramy strony głównej i bloga, okładki serii i nowe ilustracje do archiwum 
 
 ## Znak i baner kanału
 
-Z [logo-transparent.png](../public/logo-transparent.png) pochodzą trzy rozmiary znaku z zachowaną przezroczystością.
+Znak ma dwie wersje wektorowe na przezroczystym tle.
 
-- [logo-transparent.webp](../public/images/logo-transparent.webp) (320 × 320) wyświetla się w nagłówkach, stopce, sekcji autora, na stronie błędu 404 i w miejscu brakujących miniatur.
-- [favicon.png](../public/images/favicon.png) (64 × 64) jest ikoną karty przeglądarki.
-- [logo.png](../public/logo.png) (180 × 180) służy jako ikona na ekranie początkowym urządzeń Apple.
+- [logo-transparent.svg](../public/logo-transparent.svg) odwzorowuje [oryginał](../public/logo-transparent.png). Wyświetla się w sekcji autora, na stronie błędu 404 i w miejscu brakujących miniatur.
+- [logo-small.svg](../public/logo-small.svg) służy jako ikona karty przeglądarki i znak w nagłówkach oraz stopce. Większa księga, grubszy krzyż i jedna obręcz poprawiają czytelność przy małych rozmiarach.
+
+Skrót na ekranie początkowym urządzeń Apple korzysta z [apple-touch-icon.png](../public/apple-touch-icon.png). To eksport małego znaku w rozmiarze 152 × 152 px, wyśrodkowany na tle `#05151b` o wymiarach 180 × 180 px.
 
 [Baner YouTube](../public/banner.png) w wersji [JPEG 1200 × 675](../public/images/channel-banner.jpg) ilustruje link do witryny w Open Graph i na platformie X. Wpisy na blogu zachowują własne okładki.
 

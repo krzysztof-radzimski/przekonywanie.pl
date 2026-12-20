@@ -36,8 +36,10 @@ functions/
 public/
   _routes.json            # mówi Cloudflare, że tylko /api/* uruchamia Functions
   blog-media/             # Okładki, zdjęcia i dokumenty bloga
-  images/                 # Logo, panoramy, baner do udostępniania i okładki serii
-  fonts/ logo-transparent.png banner.png download/…
+  images/                 # Panoramy, baner do udostępniania i okładki serii
+  logo-transparent.svg    # Pełny znak kanału
+  logo-small.svg          # Ikona karty i znak w nagłówku oraz stopce
+  fonts/ banner.png download/…
 ```
 
 ## Edycja treści

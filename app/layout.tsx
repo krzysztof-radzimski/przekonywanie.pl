@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     images: [channelBanner],
   },
   icons: {
-    icon: { url: "/images/favicon.png", type: "image/png", sizes: "64x64" },
-    apple: { url: "/logo.png", type: "image/png", sizes: "180x180" },
+    icon: { url: site.brand.smallLogo, type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
 };
 

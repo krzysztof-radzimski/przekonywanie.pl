@@ -1,24 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
   <title id="title">Przekonywanie na podstawie Pism – otwarta Biblia z krzyżem</title>
   <defs>
-    <linearGradient id="gold" x1=".2" y1="0" x2=".8" y2="1">
-      <stop stop-color="#f0b857"/>
-      <stop offset=".23" stop-color="#ffe69d"/>
-      <stop offset=".58" stop-color="#c88a37"/>
-      <stop offset=".82" stop-color="#ffdc84"/>
-      <stop offset="1" stop-color="#ce8e37"/>
+    <linearGradient id="gold" x1=".15" y1=".15" x2=".85" y2=".85">
+      <stop stop-color="#ffe49a"/>
+      <stop offset=".18" stop-color="#e7ad5a"/>
+      <stop offset=".32" stop-color="#ffdc8d"/>
+      <stop offset=".45" stop-color="#bd7d32"/>
+      <stop offset=".52" stop-color="#ffde8a"/>
+      <stop offset=".74" stop-color="#cb8738"/>
+      <stop offset="1" stop-color="#ffe59e"/>
     </linearGradient>
-    <linearGradient id="paper" x2="1" y2="0">
-      <stop stop-color="#f6c871"/>
-      <stop offset=".23" stop-color="#fff5c9"/>
-      <stop offset=".46" stop-color="#ffda8b"/>
-      <stop offset=".73" stop-color="#fff4c9"/>
-      <stop offset="1" stop-color="#f5c670"/>
+    <linearGradient id="paper">
+      <stop stop-color="#e6c387"/>
+      <stop offset=".25" stop-color="#fff6d2"/>
+      <stop offset=".42" stop-color="#f6dfb1"/>
+      <stop offset=".5" stop-color="#d6ab72"/>
+      <stop offset=".58" stop-color="#f6dfb1"/>
+      <stop offset=".75" stop-color="#fff6d2"/>
+      <stop offset="1" stop-color="#e6c387"/>
     </linearGradient>
+    <radialGradient id="enamel" cx=".5" cy=".35" r=".67">
+      <stop stop-color="#51341a"/>
+      <stop offset=".68" stop-color="#2e1d0d"/>
+      <stop offset="1" stop-color="#180e05"/>
+    </radialGradient>
+    <radialGradient id="glint" gradientUnits="userSpaceOnUse" cx="22" cy="2.1" r="2">
+      <stop stop-color="#fff"/>
+      <stop offset=".17" stop-color="#fffce1"/>
+      <stop offset="1" stop-color="#ffcb66" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+
   <circle cx="16" cy="16" r="16" fill="url(#gold)"/>
-  <circle cx="16" cy="16" r="14" fill="#241407"/>
-  <path fill="url(#paper)" d="M5 10Q10 6.1 15 10Q21.5 6.1 27 10V22.5Q21 20.2 15 24Q10.5 20.2 5 22.5Z"/>
-  <path d="M15 12V21.25" stroke="#241407" stroke-width="2" stroke-linecap="round"/>
-  <path d="M21 11.85V20M18.75 15H23.25" stroke="#241407" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="14.35" fill="url(#enamel)" stroke="#fff1b7" stroke-width=".27"/>
+
+  <path fill="#180d03" d="M5 9.2Q5 8.5 5.7 8.5
+    C8 6.05 12.35 6.1 16 8.3C19.65 6.1 24 6.05 26.3 8.5
+    Q27 8.5 27 9.2V23.25Q27 24 26.25 24H18Q16 26 14 24H5.75Q5 24 5 23.25Z"/>
+  <path d="M5.7 8.5C8 6.05 12.35 6.1 16 8.3C19.65 6.1 24 6.05 26.3 8.5"
+        stroke="url(#paper)" stroke-width=".2" opacity=".55" fill="none"/>
+  <path fill="url(#paper)" d="M6 9.65
+    C7.2 8.65 8.8 8.05 10.6 8.05C12.65 8.05 14.15 9.1 16 9.95
+    C17.85 9.1 19.35 8.05 21.4 8.05C23.2 8.05 24.8 8.65 26 9.65V22.65
+    C24.55 21.8 23 21.4 21.2 21.4C19.3 21.4 17.45 22.05 16 23.25
+    C14.55 22.05 12.7 21.4 10.8 21.4C9 21.4 7.45 21.8 6 22.65Z"/>
+  <g stroke="#201204" stroke-linecap="round">
+    <path d="M16 11.6V20.75" stroke-width="1.65"/>
+    <path d="M21.15 12.1V19.45M19.1 14.75H23.2" stroke-width="1.55"/>
+  </g>
+
+  <circle cx="16" cy="16" r="16" fill="url(#glint)"/>
+  <path d="M22 1.2L22.12 1.98 23.45 2.1 22.12 2.22 22 3.55 21.88 2.22 20.55 2.1 21.88 1.98Z" fill="#ffffec"/>
 </svg>

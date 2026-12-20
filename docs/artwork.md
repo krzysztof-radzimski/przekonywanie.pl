@@ -19,11 +19,39 @@ Skrót na ekranie początkowym urządzeń Apple korzysta z [apple-touch-icon.png
 
 > Ultraszeroka panorama 3:1. Pełnoekranowa fotografia do nagłówka polskiego bloga biblijnego, jak autentyczny kadr z wielkiej produkcji kinowej nakręconej na taśmie 35 mm. Spokojna pracownia skryby, zbliżenie z wysokości blatu przy kamiennym oknie wychodzącym na dalekie wzgórza Judei w złotej poświacie zachodu słońca. Po prawej, w okolicach 68% szerokości kadru, na ciemnym stole leży otwarta gruba bardzo stara Biblia o lekko wygiętych kremowych kartach z delikatnymi rzędami drobnego druku, złote światło ślizga się po krawędziach cienkich stronic. Na niej ukośnie długie szlachetne jasne gęsie pióro. Obok po prawej mała starożytna gliniana lampka oliwna z maleńkim płomieniem. Nieco dalej gałązka oliwna. Cząstki złotego pyłu w bocznym świetle. Daleki krajobraz przez okno jest miękki, nastrojowy, z widocznymi warstwami gór w chłodnobłękitnej mgle. Realistyczne faktury, wyrazisty kontrast, cienie głęboko grafitowe, światła ciepłe, bursztynowe. Bardzo ważna kompozycja panoramiczna. Lewa połowa kadru w niemal czarnym spokojnym cieniu bez przedmiotów, miejsce na późniejszy napis. Całą widoczną książkę i lampkę umieść między 50% a 90% szerokości i blisko połowy wysokości tak, żeby można było przyciąć kadr od góry i dołu. Pozioma kompozycja bez ramek i pasów. Bez ludzi, bez dodanych napisów, bez czytelnych słów, bez logotypu ani znaku wodnego.
 
+## Okładki podstron o autorze
+
+Każda podstrona ma własną okładkę WebP w rozmiarze 1600 × 900 px (16:9). Ten sam obraz i opis trafiają do podglądu udostępnianego linku. Do poleceń dla trzech nowych ilustracji dopisano wspólne zakończenie. Portret powstał w trybie edycji zdjęcia.
+
+### [Biblistyka](../public/blog-media/biblical-studies.webp)
+
+> Biblistyka. Kameralne zdjęcie reporterskie z pracowni biblisty porównującego dwa teksty. Kadr lekko z góry pod kątem około 40 stopni. Na dębowym stole biegnie ukośnie otwarty, intensywnie używany tom Biblii w ciemnej skórzanej oprawie, z cienkimi kremowymi kartkami, drobnym dwukolumnowym drukiem i jedną wąską ciemnoczerwoną tasiemką. Na otwartej stronie leżą okrągłe okulary w smukłej mosiężnej oprawie. Przez jedno szkło widać delikatnie powiększoną fakturę druku, na drugim subtelny refleks okna. Tuż za księgą na blacie częściowo rozwinięte faksymile hebrajskiego zwoju z naturalnie zawiniętą krawędzią pergaminu w miękkiej nieostrości. Drobne rzędy atramentu tworzą fakturę, bez wyróżnionego, czytelnego napisu. Z lewej wpada wąski pas popołudniowego słońca. Wyrazista głębia, ciemne tło, szkła i krawędzie kart w ostrości, prawdziwa patyna materiałów. Bardzo oszczędna kompozycja. Bez ludzi, ekranów, piór, świec i dodatkowych ozdób.
+
+### [Droga wiary](../public/blog-media/faith-journey.webp)
+
+> Droga wiary. Filmowy kadr z osobistej opowieści o powrocie do wiary. Polska, późne lato nad Narwią. Niezwykle malownicza, wąska, wydeptana ścieżka wije się łagodnym łukiem w kształcie litery S wśród wysokich traw na łagodnym zboczu ponad rozlewiskami. Na ścieżce samotny dorosły mężczyzna w prostej ciemnogranatowej kurtce i długich spodniach, uchwycony w naturalnym kroku tyłem do widza, idzie w stronę światła. Jego sylwetka w pobliżu lewej trzeciej kadru ma około jednej piątej wysokości zdjęcia, dobrze odcina się na tle świetlistej mgły. Z prawego brzegu kadru zwieszają się gałęzie starej wierzby. W dole szerokie zakole srebrzystej rzeki łapie pierwsze słońce po deszczu, w oddali miękkie plany nadrzecznych drzew. Ciepłe światło na kłosach traw i kroplach rosy, chłodna błękitna mgła, wyczuwalna przestrzeń i cisza. Naturalny punkt widzenia idącej za nim osoby, szeroki obiektyw 35 mm. Bez monumentalnych gór, budynków, znaków drogowych i innych ludzi.
+
+### [Wyznanie wiary](../public/blog-media/confession-of-faith.webp)
+
+> Wyznanie wiary. Prosty, pusty, drewniany krzyż łaciński na skraju skalistego wzgórza w Judei o świcie. Pojedynczy, wyraźny, szlachetnie surowy krzyż z dwóch masywnych ciosanych belek, widoczny w całości, zajmuje około 60 procent wysokości obrazu, w prawej trzeciej części kadru. Poprzeczka pozioma, osadzona w górnej jednej trzeciej. Boczne złote światło kreśli cienki jasny kontur i uwydatnia słoje ciemnego drewna. U stóp krzyża kilka jasnych kamieni i dzikich traw. Na lewym skraju bardzo delikatna gałązka oliwki w nieostrości. W oddali warstwy wapiennych wzgórz toną w jasnej, perłowej mgle, nisko nad nimi prześwit morelowego nieba pod głębokimi niebieskoszarymi chmurami po burzy. Głębia i spokojna nadzieja. Realny pejzaż fotografowany z wysokości gruntu, lekko pod światło. Bez postaci, figur, tkaniny, liter, tabliczki, aureoli, ptaków, budowli, dodatkowych krzyży i sztucznych efektów świetlnych.
+
+### Wspólne zakończenie dla trzech ilustracji
+
+> Pojedyncza, pełnokadrowa fotografia do nagłówka polskiej strony o Biblii. Poziomy format 16:9, szeroki kadr filmowy na taśmie 35 mm. Naturalny światłocień, świetliste bursztynowe akcenty i głębokie chłodne cienie w odcieniach morskiego granatu. Autentyczne faktury, dyskretne ziarno, subtelna gradacja barw, wyraźny motyw również w miniaturze. Obraz wypełnia cały kadr. Bez nałożonych napisów, typografii, logotypów, znaków wodnych, ramek i czarnych pasów.
+
+### [Informacje](../public/blog-media/author-in-the-mountains.webp)
+
+Punktem wyjścia był [oryginalny portret autora](../public/blog-media/kr-wordpress-dbaa06bca1.webp). Wersja panoramiczna jest opracowaniem zdjęcia w narzędziu imagegen.
+
+> Bardzo precyzyjna edycja załączonej fotografii, przeznaczona do działu „Informacje” na stronie autora. Poszerz oryginał do poziomego kadru 16:9 przez naturalne przedłużenie górskiego tła z lewej strony. Wklej istniejącą postać z oryginalnego zdjęcia w całości bez ponownego rysowania, tak aby również przy powiększeniu było to dokładnie to samo zdjęcie tego samego człowieka. Ochrona oryginalnej twarzy jest najważniejsza. Zostaw każdy szczegół głowy, kształt uszu, nosa i szczęki, fakturę skóry, układ ust, zęby, okulary, cienie i odbicia w szkłach, uśmiech oraz ubranie wprost ze zdjęcia. Nie retuszuj ani nie poprawiaj osoby. W tle uczytelnij plany już istniejącego pasma polskich gór i odsłaniającą się we mgle dolinę. Po lewej w oddali delikatne złote światło poranka na graniach, w cieniach zielony błękit i chłodne mgły. Spokojna, naturalna fotografia podróżnicza, bez sztucznego dramatyzmu. Jedna fotografia na pełen kadr, bez napisów, znaków graficznych ani obramowania.
+
 ## Okładki archiwum
 
 Sześć ilustracji przygotowano dla bloga. Do każdego z poniższych opisów dopisano wspólne zakończenie. Siedem pozostałych publikacji bez okładki korzysta z ilustracji kanału opisanych w dalszej części dokumentu. Pola `image` i `imageAlt` w nagłówku publikacji wskazują jej okładkę i tekst alternatywny.
 
 ### [country-road.webp](../public/images/country-road.webp)
+
+Poprzednia okładka podstrony „Droga wiary”.
 
 > Polska o poranku. Spokojny kadr polnej drogi zmierzającej wśród wilgotnych traw i starych wierzb w stronę malowniczej wioski w oddali. Warstwy niebieskozielonych wzgórz rozpływają się we mgle. Łagodne słońce zaraz nad horyzontem rzuca w poprzek drogi długie cienie. Intymna, osobista podróż w strony dzieciństwa. Bez ludzi. Wszystkie cztery rogi muszą być czystą fotografią, bez żadnego podpisu nawet ołówkiem, bez jakichkolwiek symboli ani grafiki.
 

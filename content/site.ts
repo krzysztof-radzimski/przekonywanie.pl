@@ -25,7 +25,8 @@ export const site = {
   blogUrl: "/blog/",
 
   brand: {
-    logo: "/images/logo-transparent.webp",
+    logo: "/logo-transparent.svg",
+    smallLogo: "/logo-small.svg",
     name: "Przekonywanie",
     nameAccent: "na podstawie Pism",
     fullName: "Przekonywanie na podstawie Pism",
@@ -51,6 +52,12 @@ export const site = {
       "Przekonywanie na podstawie Pism to przestrzeń, w której centrum znajduje się Boże Słowo — żywe, aktualne i przemieniające życie. Znajdziesz tu rozważania biblijne, analizy fragmentów Pisma Świętego oraz komentarze ukazujące głębię przesłania Ewangelii i niezmienną prawdę Bożego objawienia.",
       "Celem kanału jest ukazanie wiarygodności Biblii i jej mocy do przekonywania sumień, kształtowania myślenia i prowadzenia do spotkania z żywym Bogiem. Treści kierowane są zarówno do osób poszukujących, jak i do tych, którzy pragną pogłębić swoją znajomość Pisma i żyć zgodnie z jego nauką.",
       "Codzienne czytanie Biblii, tematyczne cykle, audiobooki i muzyka chrześcijańska — wszystko po to, by pomóc zrozumieć Boży plan zbawienia dla całej ludzkości.",
+    ],
+    pages: [
+      { slug: "biblistyka", label: "Biblistyka" },
+      { slug: "droga-wiary", label: "Droga wiary" },
+      { slug: "informacje", label: "Informacje" },
+      { slug: "wyznanie-wiary", label: "Wyznanie wiary" },
     ],
   },
 

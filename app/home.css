@@ -241,7 +241,7 @@
   z-index: -2;
 }
 .series-card__cover, .video-card__thumb {
-  background: #0b2730 url('/images/logo-transparent.webp') center / auto 60% no-repeat;
+  background: #0b2730 url('/logo-transparent.svg') center / auto 60% no-repeat;
 }
 .series-card img, .video-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .series-card img { transition: transform 650ms var(--ease-out); }
@@ -480,7 +480,14 @@
 .about__profile { display: grid; justify-items: start; gap: 0.75rem; }
 .avatar { margin-bottom: 0.75rem; filter: drop-shadow(0 6px 12px #50300726); }
 .about__stats { font: 400 0.94rem/1.5 var(--font-sans); color: var(--ink-muted); }
-.about__profile .btn { margin-top: 0.7rem; }
+.about__profile > .btn, .about__links { width: min(100%, 20rem); }
+.about__profile > .btn { margin-top: 0.7rem; }
+.about__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.about__links .btn { min-height: 44px; padding-inline: 0.5rem; text-align: center; }
 .about__body { font-size: clamp(1.07rem, 1.2vw, 1.25rem); }
 .about__body p + p { margin-top: 1rem; }
 .pull-quote { font-style: italic; font-size: 1.65em; color: var(--gold-text); }

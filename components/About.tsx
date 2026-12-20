@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { fetchChannel, fixOrphans, type Channel } from "@/lib/client";
@@ -42,6 +43,13 @@ export default function About() {
             <a className="btn btn--gold" href={site.youtubeSubscribeUrl} target="_blank" rel="noopener noreferrer">
               <YouTubeIcon /> Subskrybuj na YouTube
             </a>
+            <nav className="about__links" aria-label="Więcej o autorze">
+              {about.pages.map(({ slug, label }) => (
+                <Link key={slug} className="btn btn--ghost btn--sm" href={`${site.blogUrl}${slug}/`}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
           <div className="about__body">
             <p className="pull-quote">{about.pullQuote}</p>

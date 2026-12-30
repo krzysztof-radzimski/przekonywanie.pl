@@ -26,7 +26,11 @@ W [tekście hebrajskim](https://kosciol-jezusa.pl/biblia/interlinearna?book=27&c
 
 W wersecie 3 człowiek zwraca się do Boga. Chce, żeby Bóg zobaczył jego post. W wersecie 7 Bóg zwraca się do człowieka. Gdy zobaczysz kogoś, kto nie ma się w co ubrać, masz go okryć. **Poszczący tak zabiega o to, żeby zostać zauważonym, że sam kogoś przeoczył.**
 
-W wersetach 5 i 6 dwukrotnie pada pytanie o post, który Bóg wybiera. W pierwszym opisie całą uwagę skupia na sobie poszczący. Zwiesza głowę jak sitowie, ściele sobie posłanie z wora i popiołu. W drugim opisie wszystkie cztery czynności dotyczą uwolnienia kogoś innego. Trzeba rozwiązać więzy, rozplątać powrozy jarzma, wypuścić uciśnionych na wolność i połamać wszelkie jarzmo.
+W [wersecie 5](https://kosciol-jezusa.pl/biblia/interlinearna?book=27&chapter=58#interlinear-verse-5) poszczący zwiesza głowę jak sitowie i ściele sobie posłanie z wora i popiołu. Czy taki właśnie post Bóg wybiera? W tym pytaniu słychać gorzką ironię Izajasza. Taki post wybrali sobie sami poszczący.<sup id="ref-irony"><a href="#note-irony" aria-label="Przypis 2">2</a></sup>
+
+W [wersecie 6](https://kosciol-jezusa.pl/biblia/interlinearna?book=27&chapter=58#interlinear-verse-6) powraca pytanie o post, który wybiera Bóg. Tym razem wszystkie cztery czynności dotyczą uwolnienia drugiego człowieka. Trzeba rozwiązać więzy, rozplątać powrozy jarzma, wypuścić uciśnionych na wolność i połamać wszelkie jarzmo.
+
+Poszczący może podnieść głowę, kiedy zechce. A kiedy będzie mógł się wyprostować człowiek, któremu nałożył jarzmo?
 
 Po wezwaniu do uwolnienia uciśnionych prorok mówi o podzieleniu się chlebem z głodnym i przyjęciu bezdomnego pod swój dach (w. 7). W wersetach 9–10 powtarza oba wezwania w tej samej kolejności. Najpierw trzeba usunąć jarzmo, potem nasycić głodnego. Sam dar chleba nie naprawi krzywdy, dopóki trwa wyzysk opisany w wersecie 3.
 
@@ -40,7 +44,7 @@ Hebrajskie słowo *nefesz* może oznaczać samego człowieka. Gdy w wersecie 3 l
 
 > „Jeśli dasz głodnemu siebie i nasycisz człowieka udręczonego…” (Iz 58:10, propozycja przekładu z hebrajskiego)
 
-W środku hebrajskiego zdania obie „dusze” stoją tuż obok siebie. Słowo opisujące udrękę głodnego pochodzi od tego samego rdzenia co czasownik, którym poszczący opisali swoje umartwienie.<sup id="ref-soul"><a href="#note-soul" aria-label="Przypis 2">2</a></sup> Obaj, poszczący i ubogi, wiedzą, co to głód. Pierwszy może w każdej chwili zakończyć post. **Kto może zakończyć głód drugiego?**
+W środku hebrajskiego zdania obie „dusze” stoją tuż obok siebie. Słowo opisujące udrękę głodnego pochodzi od tego samego rdzenia co czasownik, którym poszczący opisali swoje umartwienie.<sup id="ref-soul"><a href="#note-soul" aria-label="Przypis 3">3</a></sup> Obaj, poszczący i ubogi, wiedzą, co to głód. Pierwszy może w każdej chwili zakończyć post. **Kto może zakończyć głód drugiego?**
 
 Oba wersety wzajemnie się objaśniają. Z wersetu 7 wiadomo, co poszczący ma dać głodnemu — swój chleb. Werset 10 mówi, po czym poznać, że udzielił mu pomocy. Głodny ma się nasycić.
 
@@ -50,7 +54,7 @@ W następnym zdaniu po raz kolejny pojawiają się *nefesz* i czasownik „nasyc
 
 Można by sądzić, że skoro Bóg sam nazwał uwolnienie uciśnionych postem, wystarczy uczciwie traktować ludzi i pomagać biednym. Po co jeszcze pościć? Gdyby na tym miała polegać nauka Izajasza, dość zaskakujące byłoby zakończenie rozdziału, w którym prorok tak poważnie traktuje przestrzeganie szabatu.
 
-Obie części łączy hebrajskie słowo *chefec*. Może oznaczać coś, czego człowiek pragnie, co sprawia mu przyjemność, a także sprawę, o którą zabiega. Wraca w opisie tego, co ludzie robią w dniu postu (w. 3) i co chcieliby robić w szabat (w. 13). Oba dni potrafią urządzić tak, żeby służyły wyłącznie ich interesom.<sup id="ref-sabbath"><a href="#note-sabbath" aria-label="Przypis 3">3</a></sup>
+Obie części łączy hebrajskie słowo *chefec*. Może oznaczać coś, czego człowiek pragnie, co sprawia mu przyjemność, a także sprawę, o którą zabiega. Wraca w opisie tego, co ludzie robią w dniu postu (w. 3) i co chcieliby robić w szabat (w. 13). Oba dni potrafią urządzić tak, żeby służyły wyłącznie ich interesom.<sup id="ref-sabbath"><a href="#note-sabbath" aria-label="Przypis 4">4</a></sup>
 
 Czy w takim razie Bogu sprawia przyjemność, gdy człowiek odmawia sobie wszelkiej przyjemności? Szabat ma być dla niego rozkoszą. Ma się też rozkoszować samym Panem. A na zakończenie rozdziału ludziom, którzy tak zabiegali o to, by Bóg zauważył, że nic nie jedzą, On sam obiecuje, że nakarmi ich dziedzictwem Jakuba (w. 13–14).
 
@@ -62,7 +66,7 @@ Za pierwszym razem Achab jest zły, bo Nabot odmówił mu sprzedaży rodzinnej w
 
 W listach opatrzonych królewską pieczęcią każe starszym miasta ogłosić **post**. W tych samych listach podaje treść zeznań, które mają złożyć dwaj fałszywi świadkowie, i poleca ukamienować Nabota. Zanim jeszcze mieszkańcy zbiorą się na post, wiadomo, kto ma umrzeć. Po śmierci Nabota Achab idzie objąć winnicę w posiadanie (w. 8–16).
 
-Tam spotyka go Eliasz. Z polecenia Boga stawia królowi zarzut morderstwa i zagrabienia własności zamordowanego. Kiedy Achab słyszy wyrok, rozdziera szaty, wkłada wór i **pości**. I oto Bóg pyta Eliasza, czy zauważył, jak Achab się przed Nim ukorzył. Zapowiedziane nieszczęście spadnie na dom króla dopiero za życia jego syna (w. 17–29).<sup id="ref-ahab"><a href="#note-ahab" aria-label="Przypis 4">4</a></sup>
+Tam spotyka go Eliasz. Z polecenia Boga stawia królowi zarzut morderstwa i zagrabienia własności zamordowanego. Kiedy Achab słyszy wyrok, rozdziera szaty, wkłada wór i **pości**. I oto Bóg pyta Eliasza, czy zauważył, jak Achab się przed Nim ukorzył. Zapowiedziane nieszczęście spadnie na dom króla dopiero za życia jego syna (w. 17–29).<sup id="ref-ahab"><a href="#note-ahab" aria-label="Przypis 5">5</a></sup>
 
 Na początku opowiadania Achab nie jadł, bo Nabot nie chciał mu oddać winnicy. Pod koniec pościł, gdy dotarło do niego, co zrobił, żeby ją zdobyć.
 
@@ -88,7 +92,7 @@ W jednej z popularnych wersji [tak zwanego postu Daniela](https://ultimatedaniel
 
 **Trzy tygodnie żałoby** (Dn 10:2–3, 12). Daniel nie je przysmaków ani mięsa, nie pije wina i nie namaszcza się oliwą. Ostatni szczegół łatwo przeoczyć, gdy interesuje nas dieta. Tymczasem właśnie on pomaga zrozumieć zachowanie Daniela. Kiedy Dawid zakończył błagania o życie dziecka, umył się i namaścił, zanim zasiadł do posiłku (2Sm 12:20).
 
-Stephen Miller określa wyrzeczenie Daniela jako post częściowy.<sup id="ref-daniel"><a href="#note-daniel" aria-label="Przypis 5">5</a></sup> Warto odróżnić określenie komentatora od słownictwa samej księgi. Ani w opowiadaniu o próbie, ani w opisie żałoby autor nie nazywa tych praktyk postem. A jeśli ktoś sądzi, że trzeba było wytrwać całe trzy tygodnie, żeby Bóg usłyszał modlitwę Daniela, to w wersecie 12 znajdzie niespodziankę. Jego słowa zostały wysłuchane **już pierwszego dnia**.
+Stephen Miller określa wyrzeczenie Daniela jako post częściowy.<sup id="ref-daniel"><a href="#note-daniel" aria-label="Przypis 6">6</a></sup> Warto odróżnić określenie komentatora od słownictwa samej księgi. Ani w opowiadaniu o próbie, ani w opisie żałoby autor nie nazywa tych praktyk postem. A jeśli ktoś sądzi, że trzeba było wytrwać całe trzy tygodnie, żeby Bóg usłyszał modlitwę Daniela, to w wersecie 12 znajdzie niespodziankę. Jego słowa zostały wysłuchane **już pierwszego dnia**.
 
 **Post i modlitwa za Jerozolimę** (Dn 9:1–19). W tym opowiadaniu w wersecie 3 pojawia się hebrajski rzeczownik <span lang="he" dir="rtl">צוֹם</span> (*ṣôm*), czyli „post”. O jadłospisie nie dowiemy się niczego. Za to przez kilkanaście wersetów możemy słuchać, jak Daniel się modli. Wyznając grzechy swojego narodu, mówi „my”. Siebie również zalicza do winnych.
 
@@ -102,13 +106,13 @@ Można przez trzy tygodnie jadać skromniej i poświęcić więcej czasu na modl
 
 > „…abym uciśnionych wypuścił na wolność” (Łk 4:18 BW)
 
-W greckim przekładzie Iz 58:6 poszczący słyszy polecenie, by wypuścić uciśnionych na wolność. U Łukasza zmienia się forma czasownika. Te same słowa wyjaśniają teraz, po co Bóg posłał Jezusa.<sup id="ref-nazareth"><a href="#note-nazareth" aria-label="Przypis 6">6</a></sup> Jezus zwija księgę, oddaje ją słudze i oznajmia słuchaczom, że właśnie dziś wypełniło się Pismo, które usłyszeli (Łk 4:20–21).
+W greckim przekładzie Iz 58:6 poszczący słyszy polecenie, by wypuścić uciśnionych na wolność. U Łukasza zmienia się forma czasownika. Te same słowa wyjaśniają teraz, po co Bóg posłał Jezusa.<sup id="ref-nazareth"><a href="#note-nazareth" aria-label="Przypis 7">7</a></sup> Jezus zwija księgę, oddaje ją słudze i oznajmia słuchaczom, że właśnie dziś wypełniło się Pismo, które usłyszeli (Łk 4:20–21).
 
 Jak wygląda spotkanie z Tym, który przyszedł uwalniać ludzi? W [Ewangelii Mateusza](https://www.bible.com/pl/bible/3490/MAT.9) najpierw widzimy celnika przy poborze cła. Jezus powołuje go, a on wstaje i idzie za Nim. Chwilę później widzimy Jezusa przy stole z wieloma celnikami i grzesznikami. Mateusz zestawia ze sobą dwa pytania. Faryzeusze chcą wiedzieć, dlaczego Jezus jada **z takimi ludźmi**. Uczniowie Jana pytają, dlaczego uczniowie Jezusa **nie poszczą**, skoro oni i faryzeusze poszczą (Mt 9:9–14).
 
 Na pierwsze pytanie Jezus odpowiada obrazem lekarza, który przyszedł do chorych. Odsyła też faryzeuszy do proroka Ozeasza, by nauczyli się, jaką wartość ma dla Boga miłosierdzie okazywane bliźnim (Oz 6:6, Mt 9:12–13). A przy stole mogą właśnie zobaczyć, jak wygląda miłosierdzie okazane grzesznikom.
 
-Na drugie pytanie Jezus odpowiada obrazem wesela. Uczniowie Jana pytali o post, a Jezus mówi o **smutku**. Jak goście weselni mieliby się smucić, skoro pan młody jest z nimi? Kiedy zostanie im zabrany, wtedy będą pościć (Mt 9:15).<sup id="ref-wedding"><a href="#note-wedding" aria-label="Przypis 7">7</a></sup> O tym, kiedy wypada pościć, rozstrzyga w tej przypowieści obecność lub nieobecność jednej osoby. Panem młodym jest sam Jezus.
+Na drugie pytanie Jezus odpowiada obrazem wesela. Uczniowie Jana pytali o post, a Jezus mówi o **smutku**. Jak goście weselni mieliby się smucić, skoro pan młody jest z nimi? Kiedy zostanie im zabrany, wtedy będą pościć (Mt 9:15).<sup id="ref-wedding"><a href="#note-wedding" aria-label="Przypis 8">8</a></sup> O tym, kiedy wypada pościć, rozstrzyga w tej przypowieści obecność lub nieobecność jednej osoby. Panem młodym jest sam Jezus.
 
 W opowiadaniu o powołaniu Mateusza inicjatywa należy do Jezusa. Dopiero w odpowiedzi na Jego wezwanie celnik wstaje i idzie za Nim. Podobnie rzecz się ma z przebaczeniem. Chrystus umarł za nasze grzechy i zmartwychwstał (1Kor 15:3–4). Raz złożył siebie w ofierze i teraz wstawia się za nami przed Bogiem (Hbr 9:24–28). Post może wyrażać skruchę. Nie sposób nim zasłużyć na przebaczenie.
 
@@ -130,10 +134,11 @@ U Izajasza poszczący skarżą się, że Bóg nie widzi ich postu (Iz 58:3). Jez
 
 <ol class="wp-block-footnotes">
 <li id="note-article">Punktem wyjścia do tego studium był artykuł <a href="https://kosciol-jezusa.pl/informator/artykul/74">Post, który podoba się Bogu</a>. O poście w Kazaniu na Górze pisałem szerzej w tekście <a href="/blog/biblijny-post-to-nie-jakas-dieta/">Biblijny post to nie jakaś dieta</a>. Skrót BW oznacza Biblię warszawską (1975). <a href="#ref-article" aria-label="Wróć do przypisu 1 w tekście">↩</a></li>
-<li id="note-soul">John Goldingay, <em>A Critical and Exegetical Commentary on Isaiah 56–66</em>, Bloomsbury, 2014, s. 167, 179. Autor zwraca uwagę na paralelizm obu części Iz 58:3 oraz na sąsiedztwo dwóch form słowa <em>nefesz</em> w Iz 58:10 (<span lang="he" dir="rtl">נַפְשֶׁךָ וְנֶפֶשׁ</span>). <a href="#ref-soul" aria-label="Wróć do przypisu 2 w tekście">↩</a></li>
-<li id="note-sabbath">John N. Oswalt, <em>The Book of Isaiah, Chapters 40–66</em>, Eerdmans, 1998, s. 498, 502–503, 508–509. Zob. zwłaszcza omówienie związku Iz 58:2–3 z zakończeniem rozdziału. <a href="#ref-sabbath" aria-label="Wróć do przypisu 3 w tekście">↩</a></li>
-<li id="note-ahab">Paul R. House, <em>1, 2 Kings</em>, Broadman &amp; Holman, 1995, s. 232–233, komentarz do 1Krl 21:8–16, 27–29. <a href="#ref-ahab" aria-label="Wróć do przypisu 4 w tekście">↩</a></li>
-<li id="note-daniel">Stephen R. Miller, <em>Daniel</em>, Broadman &amp; Holman, 1994, s. 69, 242, 278. Przy Dn 10:3 autor używa określenia <em>semifast</em>. Por. tekst hebrajski <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=1#interlinear-verse-8">Dn 1</a>, <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=9#interlinear-verse-3">Dn 9</a> i <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=10#interlinear-verse-3">Dn 10</a>. <a href="#ref-daniel" aria-label="Wróć do przypisu 5 w tekście">↩</a></li>
-<li id="note-nazareth">I. Howard Marshall, <em>The Gospel of Luke. A Commentary on the Greek Text</em>, Paternoster Press, 1978, s. 182. Por. tryb rozkazujący <span lang="grc">ἀπόστελλε</span> w <a href="https://biblehub.com/sepd/isaiah/58.htm">Iz 58:6 w Septuagincie</a> i bezokolicznik <span lang="grc">ἀποστεῖλαι</span> w <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=49&amp;chapter=4#interlinear-verse-18">Łk 4:18</a>. Dalsze słowa brzmią identycznie w obu tekstach, <span lang="grc">τεθραυσμένους ἐν ἀφέσει</span>. <a href="#ref-nazareth" aria-label="Wróć do przypisu 6 w tekście">↩</a></li>
-<li id="note-wedding">R. T. France, <em>The Gospel of Matthew</em>, Eerdmans, 2007, s. 254, 356, komentarz do Mt 6:16–18 i 9:14–15. <a href="#ref-wedding" aria-label="Wróć do przypisu 7 w tekście">↩</a></li>
+<li id="note-irony">John Goldingay, <em>A Critical and Exegetical Commentary on Isaiah 56–66</em>, Bloomsbury, 2014, s. 171–173. Autor dostrzega ironię w użyciu czasownika „wybierać” w Iz 58:5 i omawia jego powtórzenie w wersecie 6. O „gorzkiej ironii” (<em>bitter irony</em>) piszą też Carl Friedrich Keil i Franz Delitzsch w <em>Commentary on the Old Testament</em>, Hendrickson, 1996, s. 555 (Iz 58:5–7). <a href="#ref-irony" aria-label="Wróć do przypisu 2 w tekście">↩</a></li>
+<li id="note-soul">John Goldingay, <em>A Critical and Exegetical Commentary on Isaiah 56–66</em>, Bloomsbury, 2014, s. 167, 179. Autor zwraca uwagę na paralelizm obu części Iz 58:3 oraz na sąsiedztwo dwóch form słowa <em>nefesz</em> w Iz 58:10 (<span lang="he" dir="rtl">נַפְשֶׁךָ וְנֶפֶשׁ</span>). <a href="#ref-soul" aria-label="Wróć do przypisu 3 w tekście">↩</a></li>
+<li id="note-sabbath">John N. Oswalt, <em>The Book of Isaiah, Chapters 40–66</em>, Eerdmans, 1998, s. 498, 502–503, 508–509. Zob. zwłaszcza omówienie związku Iz 58:2–3 z zakończeniem rozdziału. <a href="#ref-sabbath" aria-label="Wróć do przypisu 4 w tekście">↩</a></li>
+<li id="note-ahab">Paul R. House, <em>1, 2 Kings</em>, Broadman &amp; Holman, 1995, s. 232–233, komentarz do 1Krl 21:8–16, 27–29. <a href="#ref-ahab" aria-label="Wróć do przypisu 5 w tekście">↩</a></li>
+<li id="note-daniel">Stephen R. Miller, <em>Daniel</em>, Broadman &amp; Holman, 1994, s. 69, 242, 278. Przy Dn 10:3 autor używa określenia <em>semifast</em>. Por. tekst hebrajski <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=1#interlinear-verse-8">Dn 1</a>, <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=9#interlinear-verse-3">Dn 9</a> i <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=10#interlinear-verse-3">Dn 10</a>. <a href="#ref-daniel" aria-label="Wróć do przypisu 6 w tekście">↩</a></li>
+<li id="note-nazareth">I. Howard Marshall, <em>The Gospel of Luke. A Commentary on the Greek Text</em>, Paternoster Press, 1978, s. 182. Por. tryb rozkazujący <span lang="grc">ἀπόστελλε</span> w <a href="https://biblehub.com/sepd/isaiah/58.htm">Iz 58:6 w Septuagincie</a> i bezokolicznik <span lang="grc">ἀποστεῖλαι</span> w <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=49&amp;chapter=4#interlinear-verse-18">Łk 4:18</a>. Dalsze słowa brzmią identycznie w obu tekstach, <span lang="grc">τεθραυσμένους ἐν ἀφέσει</span>. <a href="#ref-nazareth" aria-label="Wróć do przypisu 7 w tekście">↩</a></li>
+<li id="note-wedding">R. T. France, <em>The Gospel of Matthew</em>, Eerdmans, 2007, s. 254, 356, komentarz do Mt 6:16–18 i 9:14–15. <a href="#ref-wedding" aria-label="Wróć do przypisu 8 w tekście">↩</a></li>
 </ol>

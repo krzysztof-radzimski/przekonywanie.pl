@@ -1,28 +1,26 @@
 ---
 title: "Czyj głód widzi Bóg? O biblijnym znaczeniu postu"
 date: "2026-12-30"
-description: "Jeden czeka na zachód słońca, żeby zakończyć post. Drugi czeka na wypłatę, żeby kupić chleb. Co łączy ich modlitwy? I czego o poście uczy Izajasz?"
+description: "Dlaczego Bóg, mówiąc o poście, każe dzielić się chlebem? Czym różni się biblijny post od diety, głodówki czy piątkowej rezygnacji z mięsa?"
 image: /blog-media/biblical-fasting.webp
 imageAlt: "Mężczyzna podaje starszej kobiecie kawałek przełamanego chleba nad pustą glinianą miską."
 categories:
   - Rozważania biblijne
 ---
 
-Dwaj ludzie czekają na zachód słońca. Jeden postanowił, że o tej porze zakończy post i zje pierwszy tego dnia posiłek. Drugi ma dostać dniówkę. W drodze do domu kupi za nią chleb.
-
-Słońce zachodzi. Pierwszy siada do stołu. Drugiemu mówi, żeby po pieniądze przyszedł jutro.
-
-Tę scenę można ułożyć z dwóch fragmentów Pisma Świętego. W [Księdze Powtórzonego Prawa](https://mechon-mamre.org/p/pt/pt0524.htm) czytamy, że ubogiemu najemnikowi należy wypłacić wynagrodzenie jeszcze przed zachodem słońca. Od tych pieniędzy zależy jego utrzymanie. Jeżeli ich nie dostanie, może zawołać do Pana przeciwko swemu pracodawcy (Pwt 24:14–15).
-
-W [58. rozdziale Księgi Izajasza](https://www.bible.com/pl/bible/3490/ISA.58) dowiadujemy się, że pracodawca też ma do Boga pewną sprawę.<sup id="ref-article"><a href="#note-article" aria-label="Przypis 1">1</a></sup>
+W [58. rozdziale Księgi Izajasza](https://www.bible.com/pl/bible/3490/ISA.58) poszczący dwukrotnie pytają Boga o to samo.<sup id="ref-article"><a href="#note-article" aria-label="Przypis 1">1</a></sup>
 
 > „Dlaczego pościmy, a Ty tego nie widzisz? Dlaczego umartwiamy nasze dusze, a Ty tego nie zauważasz?” (Iz 58:3 BW)
+
+Drugie pytanie objaśnia pierwsze. Słowom „pościmy” odpowiada wyrażenie „umartwiamy nasze dusze”, a słowom „nie widzisz” — „nie zauważasz”. Ten paralelizm pozwala uchwycić zarówno sens postu, jak i powód skargi.
+
+**Poszcząc, człowiek dobrowolnie powstrzymuje się przez pewien czas od jedzenia.** W ten sposób wyraża przed Bogiem to, co w modlitwie wypowiada słowami — żal, skruchę czy prośbę o pomoc. U Izajasza poszczący oczekują, że skoro sami odczuli głód, Bóg powinien dostrzec ich wyrzeczenie. Dlaczego w odpowiedzi Bóg mówi o tym, z kim mają się podzielić chlebem (w. 7)?
 
 ## Kogo nie zauważył poszczący?
 
 Pierwsze dwa wersety tego rozdziału brzmią jak opisy dwóch różnych narodów. O jednym prorok ma na całe gardło wołać, że zgrzeszył. Drugi codziennie szuka Boga, chce poznać Jego drogi i domaga się sprawiedliwych rozstrzygnięć. Chodzi o tych samych ludzi. Całą ironię ich położenia oddaje krótkie **„jakby”**. Proszą Boga o sprawiedliwość, jakby sami się nią kierowali (Iz 58:1–2).
 
-Z odpowiedzi Boga wynika, że bardzo dokładnie przyjrzał się temu, jak spędzają dzień postu. Pilnują swoich interesów, przymuszają ludzi do pracy, kłócą się, dochodzi nawet do rękoczynów (w. 3–4). Izajasz nie precyzuje, na czym polegał wyzysk robotników. Zatrzymanie zapłaty to jeden z przykładów takiej krzywdy, zaczerpnięty z Prawa Mojżeszowego.
+Z odpowiedzi Boga wynika, że bardzo dokładnie przyjrzał się temu, jak spędzają dzień postu. Pilnują swoich interesów, przymuszają ludzi do pracy, kłócą się, dochodzi nawet do rękoczynów (w. 3–4).
 
 W [tekście hebrajskim](https://mechon-mamre.org/p/pt/pt1058.htm) wersetów 3 i 7 powraca ten sam czasownik „widzieć”. W obu wypadkach występuje w drugiej osobie liczby pojedynczej. Do kogo odnosi się za każdym razem owo „ty”?
 
@@ -30,7 +28,9 @@ W wersecie 3 człowiek zwraca się do Boga. Chce, żeby Bóg zobaczył jego post
 
 W wersetach 5 i 6 dwukrotnie pada pytanie o post, który Bóg wybiera. W pierwszym opisie całą uwagę skupia na sobie poszczący. Zwiesza głowę jak sitowie, ściele sobie posłanie z wora i popiołu. W drugim opisie wszystkie cztery czynności dotyczą uwolnienia kogoś innego. Trzeba rozwiązać więzy, rozplątać powrozy jarzma, wypuścić uciśnionych na wolność i połamać wszelkie jarzmo.
 
-Kolejność ma znaczenie. Najpierw jest mowa o uwolnieniu uciśnionego, potem o podzieleniu się chlebem z głodnym i przyjęciu bezdomnego pod swój dach (w. 6–7). Gdyby nasz gospodarz podarował robotnikowi bochenek chleba, a zatrzymał jego zarobek, zapewne chętnie opowiedziałby o tym, jak wypełnił werset siódmy. Co miałby do powiedzenia na temat szóstego?
+Po wezwaniu do uwolnienia uciśnionych prorok mówi o podzieleniu się chlebem z głodnym i przyjęciu bezdomnego pod swój dach (w. 7). W wersetach 9–10 powtarza oba wezwania w tej samej kolejności. Najpierw trzeba usunąć jarzmo, potem nasycić głodnego. Sam dar chleba nie naprawi krzywdy, dopóki trwa wyzysk opisany w wersecie 3.
+
+W wersecie 4 głosu poszczących nie słychać na wysokości. W wersecie 9 Bóg obiecuje, że gdy będą wołać, odpowie im „Oto jestem!”. Ważne jest tu słowo **„wtedy”**. Wiąże ono obietnicę z wezwaniem do zmiany postępowania. Izajasz wprost wskazuje, kogo jego słuchacze krzywdzą. Z samego faktu, że ktoś długo czeka na odpowiedź na modlitwę, nie można wnioskować o jego winie.
 
 ## Dwie dusze obok siebie
 
@@ -42,7 +42,7 @@ Hebrajskie słowo *nefesz* może oznaczać samego człowieka. Gdy w wersecie 3 l
 
 W środku hebrajskiego zdania obie „dusze” stoją tuż obok siebie. Słowo opisujące udrękę głodnego pochodzi od tego samego rdzenia co czasownik, którym poszczący opisali swoje umartwienie.<sup id="ref-soul"><a href="#note-soul" aria-label="Przypis 2">2</a></sup> Obaj, poszczący i ubogi, wiedzą, co to głód. Pierwszy może w każdej chwili zakończyć post. **Kto może zakończyć głód drugiego?**
 
-Werset 7 bardzo konkretnie wyjaśnia, co to znaczy dać głodnemu siebie. Człowiek, który usiadł ze mną przy stole, ma się najeść. Werset 10 każe się z kolei zastanowić, czy można komuś regularnie posyłać chleb i równie regularnie unikać spotkania z nim. Zwłaszcza gdy człowiek dobrze wie, o czym tamten chciałby porozmawiać.
+Oba wersety wzajemnie się objaśniają. Z wersetu 7 wiadomo, co poszczący ma dać głodnemu — swój chleb. Werset 10 mówi, po czym poznać, że udzielił mu pomocy. Głodny ma się nasycić.
 
 W następnym zdaniu po raz kolejny pojawiają się *nefesz* i czasownik „nasycić”. Tym razem **Bóg nasyci ciebie**, nawet na wyschniętej ziemi (w. 11). Obraz rozszerza się na cały kraj. Widać nawodniony ogród i bijące źródło. Ludzie odbudowują domy na starych fundamentach i naprawiają drogi (w. 11–12). Na początku rozdziału każdy pilnował swoich spraw. Teraz jest gdzie razem mieszkać.
 
@@ -70,11 +70,9 @@ Ta historia pozwala oddzielić dwa pytania. Czy każde powstrzymanie się od jed
 
 ## Piątek bez mięsa, głodówka i dieta
 
-W najprostszym biblijnym znaczeniu **post to świadome powstrzymanie się na pewien czas od jedzenia, gdy człowiek staje przed Bogiem**. W modlitwie może wypowiedzieć swoją prośbę, wyznać winę, wyrazić żal. Poszcząc, daje temu wyraz także własnym ciałem.
-
 Dawid błagał o życie dziecka i odmawiał przyjęcia posiłku (2Sm 12:16–17). Ezdrasz i jego rodacy prosili o bezpieczną drogę dla siebie i swoich dzieci (Ezd 8:21–23). W Niniwie ludzie ogłosili post, gdy uwierzyli w zapowiedź sądu. Co według Jonasza Bóg u nich zobaczył? Zobaczył, że porzucili złą drogę (Jon 3:5–10).
 
-Jak ważne są słowa „przed Bogiem”, widać w Księdze Zachariasza. Ludzie pytają, czy nadal mają pościć w piątym miesiącu roku. Bóg pyta, czy przez minionych siedemdziesiąt lat pościli dla Niego. Kilka zdań dalej upomina się o wdowę, sierotę, przybysza i ubogiego (Za 7:3–10).
+W Księdze Zachariasza ludzie pytają, czy nadal mają pościć w piątym miesiącu roku. Bóg pyta, czy przez minionych siedemdziesiąt lat pościli **dla Niego**. Kilka zdań dalej upomina się o wdowę, sierotę, przybysza i ubogiego (Za 7:3–10).
 
 **Piątek bez mięsa** to przykład, jak szeroko używamy w polszczyźnie słowa „post”. Ktoś może z przekonania zrezygnować z mięsa na pamiątkę śmierci Chrystusa. Sama zamiana schabowego na rybę nie jest jeszcze postem w biblijnym znaczeniu. Warto zauważyć, że również w katolickim prawie kanonicznym są to dwa odrębne pojęcia. Jak [wyjaśnia rzecznik Episkopatu Polski](https://episkopat.pl/doc/185801.rzecznik-episkopatu-w-wielki-piatek-obowiazuje-post-scisly-2), kanon 1251 mówi o piątkowej wstrzemięźliwości od pokarmów mięsnych, a w odniesieniu do Środy Popielcowej i Wielkiego Piątku wymienia łącznie wstrzemięźliwość i post.
 
@@ -112,31 +110,21 @@ Na pierwsze pytanie Jezus odpowiada obrazem lekarza, który przyszedł do choryc
 
 Na drugie pytanie Jezus odpowiada obrazem wesela. Uczniowie Jana pytali o post, a Jezus mówi o **smutku**. Jak goście weselni mieliby się smucić, skoro pan młody jest z nimi? Kiedy zostanie im zabrany, wtedy będą pościć (Mt 9:15).<sup id="ref-wedding"><a href="#note-wedding" aria-label="Przypis 7">7</a></sup> O tym, kiedy wypada pościć, rozstrzyga w tej przypowieści obecność lub nieobecność jednej osoby. Panem młodym jest sam Jezus.
 
-Ile dni musiał pościć Mateusz, żeby zasłużyć na powołanie? Cała inicjatywa wyszła od Jezusa. Podobnie jest z przebaczeniem, którego potrzebował Mateusz i którego potrzebujemy my. Chrystus umarł za nasze grzechy i zmartwychwstał (1Kor 15:3–4). Raz złożył siebie w ofierze i teraz wstawia się za nami przed Bogiem (Hbr 9:24–28).
+W opowiadaniu o powołaniu Mateusza inicjatywa należy do Jezusa. Dopiero w odpowiedzi na Jego wezwanie celnik wstaje i idzie za Nim. Podobnie rzecz się ma z przebaczeniem. Chrystus umarł za nasze grzechy i zmartwychwstał (1Kor 15:3–4). Raz złożył siebie w ofierze i teraz wstawia się za nami przed Bogiem (Hbr 9:24–28). Post może wyrażać skruchę. Nie sposób nim zasłużyć na przebaczenie.
 
-Gospodarz z początku tej historii może pościć, wyznając Bogu, że skrzywdził pracownika. Ile posiłków musiałby jednak opuścić, żeby spłacić dług wobec tego człowieka? A ile, żeby zapłacić za swój grzech przed Bogiem? Robotnikowi wciąż należy się cała dniówka. Za grzech gospodarza Chrystus już oddał życie.
-
-## Dwa wołania przed zachodem słońca
+## Co łączy jałmużnę, modlitwę i post?
 
 W [Kazaniu na Górze](https://www.bible.com/pl/bible/3490/MAT.6) trzykrotnie powraca zapewnienie, że Ojciec widzi w ukryciu. Najpierw mowa o pomocy potrzebującym, potem o modlitwie, wreszcie o poście (Mt 6:1–18). Daniel na znak żałoby zaniechał namaszczania się oliwą. Jezus poleca poszczącemu umyć twarz i namaścić głowę. Zna pokusę, by po swoim wyglądzie dać ludziom poznać, na jak wielkie wyrzeczenie się zdobyliśmy. Jeżeli zabiegaliśmy o ich uznanie, to wraz z nim otrzymaliśmy już całą spodziewaną nagrodę.
 
 W Antiochii prorocy i nauczyciele pościli razem, gdy Duch Święty polecił wyznaczyć Barnabę i Saula do dzieła, do którego ich powołał. Po poście i modlitwie włożyli na nich ręce i wyprawili ich w drogę (Dz 13:1–3). Jest spora różnica między tym, że ktoś wie o moim poście, a tym, że pościłem po to, żeby się o nim dowiedział.
 
-W dwóch tekstach, z których powstała historia gospodarza i robotnika, pojawia się ten sam hebrajski czasownik. W Pwt 24:15 ubogi robotnik może **wołać** do Pana przeciwko temu, kto zatrzymał jego zapłatę. W Iz 58:9 człowiek, który zdjął z bliźniego jarzmo, słyszy obietnicę, że gdy będzie **wołał**, Pan odpowie mu „Oto jestem!”.
-
-A gdyby robotnik nie odezwał się ani słowem? Jakub, pisząc o ludziach, którzy nie zapłacili żniwiarzom, powiada, że krzyczy już sama zatrzymana zapłata. Dodaje, że wołanie żniwiarzy dotarło do uszu Pana Zastępów ([Jk 5:4](https://www.bible.com/pl/bible/3490/JAS.5)). Właśnie o to, by ich głos dotarł do nieba, tak bezskutecznie zabiegali poszczący u Izajasza (Iz 58:4).
-
-Czy z tej obietnicy wolno wyciągnąć wniosek, że skoro rodzice od lat proszą Boga o zdrowie dziecka, a ono wciąż choruje, to widocznie kogoś skrzywdzili? Byłoby to okrutne odwrócenie sensu proroctwa. Izajasz znał krzywdę, którą jego słuchacze wyrządzali ludziom. Nie domyślał się jej na podstawie tego, jak długo czekali na odpowiedź.
-
-Między pouczeniem o dawaniu jałmużny a nauką o poście Jezus umieścił modlitwę, której nauczył uczniów. Jedna z jej próśb brzmi wyjątkowo przejmująco w ustach naszego gospodarza.
+Między pouczeniem o jałmużnie a nauką o poście Mateusz przytacza modlitwę, której Jezus nauczył uczniów. Jedna z jej próśb dotyczy chleba.
 
 > „Chleba naszego powszedniego daj nam dzisiaj” (Mt 6:11 BW)
 
-Kogo gospodarz ma na myśli, kiedy mówi „nam”? Jeśli prosi o chleb także dla swojego pracownika, to dlaczego w rozmowie z Ojcem mówi **„dzisiaj”**, a w rozmowie z tym człowiekiem **„jutro”**?
+Nawet uczeń, który zgodnie z poleceniem Jezusa zamknął za sobą drzwi i modli się w samotności (Mt 6:6), mówi w liczbie mnogiej. W słowach **„naszego”** i **„nam”** obejmuje swoją prośbą także innych. W dniu, w którym sam rezygnuje z posiłku, nadal ma powód, by się o chleb modlić.
 
-Gdyby następnego dnia gospodarz znów zechciał pościć, jego pracownik mógłby się o tym nigdy nie dowiedzieć.
-
-Swoją dniówkę powinien mieć w ręku jeszcze przed zachodem słońca.
+U Izajasza poszczący skarżą się, że Bóg nie widzi ich postu (Iz 58:3). Jezus zapewnia, że Ojciec widzi go nawet w ukryciu (Mt 6:18). Kiedy czytamy oba teksty razem, pytanie o to, kto kogo widzi, wraca do poszczącego. Czy prosząc o chleb dla nas wszystkich, dostrzega człowieka, z którym może się swoim chlebem podzielić (Iz 58:7)?
 
 *Krzysztof Radzimski*
 

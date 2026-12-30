@@ -51,7 +51,9 @@ Punktem wyjścia był [oryginalny portret autora](../public/blog-media/kr-wordpr
 
 ## Okładki archiwum
 
-Sześć ilustracji przygotowano dla bloga. Do każdego z poniższych opisów dopisano wspólne zakończenie. Siedem pozostałych publikacji bez okładki korzysta z ilustracji kanału opisanych w dalszej części dokumentu. Pola `image` i `imageAlt` w nagłówku publikacji wskazują jej okładkę i tekst alternatywny.
+W [zestawieniu okładek artykułów](blog-covers.md) znajdziesz obrazy z katalogu `public/blog-media/covers/` i polecenia do ich odtworzenia. Tytuły wyświetla strona, dzięki czemu w miniaturach pozostaje widoczna cała scena.
+
+Poniższe sześć ilustracji przygotowano wcześniej dla bloga. Do każdego opisu dopisano wspólne zakończenie.
 
 ### [country-road.webp](../public/images/country-road.webp)
 
@@ -89,7 +91,7 @@ Poprzednia okładka podstrony „Droga wiary”.
 
 > Ultraszeroka panorama fotograficzna 2,5:1 na stronę polskiego kanału biblijnego. Pojedynczy pełnoekranowy kadr filmowy. Na pierwszym planie po PRAWEJ stara otwarta Biblia w ciemnobrązowej skórzanej oprawie na drewnianym stole nad brzegiem Jeziora Galilejskiego. Niski punkt widzenia, lekko z ukosa, piękne wygięte, złocone brzegi wielu cieniutkich, kremowych kartek, drobna faktura druku poza ostrością, pojedyncza wąska czerwona zakładka. Ciepłe światło wschodu prześwieca spomiędzy stronic, pojedyncze drobinki złotego pyłu w blasku. Księga duża i ostra, w całości między 50% a 94% szerokości kadru, środek księgi w 72% szerokości i 69% wysokości. Za księgą w oddali mała drewniana łódź z jednym kwadratowym żaglem na spokojnej wodzie w smudze złotego światła, słońce na 73% szerokości i 32% wysokości, górskie grzbiety we mgle. Świetliste złoto i bursztyn przeciw głębokim morskim granatom i chłodnym ciemnoturkusowym cieniom. Po lewej 45% kompozycji jest naturalnie bardzo ciemne i spokojne pod tekst dodawany później, z ledwo widocznym zarysem zacienionego zbocza i delikatną fakturą tafli wody. Spójna scena bez podziału, światło skupione po prawej. Realizm wielkiej produkcji kinowej na taśmie 35 mm, subtelne promienie światła pod chmurami, poetycka cisza, namacalne detale, wyrafinowany kontrast. Bez ludzi, napisów, czytelnych liter, grafiki, logotypów, interfejsu i obramowania.
 
-Poprzednia panorama [galilee.webp](../public/images/galilee.webp) pozostaje okładką wpisu na blogu.
+Poprzednia panorama [galilee.webp](../public/images/galilee.webp) służyła też jako okładka wpisu o tym, czy świadkowie Jehowy wierzą w Jezusa.
 
 > Filmowy kadr w proporcjach 2,5:1. Nad Jeziorem Galilejskim o świcie samotny wędrowiec w lnianej szacie stoi tyłem na skalnym brzegu, po prawej w 72% szerokości kadru. Głowa na 33%, stopy na 78% wysokości. Przed nim mała drewniana łódź rybacka z pojedynczym opadającym żaglem i długa złota smuga słońca na wodzie. Dalekie grzbiety gór we mgle, kilka ptaków, oliwne gałęzie na prawej krawędzi. Wspaniałe światło niskiego słońca w przerwie między chmurami, świetlisty bursztyn i morela na tle głębokich, grafitowogranatowych cieni. Po lewej niemal czarne, spokojne zbocze w cieniu z delikatną fakturą, lewych 45% kompozycji ciemne pod tekst. Wybitna realistyczna fotografia z epickiego dramatu biblijnego na taśmie 35 mm, naturalna skala i detale, zjawiskowa głębia, szeroka panorama pełna po brzegi. Bez napisów, liter, obramowania i znaków graficznych.
 

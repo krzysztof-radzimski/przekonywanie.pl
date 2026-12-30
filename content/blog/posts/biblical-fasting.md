@@ -22,7 +22,7 @@ Pierwsze dwa wersety tego rozdziału brzmią jak opisy dwóch różnych narodów
 
 Z odpowiedzi Boga wynika, że bardzo dokładnie przyjrzał się temu, jak spędzają dzień postu. Pilnują swoich interesów, przymuszają ludzi do pracy, kłócą się, dochodzi nawet do rękoczynów (w. 3–4).
 
-W [tekście hebrajskim](https://mechon-mamre.org/p/pt/pt1058.htm) wersetów 3 i 7 powraca ten sam czasownik „widzieć”. W obu wypadkach występuje w drugiej osobie liczby pojedynczej. Do kogo odnosi się za każdym razem owo „ty”?
+W [tekście hebrajskim](https://kosciol-jezusa.pl/biblia/interlinearna?book=27&chapter=58#interlinear-verse-3) wersetów 3 i 7 powraca ten sam czasownik „widzieć”. W obu wypadkach występuje w drugiej osobie liczby pojedynczej. Do kogo odnosi się za każdym razem owo „ty”?
 
 W wersecie 3 człowiek zwraca się do Boga. Chce, żeby Bóg zobaczył jego post. W wersecie 7 Bóg zwraca się do człowieka. Gdy zobaczysz kogoś, kto nie ma się w co ubrać, masz go okryć. **Poszczący tak zabiega o to, żeby zostać zauważonym, że sam kogoś przeoczył.**
 
@@ -56,7 +56,7 @@ Czy w takim razie Bogu sprawia przyjemność, gdy człowiek odmawia sobie wszelk
 
 ## Ile razy pościł król Achab?
 
-W [historii o winnicy Nabota](https://mechon-mamre.org/p/pt/pt09a21.htm) dwukrotnie zastajemy Achaba leżącego i odmawiającego sobie jedzenia. Tylko za drugim razem autor Pierwszej Księgi Królewskiej mówi, że król pościł. Pomiędzy tymi dwiema scenami ktoś jeszcze ogłasza post.
+W [historii o winnicy Nabota](https://kosciol-jezusa.pl/biblia/interlinearna?book=11&chapter=21#interlinear-verse-4) dwukrotnie zastajemy Achaba leżącego i odmawiającego sobie jedzenia. Tylko za drugim razem autor Pierwszej Księgi Królewskiej mówi, że król pościł. Pomiędzy tymi dwiema scenami ktoś jeszcze ogłasza post.
 
 Za pierwszym razem Achab jest zły, bo Nabot odmówił mu sprzedaży rodzinnej winnicy. Kładzie się na łóżku, odwraca twarz i nie je. Izebel namawia męża, żeby wstał i zjadł. Ona już się zajmie winnicą (1Krl 21:1–7).
 
@@ -133,7 +133,7 @@ U Izajasza poszczący skarżą się, że Bóg nie widzi ich postu (Iz 58:3). Jez
 <li id="note-soul">John Goldingay, <em>A Critical and Exegetical Commentary on Isaiah 56–66</em>, Bloomsbury, 2014, s. 167, 179. Autor zwraca uwagę na paralelizm obu części Iz 58:3 oraz na sąsiedztwo dwóch form słowa <em>nefesz</em> w Iz 58:10 (<span lang="he" dir="rtl">נַפְשֶׁךָ וְנֶפֶשׁ</span>). <a href="#ref-soul" aria-label="Wróć do przypisu 2 w tekście">↩</a></li>
 <li id="note-sabbath">John N. Oswalt, <em>The Book of Isaiah, Chapters 40–66</em>, Eerdmans, 1998, s. 498, 502–503, 508–509. Zob. zwłaszcza omówienie związku Iz 58:2–3 z zakończeniem rozdziału. <a href="#ref-sabbath" aria-label="Wróć do przypisu 3 w tekście">↩</a></li>
 <li id="note-ahab">Paul R. House, <em>1, 2 Kings</em>, Broadman &amp; Holman, 1995, s. 232–233, komentarz do 1Krl 21:8–16, 27–29. <a href="#ref-ahab" aria-label="Wróć do przypisu 4 w tekście">↩</a></li>
-<li id="note-daniel">Stephen R. Miller, <em>Daniel</em>, Broadman &amp; Holman, 1994, s. 69, 242, 278. Przy Dn 10:3 autor używa określenia <em>semifast</em>. Por. tekst hebrajski <a href="https://mechon-mamre.org/p/pt/pt3401.htm">Dn 1</a>, <a href="https://mechon-mamre.org/p/pt/pt3409.htm">Dn 9</a> i <a href="https://mechon-mamre.org/p/pt/pt3410.htm">Dn 10</a>. <a href="#ref-daniel" aria-label="Wróć do przypisu 5 w tekście">↩</a></li>
-<li id="note-nazareth">I. Howard Marshall, <em>The Gospel of Luke. A Commentary on the Greek Text</em>, Paternoster Press, 1978, s. 182. Por. tryb rozkazujący <span lang="grc">ἀπόστελλε</span> w <a href="https://biblehub.com/sepd/isaiah/58.htm">Iz 58:6 w Septuagincie</a> i bezokolicznik <span lang="grc">ἀποστεῖλαι</span> w <a href="https://biblehub.com/text/luke/4-18.htm">Łk 4:18</a>. Dalsze słowa brzmią identycznie w obu tekstach, <span lang="grc">τεθραυσμένους ἐν ἀφέσει</span>. <a href="#ref-nazareth" aria-label="Wróć do przypisu 6 w tekście">↩</a></li>
+<li id="note-daniel">Stephen R. Miller, <em>Daniel</em>, Broadman &amp; Holman, 1994, s. 69, 242, 278. Przy Dn 10:3 autor używa określenia <em>semifast</em>. Por. tekst hebrajski <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=1#interlinear-verse-8">Dn 1</a>, <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=9#interlinear-verse-3">Dn 9</a> i <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=32&amp;chapter=10#interlinear-verse-3">Dn 10</a>. <a href="#ref-daniel" aria-label="Wróć do przypisu 5 w tekście">↩</a></li>
+<li id="note-nazareth">I. Howard Marshall, <em>The Gospel of Luke. A Commentary on the Greek Text</em>, Paternoster Press, 1978, s. 182. Por. tryb rozkazujący <span lang="grc">ἀπόστελλε</span> w <a href="https://biblehub.com/sepd/isaiah/58.htm">Iz 58:6 w Septuagincie</a> i bezokolicznik <span lang="grc">ἀποστεῖλαι</span> w <a href="https://kosciol-jezusa.pl/biblia/interlinearna?book=49&amp;chapter=4#interlinear-verse-18">Łk 4:18</a>. Dalsze słowa brzmią identycznie w obu tekstach, <span lang="grc">τεθραυσμένους ἐν ἀφέσει</span>. <a href="#ref-nazareth" aria-label="Wróć do przypisu 6 w tekście">↩</a></li>
 <li id="note-wedding">R. T. France, <em>The Gospel of Matthew</em>, Eerdmans, 2007, s. 254, 356, komentarz do Mt 6:16–18 i 9:14–15. <a href="#ref-wedding" aria-label="Wróć do przypisu 7 w tekście">↩</a></li>
 </ol>

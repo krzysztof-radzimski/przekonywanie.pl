@@ -17,21 +17,21 @@
   z-index: -1;
 }
 .blog-masthead > img {
-  width: 87%;
+  width: 83%;
   margin-left: auto;
   object-fit: cover;
-  object-position: 70% 33%;
+  object-position: 58% 58%;
 }
 .blog-masthead::after {
   content: "";
   background:
-    linear-gradient(90deg, var(--espresso) 14%, rgb(var(--night-rgb) / 92%) 24%, rgb(var(--night-rgb) / 60%) 40%, transparent 64%),
-    linear-gradient(0deg, rgb(var(--night-rgb) / 60%), transparent 26%);
+    linear-gradient(90deg, var(--espresso) 17%, rgb(var(--night-rgb) / 85%) 33%, rgb(var(--night-rgb) / 64%) 54%, transparent 76%),
+    linear-gradient(0deg, rgb(var(--night-rgb) / 45%), transparent 28%);
 }
 .blog-masthead .blog-kicker { color: var(--gold); }
 .blog-masthead h1 {
   margin-block: 0.1em 0.28em;
-  font: 400 clamp(4.8rem, 6.35vw, 7.6rem)/1.1 var(--font-serif);
+  font: 400 clamp(2.85rem, 5.2vw, 6rem)/1.1 var(--font-serif);
   letter-spacing: -0.035em;
 }
 .blog-masthead h1 em { color: var(--gold); }
@@ -133,7 +133,7 @@
   .topics:has(li [aria-current]) summary { color: var(--gold-text); }
   .blog-toolbar .searchbar { width: min(47%, 22rem); }
   .topics ul { left: 0; right: auto; width: min(22rem, 64vw); }
-  .blog-masthead::after { background: linear-gradient(90deg, var(--espresso) 14%, rgb(var(--night-rgb) / 82%) 41%, transparent 90%); }
+  .blog-masthead::after { background: linear-gradient(90deg, var(--espresso) 17%, rgb(var(--night-rgb) / 88%) 31%, rgb(var(--night-rgb) / 65%) 56%, transparent 86%); }
   .blog-pages ul { gap: 0.5rem 0.85rem; }
   .blog-pages li + li::before { margin-right: 0.85rem; }
 }
@@ -141,8 +141,8 @@
   .blog-masthead { min-height: 20.5rem; align-items: end; padding-block: 8rem 1.65rem; }
   .blog-masthead > img { inset: 0 0 auto; width: 100%; height: 84%; object-position: 87% center; }
   .blog-masthead::after {
-    background: linear-gradient(0deg, var(--espresso) 16%, rgb(var(--night-rgb) / 60%) 54%, transparent 85%),
-                linear-gradient(90deg, rgb(var(--night-rgb) / 61%), transparent 85%);
+    background: linear-gradient(0deg, var(--espresso) 16%, rgb(var(--night-rgb) / 65%) 56%, transparent 85%),
+                linear-gradient(90deg, rgb(var(--night-rgb) / 69%), transparent 94%);
   }
   .blog-masthead h1 { font-size: clamp(3rem, 12.5vw, 4.6rem); }
   .blog-masthead h1.blog-masthead__topic { font-size: clamp(2.1rem, 9.2vw, 3.2rem); max-width: 100%; }

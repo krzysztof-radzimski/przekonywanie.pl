@@ -36,6 +36,8 @@ export const site = {
     description: "Codzienne czytanie Biblii, rozważania o wierze i odpowiedzi na pytania o trudne fragmenty Pisma.",
     primaryCta: "Najnowszy odcinek",
     secondaryCta: "Kanał YouTube",
+    pauseBackground: "Wstrzymaj film w tle",
+    playBackground: "Odtwórz film w tle",
     trailer: {
       id: "VPOJ7QAwa8U",
       title: "Zwiastun kanału",

@@ -1,24 +1,106 @@
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { cleanTitle, fixOrphans, type PlayerItem, type Video } from "@/lib/client";
-import { ArrowUpRightIcon, PlayIcon } from "./Icons";
+import { ArrowUpRightIcon, PauseIcon, PlayIcon } from "./Icons";
 
 interface Props {
   latest?: Video;
   onOpen: (video: PlayerItem) => void;
 }
 
+const poster = "/images/lake-at-dawn.webp";
+
+function HeroBackground() {
+  const video = useRef<HTMLVideoElement>(null);
+  const pausedByUser = useRef(false);
+  const [motion, setMotion] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  function playBackground(player: HTMLVideoElement) {
+    void player.play().catch((error: DOMException) => {
+      // Po blokadzie autostartu lub przerwaniu ładowania można ponowić próbę przyciskiem.
+      if (error.name !== "NotAllowedError" && error.name !== "AbortError") setMotion(false);
+    });
+  }
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setMotion(!preference.matches);
+      if (preference.matches) setPlaying(false);
+    };
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player) return;
+
+    // Po powrocie do nagłówka respektujemy pauzę wybraną przez czytelnika.
+    let visible = false;
+    const sync = () => {
+      if (visible && !document.hidden && !pausedByUser.current) {
+        playBackground(player);
+      } else {
+        player.pause();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(player);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      player.pause();
+    };
+  }, [motion]);
+
+  function togglePlayback() {
+    const player = video.current;
+    if (!player) return;
+    pausedByUser.current = !player.paused;
+    if (pausedByUser.current) player.pause();
+    else playBackground(player);
+  }
+
+  if (!motion) {
+    return <img className="hero__image" src={poster} alt="" width={1920} height={768} fetchPriority="high" />;
+  }
+
+  const label = playing ? site.hero.pauseBackground : site.hero.playBackground;
+  return (
+    <>
+      <video
+        ref={video}
+        className="hero__image"
+        poster={poster}
+        src="/images/lake-at-dawn.mp4"
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setMotion(false)}
+      />
+      <button className="hero__motion" type="button" aria-label={label} title={label} onClick={togglePlayback}>
+        {playing ? <PauseIcon /> : <PlayIcon />}
+      </button>
+    </>
+  );
+}
+
 export default function Hero({ latest, onOpen }: Props) {
   const { trailer } = site.hero;
   return (
     <section className="hero" id="top" aria-labelledby="channel-name">
-      <img
-        className="hero__image"
-        src="/images/bible-at-dawn.webp"
-        alt=""
-        width={1983}
-        height={793}
-        fetchPriority="high"
-      />
+      <HeroBackground />
       <div className="container hero__grid">
         <div>
           <p className="eyebrow hero__author">{site.about.authorName}</p>

@@ -2,10 +2,11 @@
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: grid;
   align-items: center;
   min-height: clamp(31rem, 39vw, 61rem);
-  padding-block: clamp(7rem, 8.5vw, 10rem) clamp(3.75rem, 4vw, 5rem);
+  padding-block: clamp(7rem, 8.5vw, 10rem) clamp(4.5rem, 4vw, 5rem);
   background: var(--espresso);
   color: var(--cream);
 }
@@ -17,13 +18,35 @@
   z-index: -2;
   pointer-events: none;
 }
-.hero__image { object-fit: cover; object-position: 66% 38%; }
+.hero__image {
+  /* Na szerokim ekranie żagiel zostaje między tytułem a zwiastunem. */
+  left: auto;
+  width: max(100%, 142% - 27rem);
+  max-width: none;
+  object-fit: cover;
+  object-position: 67% 55%;
+}
+.hero__motion {
+  position: absolute;
+  right: calc(var(--pad-inline) + max(0px, (100% - var(--container)) / 2));
+  bottom: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: rgb(var(--night-rgb) / 65%);
+  color: var(--cream);
+}
+.hero__motion svg { width: 18px; height: 18px; }
+.hero__motion:is(:hover, :focus-visible) { color: var(--gold); border-color: currentColor; }
 .hero::after {
   content: "";
   z-index: -1;
   background:
     linear-gradient(0deg, var(--espresso), rgb(var(--night-rgb) / 60%) 10%, transparent 30%),
-    linear-gradient(90deg, #02131ad9, #02131ab3 38%, transparent 65%);
+    linear-gradient(90deg, #02131ad9, #02131aa8 37%, transparent 58%);
 }
 .hero__grid {
   display: grid;
@@ -128,13 +151,13 @@
 }
 .hero__trailer:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--gold), 0 12px 36px #0008; }
 @media (max-width: 1080px) {
-  .hero__image { object-position: 70% center; }
+  .hero__image { object-position: 73% center; }
   .hero::after {
     background:
       linear-gradient(0deg, var(--espresso), transparent 32%),
-      linear-gradient(90deg, #02131aea 1%, #02131abf 44%, transparent 77%);
+      linear-gradient(90deg, #02131aea 1%, #02131abf 45%, transparent 65%);
   }
-  .hero__description { max-width: min(52vw, 26em); }
+  .hero__description { max-width: min(45vw, 26em); }
 }
 @media (max-width: 760px) {
   .hero {
@@ -147,8 +170,9 @@
   .hero__image {
     top: 2rem;
     height: calc(var(--scene-height) - 2rem);
-    object-position: 91% 18%;
+    object-position: 83% center;
   }
+  .hero__motion { top: calc(var(--scene-height) - 6.25rem); bottom: auto; }
   .hero::after {
     height: calc(var(--scene-height) + 1px);
     background:

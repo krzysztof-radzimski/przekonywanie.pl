@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BlogArchive from "@/components/BlogArchive";
 import { site } from "@/content/site";
 
-const title = `Blog — ${site.brand.fullName}`;
+const title = `Blog - ${site.blog.name} — ${site.brand.fullName}`;
 const description = "Artykuły Krzysztofa Radzimskiego o Piśmie Świętym i wierze chrześcijańskiej.";
 
 export const metadata: Metadata = {

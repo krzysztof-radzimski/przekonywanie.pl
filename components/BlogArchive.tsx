@@ -26,9 +26,11 @@ export default function BlogArchive({ category }: { category?: string }) {
         <img src="/images/blog-study.webp" width={2172} height={724} alt="" fetchPriority="high" />
         <div className="container">
           <p className="eyebrow blog-kicker">
-            {category ? <Link href={site.blogUrl}>Blog biblijny</Link> : site.about.authorName}
+            {category ? <Link href={site.blogUrl}>Blog - {site.blog.name}</Link> : site.about.authorName}
           </p>
-          <h1 className={category ? "blog-masthead__topic" : undefined}>{category ?? <>Blog <em>biblijny</em></>}</h1>
+          <h1 className={category ? "blog-masthead__topic" : undefined}>
+            {category ?? <>Blog - <em>{site.blog.name}</em></>}
+          </h1>
           {pages.length > 0 && (
             <nav aria-label="Strony bloga" className="blog-pages">
               <ul>

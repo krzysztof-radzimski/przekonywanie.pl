@@ -114,6 +114,7 @@ export const site = {
   },
 
   blog: {
+    name: "Wierzę więc jestem",
     eyebrow: "Z bloga",
     title: "Najnowsze wpisy",
     readMore: "Czytaj dalej",
